@@ -1,0 +1,20 @@
+# Strict allowlist: ignore all unrelated workspace files (videos, personal docs, caches) by default
+*
+
+# Allow project root files
+!.gitignore
+!README.md
+!HANDOVER.md
+!wrangler.jsonc
+!start.mjs
+
+# Allow production web app directory (dist/)
+!dist/
+!dist/**
+
+# Exclude backup voices & temporary files inside dist/
+dist/assets/voices/previous-version/
+*.mp4
+*.log
+.DS_Store
+Thumbs.db

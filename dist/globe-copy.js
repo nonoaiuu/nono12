@@ -1,0 +1,26 @@
+// 修改引号中的台词，键名对应 assets/voices/ 下同名 WAV。
+export const copy = {
+  title: "一二布布 · 圣诞水晶球",
+  cta: "关注 nono，进主页体验",
+  dialogue: {
+    bubu_hello: "一二宝，我们一起看雪吧",
+    bubu_snow: "看！一二宝，我接住雪花啦！",
+    bubu_thanks: "一二宝，靠过来一点，这样就不冷啦。",
+    yier_hello: "嘘——布布，你听，雪落下来了。",
+    yier_wish: "熊家偷偷藏了一颗许愿星，给布布。",
+    yier_thanks: "下次下雪，熊家还和臭布布一起。",
+    snow_on: "下雪啦！一二宝快抬头看。",
+    snow_off: "雪花慢慢落，熊家看着呢，臭布布别晃。",
+    snowball: "呜哇，雪花都飞起来啦！一二宝抓住熊家！",
+    tree_star: "树顶那颗星，熊家留给布布。",
+    tree_wish: "一二宝，快闭上眼睛，许个愿吧！",
+    gift_open: "这个礼物，等一二宝一起拆。",
+    gift_wish: "熊家给布布留了一个有雪、有火光的冬天。",
+    house_home: "窗里亮着灯，熊家和布布回家吧。",
+    fire_on: "一二宝，来烤烤手，暖乎乎。",
+    fire_off: "火快睡着了，布布，我们小声一点。",
+    writing_start: "布布，玻璃起雾啦，我们来写个祝福吧。",
+    writing_bubu: "一二宝，我把祝福写在这里。",
+    writing_yier: "布布，熊家来把祝福写下来。",
+  },
+};

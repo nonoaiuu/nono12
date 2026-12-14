@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>一二布布动作预览 · nono</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: "Microsoft YaHei", system-ui, sans-serif;
+        color: #faefe4;
+        background: #1c181c;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        width: min(1070px, calc(100% - 36px));
+        margin: 0 auto;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 21px 0 16px;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(18px, 3.7vw, 26px);
+        font-weight: 650;
+        letter-spacing: 0.045em;
+      }
+      header a {
+        color: #f2c298;
+        text-decoration: none;
+        font-size: 13px;
+      }
+      #stage {
+        position: relative;
+        overflow: hidden;
+        height: clamp(300px, 60svh, 610px);
+        border: 1px solid #594339;
+        border-radius: 17px 17px 0 0;
+        background: #2d2428;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: grab;
+      }
+      canvas:active {
+        cursor: grabbing;
+      }
+      #views {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        display: flex;
+        gap: 5px;
+      }
+      #status {
+        position: absolute;
+        top: 10px;
+        left: 16px;
+        color: #efd8c3;
+        font-size: 13px;
+        pointer-events: none;
+      }
+      .controls {
+        border: solid #594339;
+        border-width: 0 1px 1px;
+        border-radius: 0 0 17px 17px;
+        background: #262025;
+        padding: 13px;
+      }
+      .actions,
+      .transport {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      button,
+      select {
+        font: inherit;
+        font-size: 13px;
+        color: #faeade;
+        background: #362b30;
+        border: 1px solid #654d47;
+        border-radius: 8px;
+        padding: 7px 10px;
+        cursor: pointer;
+      }
+      button[aria-pressed="true"],
+      button:hover,
+      select:hover {
+        background: #6a3738;
+        border-color: #c07964;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      input:focus-visible {
+        outline: 2px solid #f0bc85;
+        outline-offset: 2px;
+      }
+      .transport {
+        flex-wrap: nowrap;
+        margin-top: 10px;
+      }
+      #time {
+        flex: 1;
+        min-width: 36px;
+        accent-color: #e7a274;
+      }
+      output {
+        flex-shrink: 0;
+        text-align: right;
+        font-size: 12px;
+        min-width: 68px;
+        font-variant-numeric: tabular-nums;
+        color: #d9c4b4;
+      }
+      @media (max-width: 480px) {
+        main {
+          width: calc(100% - 20px);
+        }
+        #stage {
+          height: 53svh;
+        }
+        .controls {
+          padding: 9px;
+        }
+        .transport {
+          display: grid;
+          grid-template-columns: repeat(4, max-content);
+          justify-content: space-between;
+        }
+        #time {
+          grid-column: 1 / 4;
+          width: 100%;
+          margin: 5px 0;
+        }
+        .transport button {
+          white-space: nowrap;
+        }
+        button,
+        select {
+          padding: 7px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>一二布布动作预览</h1>
+        <a href="./crystal_globe_three.html">返回 nono 水晶球 ↗</a>
+      </header>
+      <div id="stage">
+        <canvas aria-label="一二布布三维动作，拖动旋转视角"></canvas>
+        <div id="views" aria-label="视角">
+          <button data-view="0" aria-pressed="true">正面</button>
+          <button data-view="1.570796">侧面</button>
+          <button data-view="3.141593">背面</button>
+        </div>
+        <p id="status" role="status">正在加载模型…</p>
+      </div>
+      <div class="controls">
+        <div class="actions" aria-label="动作" id="actions">
+          <button data-clip="idle" aria-pressed="true">呼吸歪头</button>
+          <button data-clip="walk">走路转身</button>
+          <button data-clip="wave">挥手</button>
+          <button data-clip="stretch">伸懒腰</button>
+          <button data-clip="sit">坐下起身</button>
+          <button data-clip="fall">失衡爬起</button>
+          <button data-clip="hug">靠近抱抱</button>
+          <button data-clip="catch">接雪花</button>
+          <button data-clip="present">递礼物</button>
+          <button data-clip="listen">侧耳听</button>
+          <button data-clip="wonder">抬头看</button>
+          <button data-clip="bow">点头鞠躬</button>
+          <button data-clip="warm">拢手取暖</button>
+        </div>
+        <div class="transport">
+          <button id="play" type="button">暂停</button>
+          <button id="restart" type="button">重播</button>
+          <select id="subject" aria-label="预览角色">
+            <option value="both">两只</option>
+            <option value="bubu">布布</option>
+            <option value="yier">一二</option>
+          </select>
+          <select id="speed" aria-label="播放速度">
+            <option value="0.25">0.25×</option>
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+          </select>
+          <input
+            id="time"
+            type="range"
+            min="0"
+            max="5"
+            step="0.01"
+            value="0"
+            aria-label="动作时间轴"
+          />
+          <output id="counter" for="time"></output>
+        </div>
+      </div>
+    </main>
+    <script src="./libs/three.min.js"></script>
+    <script src="./libs/GLTFLoader.js"></script>
+    <script type="module">
+      import {
+        createBearMotion,
+        fitBear,
+        cue,
+        walkStance,
+        walkStride,
+        sampleGesture,
+      } from "./bear-motion.js";
+
+      const $ = (id) => document.getElementById(id);
+      const canvas = document.querySelector("canvas");
+      const stage = $("stage");
+      const slider = $("time");
+      const status = $("status");
+      const { smoothstep, lerp, clamp } = THREE.MathUtils;
+      const ease = (t) => smoothstep(t, 0, 1);
+      const durations = {
+        idle: 5,
+        walk: 6.4,
+        wave: 4,
+        stretch: 4.2,
+        sit: 5,
+        fall: 5,
+        hug: 6.2,
+        catch: 3.6,
+        present: 3.6,
+        listen: 3.6,
+        wonder: 3.6,
+        bow: 3.6,
+        warm: 4.4,
+      };
+      let clip = "idle",
+        position = 0,
+        playing = true,
+        azimuth = 0,
+        elevation = 0.16;
+      let idleLoops = 0;
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x32272f);
+      scene.fog = new THREE.FogExp2(0x32272f, 0.12);
+      const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 30);
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 1.65));
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.02;
+      scene.add(new THREE.HemisphereLight(0xffe9d9, 0x8786b6, 1.42));
+      function lamp(color, intensity, x, y, z) {
+        const light = new THREE.DirectionalLight(color, intensity);
+        light.position.set(x, y, z);
+        scene.add(light);
+      }
+      lamp(0xffd8b3, 2.25, -3, 5, 4);
+      lamp(0xaacfff, 1.22, 3, 3, -4);
+      const floor = new THREE.Mesh(
+        new THREE.CircleGeometry(7, 64),
+        new THREE.MeshStandardMaterial({ color: 0x32212a, roughness: 1 }),
+      );
+      floor.rotation.x = -Math.PI / 2;
+      floor.position.y = -0.006;
+      scene.add(floor);
+      const grid = new THREE.GridHelper(6, 24, 0x88615e, 0x88615e);
+      grid.material.transparent = true;
+      grid.material.opacity = 0.25;
+      scene.add(grid);
+      const shadow = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.86, 0.7),
+        new THREE.ShaderMaterial({
+          transparent: true,
+          depthWrite: false,
+          vertexShader:
+            "varying vec2 xy; void main(){xy=uv-.5;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
+          fragmentShader:
+            "varying vec2 xy; void main(){gl_FragColor=vec4(.11,.049,.061,.55*(1.-smoothstep(.06,.49,length(xy))));}",
+        }),
+      );
+      shadow.rotation.x = -Math.PI / 2;
+      shadow.position.y = 0.003;
+
+      const loader = new THREE.GLTFLoader();
+      const specs = [
+        ["bubu", "bubu", 0.86],
+        ["yier", "yier_panda", 0.825],
+      ];
+      const bears = await Promise.all(
+        specs.map(async ([kind, file, h]) => {
+          const { scene: model } = await loader.loadAsync(
+            "./models/" + file + ".glb",
+          );
+          if (kind === "bubu") {
+            model.traverse((object) => {
+              if (object.isMesh)
+                object.material.color.multiply(
+                  new THREE.Color(0.8, 0.65, 0.68),
+                );
+            });
+          }
+          const rig = createBearMotion(fitBear(model, h), h, kind);
+          scene.add(rig.pivot);
+          const contact = shadow.clone();
+          scene.add(contact);
+          return { ...rig, kind, h, contact };
+        }),
+      ).catch((error) => {
+        status.textContent = "模型加载失败，请从本地服务器打开";
+        console.error(error);
+      });
+      if (bears) {
+        status.hidden = true;
+        stage.dataset.ready = "true";
+        start();
+      }
+
+      function start() {
+        const previous = new THREE.Vector3(),
+          current = new THREE.Vector3();
+        function strideDistance(p) {
+          // Ramp speed at the ends without changing the pace at mid-stride.
+          const ramp = 0.18;
+          const edge = Math.min(p, 1 - p);
+          const traveled =
+            edge < ramp ? (edge * edge) / (2 * ramp) : edge - ramp / 2;
+          return p < 0.5 ? traveled / (1 - ramp) : 1 - traveled / (1 - ramp);
+        }
+        function walkPath(p, side, vector) {
+          const angle = Math.PI * p;
+          return vector.set(
+            side * (0.54 + 0.1 * Math.sin(angle)),
+            0,
+            -0.34 + 0.6 * p,
+          );
+        }
+        const curves = bears.map((_, index) => {
+          const side = index ? 1 : -1;
+          const knots = Array.from({ length: 25 }, (_, i) =>
+            walkPath(i / 24, side, new THREE.Vector3()),
+          );
+          return new THREE.CatmullRomCurve3(knots);
+        });
+        function update(bear, index, t) {
+          const side = index ? 1 : -1;
+          const offset = index * 0.27;
+          const a = Math.max(0, t - offset);
+          // The rest and control poses are deterministic when scrubbing backwards.
+          const frame = sampleGesture(clip, Math.max(0, a - 0.22));
+          if (clip === "warm") frame.sit = cue(a, 0.05, 0.86, 3.05, 1.04);
+          let x = side * 0.54,
+            z = 0.12,
+            yaw = side * -0.12,
+            roll = 0;
+          if (clip === "wave") {
+            frame.wave = cue(a, 0.23, 0.43, 1.65, 0.6);
+            frame.greeting = frame.wave * (index ? 0.52 : 0.23);
+            frame.lean = side * 0.24 * frame.wave;
+          } else if (clip === "stretch") {
+            frame.stretch = cue(a, 0.25, 1.04, 2.4, 0.71);
+            frame.lean = Math.sin(a * 1.6) * frame.stretch * 0.28;
+          } else if (clip === "sit") {
+            frame.sit = cue(a, 0.55, 1.05, 3.1, 1.0);
+            frame.greeting = 0.36 * cue(a, 3.0, 0.35, 3.55, 0.35);
+          } else if (clip === "walk") {
+            const p = clamp((a - 0.42) / 3.55, 0, 1);
+            const traveled = strideDistance(p);
+            const curve = curves[index];
+            curve.getPointAt(traveled, current);
+            curve.getTangentAt(traveled, previous);
+            x = current.x;
+            z = current.z;
+            const turn = ease((a - 3.97) / 1.44);
+            yaw = Math.atan2(previous.x, previous.z) + side * turn * 1.67;
+            frame.stepLength = walkStride(bear.h);
+            frame.phase =
+              (curve.getLength() * traveled * walkStance) / frame.stepLength +
+              0.94 * turn;
+            frame.walk = Math.max(
+              cue(a, 0.42, 0.53, 3.43, 0.54),
+              0.49 * cue(a, 3.97, 0.35, 5.0, 0.41),
+            );
+            frame.lean = side * frame.walk * 0.11;
+          } else if (clip === "fall") {
+            const slip = ease((a - 0.5) / 0.68);
+            const drop = ease((a - 0.89) / 0.32);
+            const up = ease((a - 2.0) / 1.45);
+            const impact = Math.max(0, a - 1.17);
+            roll =
+              -side *
+              (1.39 * drop * (1 - up) +
+                Math.sin(impact * 24) * Math.exp(-impact * 11) * 0.11);
+            x += side * (0.29 * slip - 0.16 * up);
+            frame.reaction = cue(a, 0.43, 0.47, 2.5, 0.98);
+            frame.tucked = cue(a, 0.95, 0.44, 2.0, 1.03) * 0.76;
+            frame.greeting = cue(a, 3.05, 0.32, 3.58, 0.68) * 0.43;
+          } else if (clip === "hug") {
+            const p = clamp((t - 0.38) / 1.7, 0, 1);
+            const back = clamp((t - 4.2) / 1.35, 0, 1);
+            const proximity = strideDistance(p) - strideDistance(back);
+            const approach = cue(t, 0.42, 0.29, 1.7, 0.38);
+            const returnStep = cue(t, 4.2, 0.28, 5.27, 0.28);
+            x = side * (0.67 - 0.34 * proximity);
+            yaw =
+              side * (-1.1 * (1 - ease((t - 1.31) / 0.77)) + 0.32 * returnStep);
+            frame.stepLength = walkStride(bear.h);
+            frame.phase =
+              (0.34 * (strideDistance(p) + strideDistance(back)) * walkStance) /
+              frame.stepLength;
+            frame.walk = Math.max(approach * 0.9, returnStep * 0.66);
+            frame.strideDirection = 1 - 2 * returnStep;
+            frame.reachSide = -side;
+            frame.reach = cue(a, 1.54, 0.73, 3.38, 0.64);
+            frame.lean = side * 0.108 * frame.reach;
+            frame.greeting = 0.38 * frame.reach;
+          }
+          bear.pivot.position.set(x, 0, z);
+          bear.pivot.rotation.set(0, yaw, 0);
+          bear.sample(
+            a + (clip === "idle" ? durations.idle * idleLoops : 0),
+            frame,
+          );
+          if (roll) bear.pivot.rotateZ(roll);
+          if (clip === "fall") {
+            const bottom = bear.groundHeight();
+            if (Number.isFinite(bottom)) bear.pivot.position.y -= bottom;
+          }
+          bear.contact.position.x = x - Math.sin(roll) * bear.h * 0.25;
+          bear.contact.position.z = z;
+          bear.contact.scale.set(1 + Math.abs(roll) * 0.33, 1, 1);
+        }
+
+        function setPlaying(value) {
+          playing = value;
+          $("play").textContent = playing ? "暂停" : "播放";
+        }
+        $("play").onclick = () => {
+          if (!playing && position >= durations[clip]) position = 0;
+          setPlaying(!playing);
+        };
+        $("restart").onclick = () => {
+          position = idleLoops = 0;
+          setPlaying(true);
+        };
+        slider.oninput = () => {
+          position = slider.valueAsNumber;
+          idleLoops = 0;
+          setPlaying(false);
+        };
+        document.querySelectorAll("[data-clip]").forEach((button) => {
+          button.onclick = () => {
+            clip = button.dataset.clip;
+            position = idleLoops = 0;
+            slider.max = durations[clip];
+            document
+              .querySelectorAll("[data-clip]")
+              .forEach((item) =>
+                item.setAttribute("aria-pressed", String(item === button)),
+              );
+            setPlaying(true);
+          };
+        });
+        document.querySelectorAll("[data-view]").forEach((button) => {
+          button.onclick = () => {
+            azimuth = Number(button.dataset.view);
+            elevation = 0.16;
+            document
+              .querySelectorAll("[data-view]")
+              .forEach((item) =>
+                item.setAttribute("aria-pressed", String(item === button)),
+              );
+          };
+        });
+        canvas.onpointerdown = (event) =>
+          canvas.setPointerCapture(event.pointerId);
+        canvas.onpointermove = (event) => {
+          if (!canvas.hasPointerCapture(event.pointerId)) return;
+          azimuth -= event.movementX * 0.009;
+          elevation = clamp(elevation + event.movementY * 0.006, -0.05, 0.86);
+          document
+            .querySelectorAll("[data-view]")
+            .forEach((item) => item.setAttribute("aria-pressed", "false"));
+        };
+
+        const resize = () => {
+          const { clientWidth, clientHeight } = stage;
+          renderer.setSize(clientWidth, clientHeight, false);
+          camera.aspect = clientWidth / clientHeight;
+          camera.updateProjectionMatrix();
+        };
+        new ResizeObserver(resize).observe(stage);
+        resize();
+        let last = performance.now();
+        function animate(now) {
+          const dt = Math.min((now - last) / 1000, 0.07);
+          last = now;
+          if (playing) position += dt * Number($("speed").value);
+          if (position >= durations[clip]) {
+            if (clip === "idle") {
+              position %= durations.idle;
+              idleLoops++;
+            } else {
+              position = durations[clip];
+              setPlaying(false);
+            }
+          }
+          slider.value = position;
+          $("counter").value =
+            position.toFixed(1) + " / " + durations[clip].toFixed(1) + " 秒";
+          for (let i = 0; i < bears.length; i++) update(bears[i], i, position);
+          const subject = $("subject").value;
+          const focused = bears.find((bear) => bear.kind === subject);
+          for (const bear of bears)
+            bear.contact.visible = bear.pivot.visible =
+              !focused || focused === bear;
+          const targetX = focused ? focused.pivot.position.x : 0;
+          const targetZ = focused ? focused.pivot.position.z : 0;
+          const width = focused ? 0.55 : clip === "fall" ? 1.28 : 1.0;
+          const distance = Math.max(
+            focused ? 2.11 : 2.65,
+            width /
+              (Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) *
+                camera.aspect),
+          );
+          camera.position.set(
+            targetX + Math.sin(azimuth) * Math.cos(elevation) * distance,
+            0.46 + Math.sin(elevation) * distance,
+            targetZ + Math.cos(azimuth) * Math.cos(elevation) * distance,
+          );
+          camera.lookAt(targetX, 0.43, targetZ);
+          renderer.render(scene, camera);
+          requestAnimationFrame(animate);
+        }
+        requestAnimationFrame(animate);
+      }
+    </script>
+  </body>
+</html>
