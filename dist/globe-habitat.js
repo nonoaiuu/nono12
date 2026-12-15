@@ -28,14 +28,15 @@ export function createHabitat(globe, floor, radius) {
   ground.material = new C.Material({ friction: 1 });
   for (let i = 0; i < 40; i++) {
     const a = (i * Math.PI) / 20;
-    // The front wall follows the glass at chest height so Bubu can reach it.
-    const wallRadius = radius + (Math.cos(a) > 0.72 ? 0.245 : 0);
+    // The front wall follows the glass at chest height so Bubu can reach it;
+    // thickened to 0.36 & raised to 2.4 to prevent high-speed tunneling.
+    const wallRadius = radius + 0.14;
     obstacle(
       Math.sin(a) * wallRadius,
       Math.cos(a) * wallRadius,
-      0.34,
-      1.6,
-      0.07,
+      0.42,
+      2.4,
+      0.36,
       a,
       false,
     );
@@ -138,7 +139,7 @@ export function createHabitat(globe, floor, radius) {
     return best;
   }
   function walkable(bear, x, z, edge = false) {
-    if (Math.hypot(x, z) > radius - (edge ? 0.08 : 0.275)) return false;
+    if (Math.hypot(x, z) > radius - (edge ? 0.25 : 0.28)) return false;
     const friend = bears.find((other) => other !== bear)?.body.position;
     if (friend && Math.hypot(x - friend.x, z - friend.z) < 0.48) return false;
     return !barriers.some((box) => {
@@ -238,13 +239,16 @@ export function createHabitat(globe, floor, radius) {
       const distance = Math.hypot(dx, dz);
       const amount = 1 - Math.exp(-dt * 42);
       const speed = Math.min(
-        bear.writingStand && !stand.tracing ? 0.45 : 0.24,
-        distance * 6,
+        bear.writingStand ? (stand.tracing ? 0.56 : 0.62) : 0.24,
+        distance * 7.2,
       );
       const scale = distance > 0.008 ? speed / distance : 0;
       body.material.friction = 0.002;
       body.velocity.x += (dx * scale - body.velocity.x) * amount;
       body.velocity.z += (dz * scale - body.velocity.z) * amount;
+      if (bear.writingStand && body.velocity.y > 0.05) {
+        body.velocity.y *= Math.exp(-dt * 18);
+      }
       const heading =
         distance > 0.12 && (!stand.tracing || !bear.writingStand)
           ? Math.atan2(dx, dz)
@@ -368,9 +372,12 @@ export function createHabitat(globe, floor, radius) {
   const step = 1 / 100;
   function update(dt, acceleration) {
     inverse.copy(globe.quaternion).invert();
-    force
-      .set(-acceleration.x, -9.81 - acceleration.y, -acceleration.z)
-      .applyQuaternion(inverse);
+    // Clamp extreme mouse-flick accelerations so bears tumble playfully without tunneling out
+    const maxAcc = 24;
+    const ax = THREE.MathUtils.clamp(-acceleration.x, -maxAcc, maxAcc);
+    const ay = THREE.MathUtils.clamp(-9.81 - acceleration.y, -32, 16);
+    const az = THREE.MathUtils.clamp(-acceleration.z, -maxAcc, maxAcc);
+    force.set(ax, ay, az).applyQuaternion(inverse);
     world.gravity.copy(force);
     const stable =
       Math.hypot(force.x, force.z) < 1.35 && Math.abs(force.y + 9.81) < 2;
@@ -381,6 +388,56 @@ export function createHabitat(globe, floor, radius) {
         balance(bear, step, stable);
       }
       world.step(step);
+      // Hard spherical glass-dome & floor containment: bears can NEVER clip out of or escape the glass!
+      // Exact geometry: CENTER.y = floor + 1.76, RADIUS = 2.62, FLOOR_RADIUS ≈ radius + 0.025 (1.941).
+      const domeCenterY = floor + 1.76;
+      const domeMaxR = 2.62;
+      for (const bear of bears) {
+        const p = bear.body.position;
+        const v = bear.body.velocity;
+        const minY = floor + bear.h * 0.34;
+        if (p.y < minY) {
+          p.y = minY;
+          if (v.y < 0) v.y *= -0.15;
+        }
+        // Horizontal cylinder limit: keeps bear feet, belly & head strictly inside the lower curved glass!
+        const horizR = Math.hypot(p.x, p.z);
+        const maxHoriz = radius - 0.24;
+        if (horizR > maxHoriz) {
+          const nx = p.x / horizR;
+          const nz = p.z / horizR;
+          p.x = nx * maxHoriz;
+          p.z = nz * maxHoriz;
+          const outV = v.x * nx + v.z * nz;
+          if (outV > 0) {
+            v.x -= outV * nx * 1.15;
+            v.z -= outV * nz * 1.15;
+          }
+        }
+        // Upper spherical glass dome shell containment (ONLY when airborne in upper hemisphere — never lifts a walking bear!)
+        const dy = p.y - domeCenterY;
+        if (dy > 0) {
+          const dist3D = Math.hypot(p.x, dy, p.z);
+          const safeDomeR = domeMaxR - bear.h * 0.36;
+          if (dist3D > safeDomeR) {
+            const nx = p.x / dist3D;
+            const ny = dy / dist3D;
+            const nz = p.z / dist3D;
+            p.x = nx * safeDomeR;
+            p.y = Math.max(minY, domeCenterY + ny * safeDomeR);
+            p.z = nz * safeDomeR;
+            const outV = v.x * nx + v.y * ny + v.z * nz;
+            if (outV > 0) {
+              v.x -= outV * nx * 1.2;
+              v.y -= outV * ny * 1.2;
+              v.z -= outV * nz * 1.2;
+            }
+          }
+        }
+        // Velocity ceiling to prevent physics explosions on violent drags
+        const spd = v.length();
+        if (spd > 6.5) v.scale(6.5 / spd, v);
+      }
       accumulator -= step;
     }
     for (const bear of bears) {

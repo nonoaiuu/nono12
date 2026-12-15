@@ -16,6 +16,38 @@ function createPen(globe) {
   const brass = finish(0xd5a04f, 0.36, 0.28);
   const steel = finish(0xe4cfa6, 0.33, 0.35);
   const sponge = finish(0xc3ecf7, 0.8);
+
+  // Festive Red-and-White Candy Cane Striped Material (unlocked from gift box!)
+  const caneCanvas = document.createElement("canvas");
+  caneCanvas.width = 128;
+  caneCanvas.height = 256;
+  const cc = caneCanvas.getContext("2d");
+  cc.fillStyle = "#fff9f5";
+  cc.fillRect(0, 0, 128, 256);
+  cc.fillStyle = "#d91e36";
+  for (let y = -128; y < 384; y += 44) {
+    cc.beginPath();
+    cc.moveTo(0, y);
+    cc.lineTo(128, y + 64);
+    cc.lineTo(128, y + 84);
+    cc.lineTo(0, y + 20);
+    cc.closePath();
+    cc.fill();
+  }
+  const caneTex = new THREE.CanvasTexture(caneCanvas);
+  caneTex.encoding = THREE.sRGBEncoding;
+  caneTex.wrapS = caneTex.wrapT = THREE.RepeatWrapping;
+  caneTex.repeat.set(1, 2.2);
+  const candyCaneMat = new THREE.MeshPhysicalMaterial({
+    map: caneTex,
+    roughness: 0.22,
+    metalness: 0.04,
+    clearcoat: 0.9,
+    clearcoatRoughness: 0.12,
+  });
+  const candyNibMat = finish(0xfff4f6, 0.35);
+  const candyGoldMat = finish(0xf0c264, 0.25, 0.65);
+
   function tube(material, radius, length, start) {
     const part = new THREE.Mesh(
       new THREE.CylinderGeometry(radius, radius, length, 20),
@@ -25,20 +57,51 @@ function createPen(globe) {
     pen.add(part);
     return part;
   }
-  tube(wood, 0.019, 0.11, -0.024);
-  tube(brass, 0.02, 0.008, 0.076);
+  const handlePart = tube(wood, 0.019, 0.11, -0.024);
+  const collarPart = tube(brass, 0.02, 0.008, 0.076);
   const stages = [0.015, 0.011, 0.0075].map((radius, i) => ({
     part: tube(i === 1 ? brass : steel, radius, 1, 0),
     ring: tube(brass, radius + 0.001, 0.006, 0),
+    origMat: i === 1 ? brass : steel,
   }));
   const nib = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 12), sponge);
   nib.scale.set(0.011, 0.015, 0.011);
   pen.add(nib);
+
+  // Curved 3D Candy-Cane J-Hook & Golden Bow at the base of the wand (shown in candy-cane mode!)
+  const caneHook = new THREE.Group();
+  caneHook.visible = false;
+  pen.add(caneHook);
+  const hookArc = new THREE.Mesh(
+    new THREE.TorusGeometry(0.036, 0.016, 12, 24, Math.PI),
+    candyCaneMat,
+  );
+  hookArc.position.set(0.036, -0.024, 0);
+  hookArc.rotation.z = Math.PI;
+  caneHook.add(hookArc);
+  const hookTip = new THREE.Mesh(new THREE.SphereGeometry(0.016, 12, 10), candyCaneMat);
+  hookTip.position.set(0.072, -0.024, 0);
+  caneHook.add(hookTip);
+  const bowRing = new THREE.Mesh(new THREE.TorusGeometry(0.024, 0.006, 8, 18), candyGoldMat);
+  bowRing.position.set(0, 0.055, 0);
+  bowRing.rotation.x = Math.PI / 2;
+  caneHook.add(bowRing);
+
   const axis = new THREE.Vector3();
   const up = new THREE.Vector3(0, 1, 0);
   return {
     hide() {
       pen.visible = false;
+    },
+    setCandyCane(enabled) {
+      handlePart.material = enabled ? candyCaneMat : wood;
+      collarPart.material = enabled ? candyGoldMat : brass;
+      stages.forEach((s) => {
+        s.part.material = enabled ? candyCaneMat : s.origMat;
+        s.ring.material = enabled ? candyGoldMat : brass;
+      });
+      nib.material = enabled ? candyNibMat : sponge;
+      caneHook.visible = !!enabled;
     },
     aim(grip, surface, extension) {
       pen.visible = true;
@@ -90,6 +153,113 @@ export function createPawWriting(
       depthWrite: false,
     }),
   );
+
+  // ✨ Glowing Starlight Nib Halo + Trailing Fairy-Dust Shimmer Particles (流光笔尖特效!)
+  const nibGlowTex = (() => {
+    const c = document.createElement("canvas");
+    c.width = 128; c.height = 128;
+    const g = c.getContext("2d");
+    const rad = g.createRadialGradient(64, 64, 2, 64, 64, 62);
+    rad.addColorStop(0.0, "rgba(255, 255, 248, 1.0)");
+    rad.addColorStop(0.22, "rgba(255, 234, 168, 0.92)");
+    rad.addColorStop(0.55, "rgba(155, 232, 255, 0.42)");
+    rad.addColorStop(1.0, "rgba(140, 210, 255, 0.0)");
+    g.fillStyle = rad;
+    g.fillRect(0, 0, 128, 128);
+    // Crisp 4-point star flare inside the nib glow!
+    g.fillStyle = "rgba(255, 255, 255, 0.92)";
+    g.beginPath();
+    g.moveTo(64, 14); g.lineTo(68, 60); g.lineTo(114, 64); g.lineTo(68, 68);
+    g.lineTo(64, 114); g.lineTo(60, 68); g.lineTo(14, 64); g.lineTo(60, 60);
+    g.closePath();
+    g.fill();
+    return new THREE.CanvasTexture(c);
+  })();
+  const nibHaloMat = new THREE.SpriteMaterial({
+    map: nibGlowTex,
+    transparent: true,
+    opacity: 0.0,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    toneMapped: false,
+  });
+  const nibHalo = new THREE.Sprite(nibHaloMat);
+  nibHalo.scale.setScalar(0.32);
+  nibHalo.renderOrder = 15;
+  nibHalo.visible = false;
+  globe.add(nibHalo);
+
+  const TRAIL_MAX = 72;
+  const trailPos = new Float32Array(TRAIL_MAX * 3);
+  const trailVel = new Float32Array(TRAIL_MAX * 3);
+  const trailLife = new Float32Array(TRAIL_MAX);
+  const trailMaxLife = new Float32Array(TRAIL_MAX);
+  let trailCursor = 0;
+  let trailEmitAcc = 0;
+  let trailClock = 0;
+  const trailGeo = new THREE.BufferGeometry();
+  trailGeo.setAttribute("position", new THREE.BufferAttribute(trailPos, 3));
+  const trailMat = new THREE.PointsMaterial({
+    map: nibGlowTex,
+    color: 0xffe8a8,
+    size: 0.14,
+    transparent: true,
+    opacity: 0.92,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    toneMapped: false,
+  });
+  const trailPoints = new THREE.Points(trailGeo, trailMat);
+  trailPoints.frustumCulled = false;
+  trailPoints.renderOrder = 15;
+  trailPoints.visible = false;
+  globe.add(trailPoints);
+
+  function updateNibShimmer(dt, activeTip) {
+    trailClock += dt;
+    if (activeTip) {
+      nibHalo.visible = true;
+      nibHalo.position.copy(contact);
+      const pulse = 0.85 + 0.22 * Math.sin(trailClock * 22);
+      nibHalo.scale.setScalar(0.28 * pulse);
+      nibHaloMat.opacity = 0.92;
+      trailEmitAcc += dt * 68;
+      while (trailEmitAcc >= 1) {
+        trailEmitAcc -= 1;
+        const idx = trailCursor++ % TRAIL_MAX;
+        const i3 = idx * 3;
+        trailPos[i3] = contact.x + (Math.random() - 0.5) * 0.04;
+        trailPos[i3 + 1] = contact.y + (Math.random() - 0.5) * 0.04;
+        trailPos[i3 + 2] = contact.z + (Math.random() - 0.5) * 0.04;
+        trailVel[i3] = (Math.random() - 0.5) * 0.18;
+        trailVel[i3 + 1] = 0.06 + Math.random() * 0.22;
+        trailVel[i3 + 2] = (Math.random() - 0.5) * 0.18;
+        trailMaxLife[idx] = 0.45 + Math.random() * 0.55;
+        trailLife[idx] = trailMaxLife[idx];
+      }
+    } else {
+      nibHaloMat.opacity *= Math.exp(-dt * 12);
+      if (nibHaloMat.opacity < 0.02) nibHalo.visible = false;
+    }
+    let alive = 0;
+    for (let i = 0; i < TRAIL_MAX; i++) {
+      if (trailLife[i] <= 0) {
+        trailPos[i * 3 + 1] = -99;
+        continue;
+      }
+      alive++;
+      trailLife[i] = Math.max(0, trailLife[i] - dt);
+      const i3 = i * 3;
+      trailPos[i3] += trailVel[i3] * dt;
+      trailPos[i3 + 1] += trailVel[i3 + 1] * dt;
+      trailPos[i3 + 2] += trailVel[i3 + 2] * dt;
+      trailVel[i3] *= Math.exp(-dt * 2.2);
+      trailVel[i3 + 1] *= Math.exp(-dt * 1.6);
+      trailVel[i3 + 2] *= Math.exp(-dt * 2.2);
+    }
+    trailPoints.visible = alive > 0;
+    if (alive > 0) trailGeo.attributes.position.needsUpdate = true;
+  }
   const outline = [];
   function glassPoint(angle, y, r) {
     const reach = Math.sqrt(r * r - (y - center.y) ** 2);
@@ -228,72 +398,53 @@ export function createPawWriting(
     return result;
   }
 
-  function findStance(stroke, preferPalm) {
-    const { body, h, rig } = actor;
-    const first = stroke.samples[0].point;
-    const middle = stroke.samples[Math.floor(stroke.samples.length / 2)].point;
-    let left = sheet.right,
-      right = sheet.left;
-    for (const { point } of stroke.samples) {
-      const angle = Math.atan2(point.x, point.z);
-      left = Math.min(left, angle);
-      right = Math.max(right, angle);
+  function findWalkableArcSpot(targetAngle, preferClose = true) {
+    const radii = preferClose
+      ? [1.64, 1.58, 1.52, 1.45, 1.37]
+      : [1.56, 1.62, 1.48, 1.4, 1.32];
+    const offsets = [0, -0.04, 0.04, -0.09, 0.09, -0.15, 0.15];
+    for (const off of offsets) {
+      const a = clamp(targetAngle + off, -0.66, 0.66);
+      for (const r of radii) {
+        const x = r * Math.sin(a);
+        const z = r * Math.cos(a);
+        if (habitat.walkable(actor, x, z, true)) {
+          return { x, z, angle: a, r };
+        }
+      }
     }
-    const midpoint = (left + right) * 0.5;
-    const chest = floor + h * 0.36;
+    return null;
+  }
+
+  function findStance(stroke, preferPalm) {
+    const { body, h } = actor;
+    const first = stroke.samples[0].point;
+    const firstAngle = clamp(Math.atan2(first.x, first.z), -0.66, 0.66);
     const open = [];
     const tryStance = (x, z, angle, tool, rank) => {
-      const yaw = angle + (tool === "palm" ? 1.48 : 0.81);
+      const yaw = angle + (tool === "palm" ? 1.42 : 0.78);
       const id = x.toFixed(2) + "/" + z.toFixed(2) + "/" + tool;
       if (rejected.has(id)) return;
       open.push({ x, z, yaw, tool, rank, id });
     };
 
-    if (preferPalm && stroke.length < 0.36) {
-      const stanceAngle = midpoint - 0.035;
-      for (const r of [1.827, 1.815, 1.795]) {
-        const x = r * Math.sin(stanceAngle),
-          z = r * Math.cos(stanceAngle);
-        const shoulderR = r + h * 0.33;
-        const sx = Math.sin(midpoint) * shoulderR,
-          sz = Math.cos(midpoint) * shoulderR;
-        const reach = rig.writingHand.reach + 0.019;
-        if (
-          habitat.walkable(actor, x, z, true) &&
-          stroke.samples.every(
-            ({ point }) =>
-              Math.hypot(point.x - sx, point.y - chest, point.z - sz) <= reach,
-          )
-        )
-          tryStance(x, z, midpoint, "palm", 2 - r);
-      }
-    }
-
-    for (const angle of [
-      midpoint,
-      Math.atan2(first.x, first.z),
-      midpoint - 0.15,
-      midpoint + 0.15,
-      -0.66,
-      -0.47,
-      -0.26,
-      0,
-      0.26,
-      0.47,
-      0.66,
-    ]) {
-      for (const r of [1.78, 1.69, 1.58, 1.45]) {
-        const x = r * Math.sin(angle),
-          z = r * Math.cos(angle);
+    const startLow = first.y <= floor + h * 1.08;
+    // Always prioritize walking right to the START of each stroke so every stroke begins with fresh footsteps!
+    const offsets = [0, -0.04, 0.04, -0.09, 0.09, -0.16, 0.16, -0.24, 0.24];
+    for (const off of offsets) {
+      const a = clamp(firstAngle - 0.03 + off, -0.66, 0.66);
+      const radii = startLow && preferPalm
+        ? [1.64, 1.59, 1.53, 1.46, 1.38]
+        : [1.58, 1.52, 1.63, 1.44, 1.36];
+      for (const r of radii) {
+        const x = r * Math.sin(a);
+        const z = r * Math.cos(a);
         if (!habitat.walkable(actor, x, z, true)) continue;
-        let span = 0;
-        for (const { point } of stroke.samples)
-          span = Math.max(
-            span,
-            Math.hypot(point.x - x, point.y - chest, point.z - z),
-          );
-        const steps = Math.hypot(x - body.position.x, z - body.position.z);
-        tryStance(x, z, angle, "pen", 2 + span + steps * 0.48);
+        const distToStart = Math.hypot(first.x - x, first.z - z);
+        const tool = startLow && preferPalm && r >= 1.56 && Math.abs(off) <= 0.1 ? "palm" : "pen";
+        const rank = (tool === "palm" ? 0 : 0.65) + distToStart * 1.4 + Math.abs(off) * 1.8;
+        tryStance(x, z, firstAngle, tool, rank);
+        break;
       }
     }
     open.sort((a, b) => a.rank - b.rank);
@@ -302,15 +453,14 @@ export function createPawWriting(
       if (path.length) return { candidate, path };
     }
 
-    // If a temporary obstruction closes the walking lane, the pen can
-    // span the distance from Bubu's current footing.
+    // Fallback: stand where we are and extend pen only if completely blocked.
     const x = body.position.x,
       z = body.position.z;
     return {
       candidate: {
         x,
         z,
-        yaw: Math.atan2(middle.x - x, middle.z - z) + 0.62,
+        yaw: Math.atan2(first.x - x, first.z - z) + 0.62,
         tool: "pen",
         id: "current",
       },
@@ -404,7 +554,7 @@ export function createPawWriting(
       actor.up.y > 0.96 && Math.hypot(body.velocity.x, body.velocity.z) < 0.1;
     if (
       route.length <= 1 &&
-      distance < (stand.tool === "palm" ? 0.022 : 0.11) &&
+      distance < (stand.tool === "palm" ? 0.065 : 0.12) &&
       facing &&
       planted
     ) {
@@ -454,9 +604,14 @@ export function createPawWriting(
       }
     } else if (active && state === "lifting") {
       released += dt;
+      const nextStroke = strokes[strokeIndex];
+      if (nextStroke) {
+        contact.lerp(nextStroke.samples[0].point, 1 - Math.exp(-dt * 8.5));
+      }
       if (released >= 0.26) {
         if (strokeIndex === strokes.length) stop("done");
         else {
+          // Always re-plan & walk to each new stroke's starting position!
           stand = null;
           state = "walking";
         }
@@ -466,17 +621,20 @@ export function createPawWriting(
       if (state === "walking") travel(dt);
     }
 
-    const writing = stable && ["reaching", "palm", "pen"].includes(state);
-    pose.brace = lerp(pose.brace, writing ? 1 : 0, 1 - Math.exp(-dt * 9));
+    const liftingBridge =
+      stable && state === "lifting" && strokeIndex < strokes.length;
+    const writing =
+      stable && (["reaching", "palm", "pen"].includes(state) || liftingBridge);
+    pose.brace = lerp(pose.brace, writing ? 1 : 0, 1 - Math.exp(-dt * 6.2));
     pose.palmLean = lerp(
       pose.palmLean,
-      writing && stand.tool === "palm" ? pose.brace : 0,
-      1 - Math.exp(-dt * 11),
+      writing && stand?.tool === "palm" ? pose.brace : 0,
+      1 - Math.exp(-dt * 7.0),
     );
     pose.focus = lerp(
       pose.focus,
       writing || state === "lifting" ? 1 : 0,
-      1 - Math.exp(-dt * 8),
+      1 - Math.exp(-dt * 5.8),
     );
     retracting = !writing;
   }
@@ -487,14 +645,25 @@ export function createPawWriting(
     if (tool === "palm") {
       handGoal.copy(contact).addScaledVector(normal, -0.08 * (1 - armLift));
     } else {
+      // Aim the entire arm dynamically toward the active stroke contact point!
+      // The telescoping pen only bridges the remaining gap when out of bare-arm reach.
       globe.worldToLocal(rig.shoulder.getWorldPosition(shoulder));
-      handGoal.copy(shoulder).addScaledVector(normal, rig.reach * 0.68);
-      handGoal.y += clamp((contact.y - shoulder.y) * 0.24, -0.054, 0.096);
-      if (handGoal.distanceTo(contact) < 0.115)
-        handGoal.addScaledVector(normal, -0.055);
+      hover.copy(contact).sub(shoulder);
+      const dist = hover.length();
+      if (dist > 0.001) {
+        const armReach = Math.min(dist - 0.09, rig.reach * 0.9);
+        handGoal.copy(shoulder).addScaledVector(hover.divideScalar(dist), Math.max(0.08, armReach));
+      } else {
+        handGoal.copy(shoulder).addScaledVector(normal, rig.reach * 0.68);
+      }
+      if (handGoal.distanceTo(contact) < 0.1)
+        handGoal.addScaledVector(normal, -0.05);
     }
-    if (armLift < 0.18) handSmooth.copy(handGoal);
-    handSmooth.lerp(handGoal, tool === "palm" ? 1 : 1 - Math.exp(-dt * 20));
+    if (armLift < 0.12) handSmooth.copy(handGoal);
+    handSmooth.lerp(
+      handGoal,
+      1 - Math.exp(-dt * (tool === "palm" ? 16 : 11.5)),
+    );
     globe.localToWorld(worldContact.copy(handSmooth));
     worldNormal.copy(normal).transformDirection(globe.matrixWorld);
     globe.worldToLocal(
@@ -503,7 +672,7 @@ export function createPawWriting(
     if (tool === "pen" && extension > 0.015)
       return pen.aim(grip, contact, extension);
     pen.hide();
-    return tool === "palm" && grip.distanceTo(contact) < 0.027;
+    return tool === "palm" && grip.distanceTo(contact) < 0.055;
   }
 
   function canPalm(stroke) {
@@ -544,21 +713,29 @@ export function createPawWriting(
     currentUV.copy(from.uv);
     if (to) currentUV.lerp(to.uv, (distance - from.at) / (to.at - from.at));
     toSurface(currentUV, contact);
-    // Shift around the pane while keeping the pen tip on the original stroke.
-    if (stand.tool === "pen" && length > 0.28 && stand.id !== "current") {
-      const first = samples[0].point;
-      const startAngle = Math.atan2(first.x, first.z);
-      const contactAngle = Math.atan2(contact.x, contact.z);
-      const shift = clamp(contactAngle - startAngle, -0.32, 0.32);
-      const radius = Math.hypot(stand.x, stand.z);
-      const angle = Math.atan2(stand.x, stand.z) + shift;
-      const target = {
-        x: radius * Math.sin(angle),
-        z: radius * Math.cos(angle),
-      };
-      if (habitat.walkable(actor, target.x, target.z, true)) {
-        steer(target, true);
-        walkingTarget.yaw = stand.yaw + shift * 0.4;
+    // Continuously walk & step legs along the curved glass arc while drawing!
+    // Dynamically use bare paw when reachable; smoothly extend pen ONLY for high/out-of-reach points.
+    const contactAngle = clamp(Math.atan2(contact.x, contact.z), -0.66, 0.66);
+    const handRig = actor.rig.writingHand;
+    globe.worldToLocal(handRig.shoulder.getWorldPosition(shoulder));
+    const shoulderDist = shoulder.distanceTo(contact);
+    const tooHigh = contact.y > floor + actor.h * 1.06;
+    const curTool = stand?.tool || "palm";
+    const needPen =
+      tooHigh ||
+      (curTool === "pen"
+        ? shoulderDist > handRig.reach + 0.12
+        : shoulderDist > handRig.reach + 0.19);
+    const nextTool = needPen ? "pen" : "palm";
+    if (stand) {
+      stand.tool = nextTool;
+      state = nextTool;
+      const spot = findWalkableArcSpot(contactAngle - 0.03, nextTool === "palm");
+      if (spot) {
+        stand.x = spot.x;
+        stand.z = spot.z;
+        stand.yaw = contactAngle + (nextTool === "palm" ? 1.42 : 0.78);
+        steer(spot, true);
       }
     }
     ink.wipe(currentUV, width, style, radius);
@@ -566,22 +743,29 @@ export function createPawWriting(
   }
 
   function update(dt) {
+    updateNibShimmer(dt, Boolean(actor && inkOpen && !retracting));
     if (!actor) return;
     const tool = stand?.tool || previousTool;
-    armLift = lerp(armLift, retracting ? 0 : 1, 1 - Math.exp(-dt * 15));
-    extension =
-      state === "pen"
-        ? 1
-        : lerp(
-            extension,
-            !retracting && tool === "pen" ? 1 : 0,
-            1 - Math.exp(-dt * 16),
-          );
+    const liftingBridge =
+      state === "lifting" && strokeIndex < strokes.length;
+    const targetArmLift = retracting ? 0 : liftingBridge ? 0.72 : 1;
+    armLift = lerp(
+      armLift,
+      targetArmLift,
+      1 - Math.exp(-dt * (retracting ? 6.5 : 8.2)),
+    );
+    const targetExt =
+      !retracting && tool === "pen" ? (liftingBridge ? 0.62 : 1) : 0;
+    extension = lerp(
+      extension,
+      targetExt,
+      1 - Math.exp(-dt * (state === "pen" ? 11.5 : 8.5)),
+    );
     if (armLift < 0.015 || !tool) {
       pen.hide();
       return;
     }
-    if (retracting) {
+    if (retracting || liftingBridge) {
       moveHand(dt, previousTool || tool);
       return;
     }
@@ -596,13 +780,8 @@ export function createPawWriting(
         (tool === "palm" && pose.palmLean < 0.94)
       )
         return;
-      if (tool === "palm" && (!touches || !canPalm(stroke))) {
-        rejected.add(stand.id);
-        // Keep the complete stroke for the pen if this stance cannot
-        // reach each point with the real forearm.
-        preferPen = true;
-        stand = null;
-        state = "walking";
+      if (tool === "palm" && !touches) {
+        stand.tool = "pen";
         return;
       }
       if (!touches && tool === "pen") return;
@@ -644,6 +823,9 @@ export function createPawWriting(
     prepare,
     update,
     accepts,
+    setCandyCane(enabled) {
+      pen.setCandyCane(enabled);
+    },
     showGuide(visible) {
       guide.visible = visible;
     },

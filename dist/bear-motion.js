@@ -506,8 +506,8 @@ export function createBearMotion(model, height, kind, centered = false) {
         hipUp,
         (-lowering + height * 0.039 * palmLean) / hipUnits,
       )
-      .addScaledVector(hipForward, (height * 0.028 * writeBrace) / hipUnits)
-      .addScaledVector(hipSide, (height * 0.15 * palmLean) / hipUnits);
+      .addScaledVector(hipForward, (height * 0.018 * writeBrace) / hipUnits)
+      .addScaledVector(hipSide, (height * 0.075 * palmLean) / hipUnits);
     rotate(
       hipJoint,
       -0.84 * sit + 0.03 * writeBrace + 0.035 * cold,
@@ -716,7 +716,10 @@ export function createBearMotion(model, height, kind, centered = false) {
         step.toe * pace,
         sit,
       );
-      const legLock = Math.max(writeBrace, tucked > 0.001 ? tuckBlend : 0);
+      const legLock = Math.max(
+        writeBrace * (1 - smoothstep(walk, 0.03, 0.2)),
+        tucked > 0.001 ? tuckBlend : 0,
+      );
       if (!legLock) continue;
       const joints = [thigh, shin, foot];
       joints.forEach((joint, index) => {
@@ -751,7 +754,7 @@ export function createBearMotion(model, height, kind, centered = false) {
       const soleHeight = Math.min(...footHeights());
       if (Number.isFinite(soleHeight))
         suspension.position.y =
-          planted * clamp(-soleHeight, -0.022 * height, 0.032 * height);
+          planted * clamp(-soleHeight, -0.048 * height, 0.032 * height);
     }
     if (sit > 0.001) {
       const ground = groundHeight(
@@ -776,6 +779,7 @@ export function createBearMotion(model, height, kind, centered = false) {
     eye,
     footHeights,
     groundHeight,
+    head: head.object,
     chest: chest.object,
     writingHand: mesh
       ? {
@@ -804,6 +808,8 @@ export function createGlobeBearMotion(rig, height, kind) {
     lookPitch = 0;
   const look = new THREE.Vector3();
   const forward = new THREE.Vector3();
+  let smoothLean = 0;
+  const blendedWeather = { cold: 0, huddle: 0, peer: 0, up: 0, catch: 0, dust: 0, scan: 0 };
   const yawQ = new THREE.Quaternion();
   const damp = (value, target, speed, dt) =>
     lerp(value, target, 1 - Math.exp(-speed * dt));
@@ -840,7 +846,7 @@ export function createGlobeBearMotion(rig, height, kind) {
         smoothstep(speed, 0.026, 0.18) *
           onFeet *
           smoothstep(bear.quiet, 0.74, 1.17),
-        10,
+        6.2,
         dt,
       );
       // Advance in proportion to distance covered by the body.
@@ -861,7 +867,7 @@ export function createGlobeBearMotion(rig, height, kind) {
         expression[key] = damp(
           expression[key],
           (pose[key] || 0) * attentive,
-          13,
+          6.8,
           dt,
         );
       }
@@ -883,8 +889,8 @@ export function createGlobeBearMotion(rig, height, kind) {
           clamp(-Math.atan2(look.y, Math.hypot(look.x, look.z)), -0.24, 0.19) *
           focus;
       }
-      lookYaw = damp(lookYaw, yaw, 11, dt);
-      lookPitch = damp(lookPitch, pitch, 11, dt);
+      lookYaw = damp(lookYaw, yaw, 5.8, dt);
+      lookPitch = damp(lookPitch, pitch, 5.8, dt);
       const wave = expression.wave;
       const comfort = heat * (1 - smoothstep(fireDistance, 0.75, 0.99));
       warming = damp(
@@ -905,12 +911,32 @@ export function createGlobeBearMotion(rig, height, kind) {
         0.85,
       );
       const writeBrace = writingPose?.brace || 0;
+      const weatherFade = 1 - smoothstep(writeBrace, 0, 0.45);
+      const wp = bear.weatherPose;
+      if (wp && weatherFade > 0.001) {
+        blendedWeather.cold = (wp.cold || 0) * weatherFade;
+        blendedWeather.huddle = (wp.huddle || 0) * weatherFade;
+        blendedWeather.peer = (wp.peer || 0) * weatherFade;
+        blendedWeather.up = (wp.up || 0) * weatherFade;
+        blendedWeather.catch = (wp.catch || 0) * weatherFade;
+        blendedWeather.dust = (wp.dust || 0) * weatherFade;
+        blendedWeather.scan = (wp.scan || 0) * weatherFade;
+      } else {
+        blendedWeather.cold = blendedWeather.huddle = blendedWeather.peer =
+          blendedWeather.up = blendedWeather.catch = blendedWeather.dust = blendedWeather.scan = 0;
+      }
+      const targetLean = clamp(
+        (velocity.x * forward.z - velocity.z * forward.x) * 0.75,
+        -0.5,
+        0.5,
+      );
+      smoothLean = damp(smoothLean, targetLean, 7.2, dt);
       rig.sample(age, {
         ...expression,
         writeBrace,
         palmLean: writingPose?.palmLean || 0,
         writingFocus: writingPose,
-        weather: writingPose?.brace > 0.01 ? null : bear.weatherPose,
+        weather: blendedWeather,
         lookYaw,
         lookPitch,
         warm: Math.max(expression.warm, warming * 0.65) * (1 - writeBrace),
@@ -937,13 +963,13 @@ export function createGlobeBearMotion(rig, height, kind) {
         reaction,
         tucked,
         heat,
-        strideDirection: clamp(along / Math.max(0.035, speed), -1, 1),
+        strideDirection:
+          writeBrace > 0.15 && speed > 0.025
+            ? (Math.abs(along) > 0.015 ? Math.sign(along) : 1) *
+              Math.max(0.7, Math.abs(along) / Math.max(0.035, speed))
+            : clamp(along / Math.max(0.035, speed), -1, 1),
         greeting: wave * (kind === "bubu" ? 0.24 : 0.49) + warming * 0.28,
-        lean: clamp(
-          (velocity.x * forward.z - velocity.z * forward.x) * 0.75,
-          -0.5,
-          0.5,
-        ),
+        lean: smoothLean,
       });
     },
   };

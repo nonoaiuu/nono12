@@ -70,8 +70,13 @@
         pointer-events: none;
         text-shadow: 0 2px 8px #150c13;
       }
-      .brand small {
+      .brand-top {
         display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .brand small {
+        display: inline-flex;
         gap: 10px;
         align-items: center;
         color: #ffdb97;
@@ -81,9 +86,30 @@
       }
       .brand small:after {
         content: "";
-        width: 38px;
+        width: 28px;
         height: 1px;
         background: #ffdb97a8;
+      }
+      .brand-douyin {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 3px 10px 3px 4px;
+        border-radius: 999px;
+        background: rgba(30, 12, 16, 0.52);
+        border: 1px solid rgba(255, 219, 151, 0.42);
+        backdrop-filter: blur(8px);
+        color: #ffecc8;
+        font: 600 12px/1 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        letter-spacing: 0.03em;
+        text-shadow: none;
+      }
+      .brand-douyin img {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 1px solid rgba(255, 224, 158, 0.75);
       }
       .brand strong {
         display: block;
@@ -163,6 +189,9 @@
         padding: 4px 9px;
         border-radius: 36px;
         backdrop-filter: blur(14px);
+      }
+      #controls button[hidden] {
+        display: none !important;
       }
       #controls button {
         padding: 0 14px;
@@ -771,7 +800,10 @@
         cursor: none;
       }
       @media (max-width: 360px) {
-        #controls button {
+        #controls button[hidden] {
+        display: none !important;
+      }
+      #controls button {
           min-width: 45px !important;
           padding: 0 5px !important;
         }
@@ -794,7 +826,10 @@
         #controls {
           bottom: 5px;
         }
-        #controls button {
+        #controls button[hidden] {
+        display: none !important;
+      }
+      #controls button {
           height: 34px;
         }
       }
@@ -835,7 +870,10 @@
           gap: 0;
           padding: 2px 4px;
         }
-        #controls button {
+        #controls button[hidden] {
+        display: none !important;
+      }
+      #controls button {
           font-size: 12px;
           padding: 0 8px;
           height: 36px;
@@ -850,7 +888,10 @@
         }
       }
       @media (max-width: 510px) {
-        #controls button {
+        #controls button[hidden] {
+        display: none !important;
+      }
+      #controls button {
           flex-direction: column;
           height: 54px;
           padding: 0 clamp(4px, 1.35vw, 9px);
@@ -891,7 +932,10 @@
         #writing-tools {
           bottom: 48px;
         }
-        #controls button {
+        #controls button[hidden] {
+        display: none !important;
+      }
+      #controls button {
           height: 30px;
         }
         #controls {
@@ -1121,43 +1165,18 @@
       .bear-face {
         display: inline-block;
         position: relative;
-        width: 20px;
-        height: 17px;
-        border-radius: 48% 48% 46% 46%;
-        background: #d99d70;
-        box-shadow: inset 0 -2px #a96a4540;
-      }
-      .bear-face::before {
-        content: "";
-        position: absolute;
-        inset: -3px 1px auto;
-        height: 7px;
-        background:
-          radial-gradient(circle at 3px 3px, #d99d70 3px, transparent 3.5px),
-          radial-gradient(circle at 15px 3px, #d99d70 3px, transparent 3.5px);
-      }
-      .bear-face::after {
-        content: "ᴡ";
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: 1px;
-        text-align: center;
-        font: bold 9px Georgia;
-        color: #54392c;
-        line-height: 15px;
-        background:
-          radial-gradient(circle at 5px 7px, #46332c 1px, transparent 1.3px),
-          radial-gradient(circle at 15px 7px, #46332c 1px, transparent 1.3px);
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background-image: url("./assets/avatar_bubu.png");
+        background-size: cover;
+        background-position: center;
+        border: 1.5px solid rgba(255, 240, 206, 0.72);
+        box-shadow: 0 2px 6px rgba(18, 6, 8, 0.38);
+        flex: none;
       }
       .bear-face-yier {
-        background: #f6f4ea;
-        box-shadow: inset 0 -2px #a3a8a535;
-      }
-      .bear-face-yier::before {
-        background:
-          radial-gradient(circle at 3px 3px, #383b3c 3px, transparent 3.5px),
-          radial-gradient(circle at 15px 3px, #383b3c 3px, transparent 3.5px);
+        background-image: url("./assets/avatar_yier.png");
       }
       .writing-brush-option,
       #writing-actions button {
@@ -1195,6 +1214,833 @@
           width: 18px;
           transform: scale(0.9);
         }
+      }
+
+      /* === ROYAL CHRISTMAS CRIMSON-RED & BURNISHED GOLD UI (Default Christmas Theme) === */
+      #temperature .climate-body {
+        bottom: 28px;
+        width: 320px;
+        padding: 13px 13px 12px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+        border-radius: 20px;
+        color: #fff4e4;
+        background:
+          radial-gradient(ellipse at 18% 0%, rgba(220, 44, 62, 0.24), transparent 58%),
+          radial-gradient(ellipse at 86% 100%, rgba(242, 196, 106, 0.16), transparent 54%),
+          linear-gradient(158deg, rgba(66, 12, 20, 0.95) 0%, rgba(30, 6, 12, 0.97) 100%);
+        border: 1.5px solid rgba(242, 198, 112, 0.72);
+        box-shadow:
+          0 20px 48px rgba(12, 2, 6, 0.72),
+          0 0 28px rgba(168, 22, 36, 0.24),
+          inset 0 1px 0 rgba(255, 240, 204, 0.36);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+      }
+      #temperature .climate-zone {
+        padding: 10px 9px 9px;
+        border-radius: 14px;
+        background: linear-gradient(180deg, rgba(255, 245, 224, 0.06), rgba(255, 245, 224, 0.02));
+        border: 1px solid rgba(236, 192, 104, 0.26);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 6px;
+      }
+      #temperature .climate-zone:nth-child(2) {
+        background: linear-gradient(180deg, rgba(110, 216, 255, 0.08), rgba(40, 100, 140, 0.04));
+        border-color: rgba(126, 214, 248, 0.3);
+      }
+      #temperature .climate-reading {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 2px;
+        margin-bottom: 8px;
+        font-size: 11.5px;
+        color: #f3dca8;
+      }
+      #temperature .climate-zone:nth-child(2) .climate-reading {
+        color: #a8e4fc;
+      }
+      #temperature .climate-reading small {
+        display: block;
+        margin: 0;
+        color: rgba(226, 214, 192, 0.62);
+        font-size: 9.8px;
+      }
+      #temperature .climate-reading output {
+        font-size: 21px;
+        font-weight: 800;
+        font-family: Georgia, serif;
+        color: #fff4da;
+        text-shadow: 0 0 14px rgba(255, 204, 112, 0.42);
+        margin-top: 2px;
+      }
+      #temperature .climate-zone:nth-child(2) .climate-reading output {
+        color: #dbf6ff;
+        text-shadow: 0 0 14px rgba(108, 214, 255, 0.42);
+      }
+      #temperature[data-cold] #outside-temperature {
+        color: #7ee2ff;
+        text-shadow: 0 0 16px rgba(56, 189, 248, 0.65);
+      }
+      #temperature .climate-actions {
+        grid-template-columns: 1fr;
+        gap: 5px;
+      }
+      .snow-rate-box {
+        margin-top: 6px;
+        padding: 5px 7px 4px;
+        border-radius: 10px;
+        background: rgba(120, 208, 248, 0.08);
+        border: 1px solid rgba(120, 208, 248, 0.24);
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+      .snow-rate-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 10px;
+        color: #bfeaff;
+        font-weight: 700;
+      }
+      #snow-amount {
+        width: 100%;
+        height: 14px;
+        accent-color: #7dd3fc;
+        cursor: pointer;
+      }
+      #stage[data-theme="cake"] .snow-rate-box {
+        background: rgba(244, 143, 177, 0.12);
+        border-color: rgba(244, 143, 177, 0.36);
+      }
+      #stage[data-theme="cake"] .snow-rate-head {
+        color: #9c2542;
+      }
+      #stage[data-theme="cake"] #snow-amount {
+        accent-color: #e64872;
+      }
+      #temperature .climate-actions button {
+        min-height: 29px;
+        border-radius: 999px;
+        border: 1px solid rgba(236, 192, 104, 0.24);
+        background: rgba(255, 248, 236, 0.05);
+        color: #e8dcc4;
+        font-size: 11px;
+        font-weight: 700;
+        transition: all 0.18s ease;
+      }
+      #temperature .climate-actions .climate-cool {
+        color: #bfeaff;
+        border-color: rgba(120, 208, 248, 0.28);
+      }
+      #temperature .climate-actions .climate-warm {
+        color: #ffe0a8;
+        border-color: rgba(238, 186, 102, 0.28);
+      }
+      #temperature .climate-actions button:hover {
+        transform: translateY(-1px);
+        background: rgba(255, 246, 224, 0.12);
+      }
+      #temperature .climate-cool[aria-pressed="true"] {
+        border-color: #7dd3fc;
+        background: linear-gradient(135deg, rgba(14, 132, 184, 0.92), rgba(10, 74, 114, 0.96));
+        color: #ffffff;
+        box-shadow: 0 4px 14px rgba(56, 189, 248, 0.36);
+      }
+      #temperature .climate-warm[aria-pressed="true"] {
+        border-color: #f6c46a;
+        background: linear-gradient(135deg, rgba(188, 92, 34, 0.94), rgba(124, 48, 20, 0.96));
+        color: #fffaf0;
+        box-shadow: 0 4px 14px rgba(234, 146, 56, 0.38);
+      }
+      #temperature .climate-status {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 6px 9px;
+        border-radius: 12px;
+        background: rgba(236, 192, 104, 0.08);
+        border: 1px solid rgba(236, 192, 104, 0.2);
+      }
+      #temperature #glass-state {
+        padding: 3px 9px;
+        font-size: 10.5px;
+        font-weight: 700;
+        background: rgba(236, 192, 104, 0.22);
+        color: #ffe8b6;
+      }
+      #temperature[data-mist] #glass-state {
+        background: linear-gradient(135deg, #0ea5e9, #0284c7);
+        color: #ffffff;
+        box-shadow: 0 2px 12px rgba(14, 165, 233, 0.42);
+      }
+      #temperature #climate-hint {
+        font-size: 10.5px;
+        font-weight: 500;
+        color: rgba(238, 224, 198, 0.85);
+      }
+
+      /* Royal Christmas Crimson-Velvet & Burnished-Gold Fog-Writing Floating Palette */
+      #writing-tools {
+        width: min(556px, calc(100% - 24px));
+        padding: 11px 14px 12px;
+        gap: 9px 12px;
+        border-radius: 22px;
+        color: #fff5e6;
+        background:
+          radial-gradient(ellipse at 14% 0%, rgba(220, 44, 62, 0.22), transparent 55%),
+          radial-gradient(ellipse at 90% 100%, rgba(242, 196, 106, 0.16), transparent 52%),
+          linear-gradient(158deg, rgba(66, 12, 20, 0.95) 0%, rgba(30, 6, 12, 0.97) 100%);
+        border: 1.5px solid rgba(242, 198, 112, 0.72);
+        box-shadow:
+          0 18px 46px rgba(12, 2, 6, 0.72),
+          0 0 24px rgba(168, 22, 36, 0.22),
+          inset 0 1px 0 rgba(255, 240, 204, 0.36);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+      }
+      #writing-tools::before {
+        inset: 4px;
+        border-radius: 17px;
+        border: 1px solid rgba(236, 192, 104, 0.18);
+      }
+      #writing-tools::after {
+        display: none;
+      }
+      .writing-seal {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        color: #132520;
+        border: 1.5px solid #fff0c4;
+        background: linear-gradient(135deg, #f8d88a, #c79038);
+        box-shadow: 0 3px 12px rgba(226, 174, 82, 0.42);
+      }
+      #writing-title {
+        color: #ffecc4;
+        font-size: 14.5px;
+        font-weight: 700;
+        font-family: Georgia, "Microsoft YaHei", serif;
+        letter-spacing: 0.05em;
+        margin: 0 0 2px;
+      }
+      #writing-hint,
+      #writing-tools[data-ready] #writing-hint {
+        color: rgba(226, 218, 202, 0.78);
+        font-size: 11px;
+        font-weight: 500;
+      }
+      #writing-tools[data-ready] #writing-hint::before {
+        background: #7ee2ff;
+        box-shadow: 0 0 8px rgba(126, 226, 255, 0.85);
+      }
+      .writing-cast {
+        background: rgba(6, 14, 18, 0.56);
+        border: 1px solid rgba(236, 192, 104, 0.34);
+        border-radius: 999px;
+        padding: 3px 4px 3px 34px;
+      }
+      .writing-cast legend {
+        color: rgba(232, 208, 166, 0.76);
+        left: 10px;
+        font-weight: 700;
+      }
+      .writing-cast span {
+        color: #eadbc0;
+        border-radius: 999px;
+        min-height: 27px;
+        padding: 0 10px;
+        font-weight: 700;
+      }
+      .writing-cast input:checked + span {
+        color: #12241f;
+        background: linear-gradient(135deg, #fbe4ac, #daa248);
+        box-shadow: 0 3px 10px rgba(226, 174, 82, 0.38);
+      }
+      .writing-brush-option {
+        min-height: 30px;
+        padding: 0 11px;
+        border-radius: 999px;
+        color: #efe2ca;
+        border: 1px solid rgba(236, 192, 104, 0.28);
+        background: rgba(255, 248, 234, 0.06);
+        font-size: 11.5px;
+        font-weight: 700;
+        transition: all 0.16s ease;
+      }
+      .writing-brushes input:checked + .writing-brush-option {
+        color: #12241f;
+        border-color: #fbe3a8;
+        background: linear-gradient(135deg, #fce8b8, #dfa64c);
+        box-shadow: 0 3px 10px rgba(226, 174, 82, 0.35);
+      }
+      .writing-width {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 0 6px;
+        color: rgba(238, 222, 192, 0.88);
+        font-size: 11.5px;
+        font-weight: 700;
+      }
+      #brush-width {
+        accent-color: #ecc068;
+      }
+      #brush-width-value {
+        color: #ffe8b4;
+        font-weight: 800;
+        min-width: 16px;
+        text-align: center;
+      }
+      #writing-actions {
+        gap: 6px;
+      }
+      #writing-actions button {
+        min-height: 31px;
+        padding: 0 11px;
+        border-radius: 999px;
+        color: #efe2ca;
+        border: 1px solid rgba(236, 192, 104, 0.28);
+        background: rgba(255, 248, 234, 0.07);
+        font-size: 11.5px;
+        font-weight: 700;
+        transition: all 0.16s ease;
+      }
+      #writing-actions button:not(:disabled):hover {
+        border-color: #fbe3a8;
+        background: rgba(255, 246, 224, 0.14);
+        transform: translateY(-1px);
+      }
+      #writing-actions #finish-writing:not(:disabled) {
+        color: #12241f;
+        padding: 0 16px;
+        border: 1.5px solid #fff2cc;
+        background: linear-gradient(135deg, #fce39f 0%, #d89b3c 100%);
+        box-shadow: 0 4px 16px rgba(226, 174, 82, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      }
+      #writing-tools[data-tracing] {
+        padding: 8px 14px;
+        gap: 10px;
+        border-radius: 999px;
+      }
+
+      /* === Vintage Cinema Projector Studio Panel (Docked Bottom-Right, Unobstructed View!) === */
+      #projector-panel {
+        position: absolute;
+        bottom: 72px;
+        right: 20px;
+        z-index: 10;
+        width: min(332px, calc(100vw - 24px));
+        padding: 13px 14px 12px;
+        border-radius: 20px;
+        color: #fff4e4;
+        background:
+          radial-gradient(ellipse at 18% 0%, rgba(220, 44, 62, 0.24), transparent 58%),
+          radial-gradient(ellipse at 86% 100%, rgba(242, 196, 106, 0.16), transparent 54%),
+          linear-gradient(158deg, rgba(66, 12, 20, 0.94) 0%, rgba(28, 6, 12, 0.97) 100%);
+        border: 1.5px solid rgba(242, 198, 112, 0.72);
+        box-shadow:
+          0 20px 48px rgba(12, 2, 6, 0.72),
+          0 0 28px rgba(168, 22, 36, 0.24),
+          inset 0 1px 0 rgba(255, 240, 204, 0.36);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        font-size: 12px;
+      }
+      #projector-panel[hidden] {
+        display: none;
+      }
+      #stage.clean #projector-panel,
+      #stage.playing #projector-panel {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .proj-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .proj-title {
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        color: #ffedc4;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .proj-head-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .proj-power-btn {
+        height: 26px;
+        padding: 0 11px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        border: 1px solid rgba(242, 198, 112, 0.45);
+        background: rgba(255, 245, 224, 0.08);
+        color: #f4dfba;
+        cursor: pointer;
+      }
+      .proj-power-btn[aria-pressed="true"] {
+        color: #1c1008;
+        background: linear-gradient(135deg, #fce5a8, #dda244);
+        border-color: #fff3cf;
+        box-shadow: 0 2px 10px rgba(226, 174, 82, 0.42);
+      }
+      .proj-close-btn {
+        width: 26px;
+        height: 26px;
+        padding: 0;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 232, 188, 0.24);
+        background: rgba(255, 255, 255, 0.06);
+        color: #ebd6b4;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      .proj-sec-label {
+        font-size: 11px;
+        font-weight: 700;
+        color: rgba(246, 226, 188, 0.82);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 5px;
+      }
+      .proj-modes {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+      .proj-mode-btn {
+        height: 30px;
+        padding: 0 6px;
+        border-radius: 10px;
+        border: 1px solid rgba(242, 198, 112, 0.28);
+        background: rgba(255, 248, 234, 0.06);
+        color: #f0e0c4;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.16s ease;
+        white-space: nowrap;
+      }
+      .proj-mode-btn:hover {
+        background: rgba(255, 248, 234, 0.12);
+      }
+      .proj-mode-btn[aria-pressed="true"] {
+        color: #1c1008;
+        background: linear-gradient(135deg, #fce5a8, #dda244);
+        border-color: #fff3cf;
+        box-shadow: 0 2px 10px rgba(226, 174, 82, 0.35);
+      }
+      .proj-speed-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 9px;
+        border-radius: 12px;
+        background: rgba(255, 248, 234, 0.05);
+        border: 1px solid rgba(242, 198, 112, 0.22);
+      }
+      #proj-speed {
+        flex: 1;
+        accent-color: #ecc068;
+        cursor: pointer;
+      }
+      #proj-speed-val {
+        font-weight: 800;
+        color: #ffe8b4;
+        min-width: 34px;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .proj-add-btn {
+        height: 24px;
+        padding: 0 9px;
+        border-radius: 999px;
+        border: 1px solid rgba(246, 206, 122, 0.55);
+        background: rgba(246, 206, 122, 0.14);
+        color: #ffeab8;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .proj-add-btn:hover {
+        background: rgba(246, 206, 122, 0.26);
+      }
+      .proj-thumbs {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        padding: 2px 1px 4px;
+        scrollbar-width: thin;
+      }
+      .proj-thumb {
+        position: relative;
+        flex: 0 0 54px;
+        height: 44px;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 2px solid rgba(242, 198, 112, 0.25);
+        background: #1a0f12;
+        cursor: pointer;
+        opacity: 0.42;
+        transition: all 0.16s ease;
+      }
+      .proj-thumb.active {
+        opacity: 1;
+        border-color: #f6ce7a;
+        box-shadow: 0 2px 8px rgba(246, 206, 122, 0.28);
+      }
+      .proj-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .proj-thumb-badge {
+        position: absolute;
+        left: 3px;
+        bottom: 2px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: rgba(24, 12, 10, 0.78);
+        color: #ffe6a8;
+        font-size: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+      }
+      .proj-thumb-del {
+        position: absolute;
+        top: 2px;
+        right: 2px;
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        border: 0;
+        padding: 0;
+        background: rgba(168, 22, 36, 0.88);
+        color: #fff;
+        font-size: 10px;
+        line-height: 1;
+        cursor: pointer;
+      }
+      #stage[data-theme="wood"] #projector-panel {
+        background:
+          radial-gradient(ellipse at 18% 0%, rgba(238, 184, 112, 0.18), transparent 56%),
+          linear-gradient(155deg, rgba(64, 34, 22, 0.95), rgba(34, 18, 14, 0.97));
+        border-color: rgba(230, 184, 114, 0.65);
+      }
+      #stage[data-theme="cake"] #projector-panel {
+        color: #6b2d34;
+        background:
+          radial-gradient(ellipse at 18% 0%, #ffffff, transparent 58%),
+          linear-gradient(160deg, #fffdf9 0%, #ffeef3 100%);
+        border: 2px solid #f48fb1;
+        box-shadow: 0 18px 44px rgba(90, 24, 42, 0.34), inset 0 1px 0 #ffffff;
+      }
+      #stage[data-theme="cake"] .proj-title,
+      #stage[data-theme="cake"] .proj-sec-label,
+      #stage[data-theme="cake"] #proj-speed-val { color: #9c2542; }
+      #stage[data-theme="cake"] .proj-mode-btn,
+      #stage[data-theme="cake"] .proj-power-btn,
+      #stage[data-theme="cake"] .proj-close-btn,
+      #stage[data-theme="cake"] .proj-add-btn {
+        color: #823442;
+        background: rgba(244, 143, 177, 0.14);
+        border-color: rgba(244, 143, 177, 0.45);
+      }
+      #stage[data-theme="cake"] .proj-mode-btn[aria-pressed="true"],
+      #stage[data-theme="cake"] .proj-power-btn[aria-pressed="true"] {
+        color: #ffffff;
+        background: linear-gradient(135deg, #f45d82, #d42a52);
+        border-color: #ffd6e0;
+      }
+      #stage[data-theme="cake"] .proj-speed-row {
+        background: rgba(255, 255, 255, 0.78);
+        border-color: rgba(244, 143, 177, 0.4);
+      }
+      #stage[data-theme="cake"] #proj-speed { accent-color: #e64872; }
+
+      #demo-menu {
+        position: absolute;
+        top: 66px;
+        right: 22px;
+        z-index: 12;
+        width: 242px;
+        padding: 10px;
+        border-radius: 18px;
+        color: #fff4e4;
+        background:
+          radial-gradient(ellipse at 20% 0%, rgba(220, 44, 62, 0.24), transparent 58%),
+          linear-gradient(158deg, rgba(62, 12, 20, 0.96), rgba(26, 6, 12, 0.98));
+        border: 1.5px solid rgba(242, 198, 112, 0.72);
+        box-shadow: 0 18px 42px rgba(10, 2, 6, 0.72), inset 0 1px 0 rgba(255, 240, 204, 0.34);
+        backdrop-filter: blur(18px);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      #demo-menu[hidden] {
+        display: none;
+      }
+      #stage.playing #demo-menu,
+      #stage.clean #demo-menu {
+        display: none;
+      }
+      .demo-menu-title {
+        font-size: 11.5px;
+        font-weight: 800;
+        color: #ffe9b8;
+        padding: 2px 4px 4px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .demo-menu-btn {
+        width: 100%;
+        height: auto;
+        min-height: 40px;
+        padding: 7px 11px;
+        border-radius: 12px;
+        border: 1px solid rgba(242, 198, 112, 0.28);
+        background: rgba(255, 248, 234, 0.06);
+        color: #fff2dc;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 2px;
+        text-align: left;
+        cursor: pointer;
+        transition: all 0.16s ease;
+      }
+      .demo-menu-btn:hover {
+        background: rgba(246, 206, 122, 0.2);
+        border-color: #fce5a8;
+        transform: translateY(-1px);
+      }
+      .demo-menu-btn b {
+        font-size: 12px;
+        color: #ffeab8;
+      }
+      .demo-menu-btn small {
+        font-size: 10px;
+        color: rgba(242, 224, 196, 0.76);
+      }
+      /* === Top-Right 4-Theme Switcher Dock (Leaves Sculpted Top Cap 100% Unobstructed!) === */
+      #theme-dock {
+        position: absolute;
+        top: 66px;
+        right: 22px;
+        z-index: 9;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 5px;
+        border-radius: 999px;
+        background: rgba(60, 10, 18, 0.84);
+        border: 1px solid rgba(242, 198, 112, 0.56);
+        box-shadow: 0 8px 24px rgba(12, 2, 6, 0.5), inset 0 1px 0 rgba(255, 245, 220, 0.26);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        transition: opacity 0.25s ease, transform 0.25s ease;
+      }
+      #stage.clean #theme-dock,
+      #stage.playing #theme-dock {
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-10px);
+      }
+      .theme-btn {
+        border: 1px solid transparent;
+        background: transparent;
+        color: rgba(244, 232, 210, 0.84);
+        border-radius: 999px;
+        padding: 5px 12px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 0.18s ease;
+      }
+      .theme-btn:hover {
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .theme-btn[aria-pressed="true"] {
+        color: #13221d;
+        background: linear-gradient(135deg, #fce5a8, #dda244);
+        border-color: #fff3cf;
+        box-shadow: 0 3px 12px rgba(226, 174, 82, 0.38);
+      }
+
+      /* Theme 1: WOOD (Warm Walnut & Antique Brass UI) */
+      #stage[data-theme="wood"] #theme-dock {
+        background: rgba(46, 24, 16, 0.84);
+        border-color: rgba(230, 184, 114, 0.55);
+      }
+      #stage[data-theme="wood"] #temperature .climate-body,
+      #stage[data-theme="wood"] #writing-tools {
+        background:
+          radial-gradient(ellipse at 18% 0%, rgba(238, 184, 112, 0.18), transparent 56%),
+          linear-gradient(155deg, rgba(64, 34, 22, 0.95), rgba(34, 18, 14, 0.97));
+        border-color: rgba(230, 184, 114, 0.65);
+      }
+
+      /* Theme 2: TECH (Brushed Titanium & Cyan Cyber HUD UI) */
+      #stage[data-theme="tech"] #theme-dock {
+        background: rgba(8, 17, 30, 0.86);
+        border-color: rgba(82, 229, 255, 0.52);
+        box-shadow: 0 8px 26px rgba(2, 10, 22, 0.65), 0 0 18px rgba(56, 217, 255, 0.18);
+      }
+      #stage[data-theme="tech"] .theme-btn[aria-pressed="true"] {
+        color: #061422;
+        background: linear-gradient(135deg, #7eeeff, #22c1ee);
+        border-color: #d8f8ff;
+        box-shadow: 0 3px 14px rgba(56, 217, 255, 0.5);
+      }
+      #stage[data-theme="tech"] #temperature .climate-body,
+      #stage[data-theme="tech"] #writing-tools {
+        border-radius: 14px;
+        background:
+          radial-gradient(ellipse at 15% 0%, rgba(56, 217, 255, 0.18), transparent 55%),
+          linear-gradient(160deg, rgba(10, 20, 36, 0.95), rgba(5, 11, 22, 0.98));
+        border-color: rgba(82, 229, 255, 0.62);
+        box-shadow: 0 18px 46px rgba(2, 8, 18, 0.78), 0 0 24px rgba(56, 217, 255, 0.18);
+      }
+      #stage[data-theme="tech"] .writing-seal,
+      #stage[data-theme="tech"] .writing-cast input:checked + span,
+      #stage[data-theme="tech"] .writing-brushes input:checked + .writing-brush-option,
+      #stage[data-theme="tech"] #writing-actions #finish-writing:not(:disabled) {
+        color: #061422;
+        background: linear-gradient(135deg, #7eeeff, #1fb8e8);
+        border-color: #d2f6ff;
+        box-shadow: 0 3px 14px rgba(56, 217, 255, 0.42);
+      }
+      #stage[data-theme="tech"] #writing-title { color: #9cf2ff; }
+      #stage[data-theme="tech"] #brush-width { accent-color: #38d9ff; }
+
+      /* Theme 3: CAKE (Strawberry-Cream Patisserie Fairy UI) */
+      #stage[data-theme="cake"] #theme-dock {
+        background: rgba(255, 248, 244, 0.92);
+        border-color: rgba(244, 132, 166, 0.65);
+        box-shadow: 0 8px 24px rgba(125, 36, 58, 0.25);
+      }
+      #stage[data-theme="cake"] .theme-btn { color: #8c4452; }
+      #stage[data-theme="cake"] .theme-btn[aria-pressed="true"] {
+        color: #ffffff;
+        background: linear-gradient(135deg, #f45d82, #d42a52);
+        border-color: #ffd1dc;
+        box-shadow: 0 3px 12px rgba(212, 42, 82, 0.35);
+      }
+      #stage[data-theme="cake"] #temperature .climate-body,
+      #stage[data-theme="cake"] #writing-tools {
+        color: #6b2d34;
+        background:
+          radial-gradient(ellipse at 18% 0%, #ffffff, transparent 58%),
+          linear-gradient(160deg, #fffdf9 0%, #ffeef3 100%);
+        border: 2px solid #f48fb1;
+        box-shadow: 0 18px 44px rgba(90, 24, 42, 0.38), inset 0 1px 0 #ffffff;
+      }
+      #stage[data-theme="cake"] #temperature .climate-zone {
+        background: rgba(255, 255, 255, 0.82);
+        border-color: rgba(244, 143, 177, 0.42);
+      }
+      #stage[data-theme="cake"] #temperature .climate-reading,
+      #stage[data-theme="cake"] #temperature .climate-reading output,
+      #stage[data-theme="cake"] #temperature #climate-hint,
+      #stage[data-theme="cake"] #writing-title { color: #8c203b; text-shadow: none; }
+      #stage[data-theme="cake"] #temperature[data-cold] #outside-temperature {
+        color: #0e6ca3;
+        text-shadow: none;
+      }
+      #stage[data-theme="cake"] #temperature .climate-actions button {
+        background: #ffffff;
+        color: #7c2d3d;
+        border-color: rgba(232, 128, 160, 0.48);
+        box-shadow: 0 2px 6px rgba(140, 32, 59, 0.08);
+      }
+      #stage[data-theme="cake"] #temperature .climate-actions .climate-cool {
+        color: #0e5c8a;
+        background: #eef8ff;
+        border-color: #7cc4ea;
+      }
+      #stage[data-theme="cake"] #temperature .climate-actions .climate-warm {
+        color: #a34315;
+        background: #fff5ea;
+        border-color: #e6a86e;
+      }
+      #stage[data-theme="cake"] #temperature .climate-actions .climate-cool[aria-pressed="true"] {
+        color: #ffffff;
+        background: linear-gradient(135deg, #1b93cf, #0e6599);
+        border-color: #0d5c8c;
+      }
+      #stage[data-theme="cake"] #temperature .climate-actions .climate-warm[aria-pressed="true"] {
+        color: #ffffff;
+        background: linear-gradient(135deg, #e8587a, #c7284e);
+        border-color: #b82044;
+      }
+      #stage[data-theme="cake"] #temperature .climate-status {
+        background: rgba(255, 255, 255, 0.86);
+        border-color: rgba(244, 143, 177, 0.45);
+      }
+      #stage[data-theme="cake"] #glass-state {
+        color: #8c203b;
+        background: rgba(244, 143, 177, 0.24);
+        border: 1px solid rgba(220, 92, 130, 0.36);
+        font-weight: 700;
+      }
+      #stage[data-theme="cake"] #temperature[data-mist] #glass-state {
+        color: #0c5c8a;
+        background: #dff3ff;
+        border-color: #7cc4ea;
+      }
+      #stage[data-theme="cake"] #temperature .climate-reading small,
+      #stage[data-theme="cake"] #writing-hint { color: #9e5a66; }
+      #stage[data-theme="cake"] .writing-seal,
+      #stage[data-theme="cake"] .writing-cast input:checked + span,
+      #stage[data-theme="cake"] #writing-actions #finish-writing:not(:disabled) {
+        color: #ffffff;
+        background: linear-gradient(135deg, #f45d82, #d42a52);
+        border-color: #ffd6e0;
+      }
+      #stage[data-theme="cake"] .writing-cast {
+        background: rgba(244, 143, 177, 0.16);
+        border-color: rgba(244, 143, 177, 0.45);
+      }
+      #stage[data-theme="cake"] .writing-cast span,
+      #stage[data-theme="cake"] .writing-brush-option,
+      #stage[data-theme="cake"] .writing-width,
+      #stage[data-theme="cake"] #writing-actions button {
+        color: #823442;
+        background: rgba(255, 255, 255, 0.9);
+        border-color: rgba(244, 143, 177, 0.45);
+      }
+      #stage[data-theme="cake"] .writing-width { background: transparent; border: 0; }
+      #stage[data-theme="cake"] #brush-width { accent-color: #e63e66; }
+      @media (max-width: 720px) {
+        #theme-dock { top: 58px; padding: 3px 4px; gap: 2px; }
+        .theme-btn { padding: 4px 8px; font-size: 11px; }
       }
     </style>
   </head>
@@ -1290,10 +2136,28 @@
       <symbol id="chevron-right" viewBox="0 0 24 24">
         <path d="m9 18 6-6-6-6" />
       </symbol>
+      <symbol id="refresh-cw" viewBox="0 0 24 24">
+        <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+        <path d="M3 3v5h5" />
+        <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+        <path d="M16 16h5v5" />
+      </symbol>
+      <symbol id="film-projector" viewBox="0 0 24 24">
+        <rect x="2" y="7" width="14" height="10" rx="2" />
+        <path d="m16 10 6-3v10l-6-3" />
+        <circle cx="6.5" cy="12" r="1.5" />
+      </symbol>
     </svg>
     <main id="stage">
       <div class="brand">
-        <small>nono</small><strong>一二布布 · 圣诞水晶球</strong>
+        <div class="brand-top">
+          <small>nono</small>
+          <span class="brand-douyin">
+            <img src="./assets/nono_avatar.jpg" alt="nono" />
+            抖音号 63285927814
+          </span>
+        </div>
+        <strong>一二布布 · 圣诞水晶球</strong>
       </div>
       <nav aria-label="场景工具">
         <button
@@ -1322,6 +2186,30 @@
           data-icon="scan"
         ></button>
       </nav>
+      <div id="theme-dock" role="group" aria-label="切换水晶球主题风格">
+        <a href="./index.html" class="theme-btn" style="text-decoration:none;border-right:1px solid rgba(255,232,190,0.22);border-radius:999px;margin-right:2px;" title="前往一二布布 · 圣诞树木屋">🏠 圣诞树</a>
+        <button type="button" class="theme-btn" data-theme-key="wood" aria-pressed="false">🪵 木质</button>
+        <button type="button" class="theme-btn" data-theme-key="cake" aria-pressed="false">🎂 蛋糕</button>
+        <button type="button" class="theme-btn" data-theme-key="christmas" aria-pressed="true">🎄 圣诞</button>
+      </div>
+      <div id="demo-menu" role="menu" aria-label="一键录制演示脚本" hidden>
+        <div class="demo-menu-title">
+          <span>🎬 自动导演录制演示</span>
+          <span style="font-size:10px;opacity:.75">ESC 停止</span>
+        </div>
+        <button type="button" class="demo-menu-btn" data-demo="mejalo">
+          <b>⚡ mefalo · 高燃卡点大片 (45s)</b>
+          <small>强震屏运镜 → 旋转切布布视角 → 清透流光画心 → 投影 → 点火融雪</small>
+        </button>
+        <button type="button" class="demo-menu-btn" data-demo="last_christmas">
+          <b>🎄 Last Christmas · 浪漫大片 (38s)</b>
+          <small>智能人声避让 → 积雪戴帽画心 → 蛋糕反差 → 副歌投影</small>
+        </button>
+        <button type="button" class="demo-menu-btn" data-demo="first_snow">
+          <b>❄️ 等一场雪 · 治愈微电影 (42s)</b>
+          <small>2°降温熄壁炉 → 布布框内亲手画心 → 胶片烧灼投影</small>
+        </button>
+      </div>
       <details id="temperature">
         <summary>
           <span class="climate-title">
@@ -1367,6 +2255,13 @@
                 点火升温
               </button>
             </div>
+            <div class="snow-rate-box" title="调节雪花数量与降温速度">
+              <div class="snow-rate-head">
+                <span>❄️ 雪量</span>
+                <span id="snow-amount-label">中雪</span>
+              </div>
+              <input id="snow-amount" type="range" min="0.25" max="2.0" step="0.05" value="1.0" />
+            </div>
           </div>
           <div class="climate-zone" role="group" aria-label="球外温度">
             <div class="climate-reading">
@@ -1408,21 +2303,17 @@
         </div>
       </details>
       <div id="controls" role="group" aria-label="水晶球互动">
-        <button id="weather" data-icon="snowflake" aria-pressed="false">
-          下雪</button
-        ><i></i>
-        <button id="fire" data-icon="flame" aria-pressed="false">点火</button
-        ><i></i>
+        <button id="weather" data-icon="snowflake" aria-pressed="false" hidden>下雪</button>
+        <button id="fire" data-icon="flame" aria-pressed="false" hidden>点火</button>
+        <button id="hold" data-icon="hand" aria-pressed="false" hidden>拿起</button>
+        <button id="shake" data-icon="move-3d" hidden>摇一摇</button>
         <button
-          id="hold"
-          data-icon="hand"
+          id="climate-toggle"
+          data-icon="thermometer"
           aria-pressed="false"
-          title="拿起后拖动倾斜"
+          title="温控系统：下雪降温 / 点火升温 / 室内外调温"
         >
-          拿起</button
-        ><i></i>
-        <button id="shake" data-icon="move-3d" title="摇一摇 (空格)">
-          摇一摇</button
+          温控</button
         ><i></i>
         <button
           id="write-fog"
@@ -1434,8 +2325,47 @@
         </button>
         <i></i>
         <button id="other" style="display: none"></button>
-        <button id="view" data-icon="eye" title="切换到布布视角">熊视角</button>
+        <button id="view" data-icon="eye" title="切换到布布视角">熊视角</button><i></i>
+        <button id="spin-globe" data-icon="refresh-cw" aria-pressed="false" title="水晶球360°八音盒旋转 (或按 ←/→ 微调角度)">旋转</button><i></i>
+        <button id="projector" data-icon="film-projector" aria-pressed="false" title="投影系统：墙面放映 / 放映模式 / 照片与速度">投影</button>
+        <button id="projector-upload" style="display: none" hidden>塞照片</button>
+        <input id="projector-files" type="file" accept="image/*" multiple hidden />
       </div>
+      <section id="projector-panel" aria-label="胶片投影系统" hidden>
+        <div class="proj-head">
+          <span class="proj-title">🎬 胶片投影系统</span>
+          <div class="proj-head-actions">
+            <button type="button" id="proj-power" class="proj-power-btn" aria-pressed="false">开启投影</button>
+            <button type="button" id="proj-close" class="proj-close-btn" title="收起面板">✕</button>
+          </div>
+        </div>
+        <div>
+          <div class="proj-sec-label"><span>视觉大片转场</span></div>
+          <div class="proj-modes" id="proj-modes">
+            <button type="button" class="proj-mode-btn" data-mode="shard_shatter" aria-pressed="true" title="64块不规则玻璃晶体蛛网碎裂 + 空间倾斜磁吸重组">碎片重组</button>
+            <button type="button" class="proj-mode-btn" data-mode="vortex_flash" aria-pressed="false" title="7层同心反旋时空漩涡 + 横向电影耀斑 + 震屏">漩涡时空</button>
+            <button type="button" class="proj-mode-btn" data-mode="portal_dive" aria-pressed="false" title="倾斜无限画中画穿越：光门旋转冲向镜头">镜头穿心</button>
+            <button type="button" class="proj-mode-btn" data-mode="cube_flip" aria-pressed="false" title="倾斜3D透视魔方翻折 + 动态高光扫过">3D魔方翻</button>
+            <button type="button" class="proj-mode-btn" data-mode="film_burn" aria-pressed="false" title="35mm复古胶片灼烧溶穿 + 火星四溅">胶片烧灼</button>
+            <button type="button" class="proj-mode-btn" data-mode="cyber_glitch" aria-pressed="false" title="倾斜赛博RGB三色撕裂 + 重低音震屏">霓虹故障</button>
+          </div>
+        </div>
+        <div>
+          <div class="proj-sec-label"><span>放映速度</span><span id="proj-speed-val">1.0×</span></div>
+          <div class="proj-speed-row">
+            <span style="font-size:10px;opacity:.75">慢</span>
+            <input id="proj-speed" type="range" min="0.3" max="2.5" step="0.1" value="1.0" />
+            <span style="font-size:10px;opacity:.75">快</span>
+          </div>
+        </div>
+        <div>
+          <div class="proj-sec-label">
+            <span>胶片照片（点选启用/跳转）</span>
+            <button type="button" id="proj-add-photo" class="proj-add-btn">+ 加照片</button>
+          </div>
+          <div class="proj-thumbs" id="proj-thumbs"></div>
+        </div>
+      </section>
       <section id="writing-tools" aria-labelledby="writing-title" hidden>
         <div class="writing-header">
           <div class="writing-heading">
@@ -1532,6 +2462,8 @@
       import { createGlassCondensation } from "./globe-condensation.js";
       import { createPawWriting } from "./globe-paw-writing.js";
       import { winterRoom } from "./globe-room.js";
+      import { createGlobeProjector } from "./globe-projector.js";
+      import { createSnowglobeThemes, THEME_META } from "./globe-themes.js";
       const $ = (id) => document.getElementById(id);
       document.querySelector(".brand strong").textContent = copy.title;
       function icon(button, name, label) {
@@ -1558,9 +2490,9 @@
           return a + (b - a) * random();
         }
         const scene = new THREE.Scene();
-        scene.background = new THREE.Color(0x101929);
-        scene.fog = new THREE.FogExp2(0x101929, 0.035);
-        const camera = new THREE.PerspectiveCamera(34, 16 / 9, 0.1, 90);
+        scene.background = new THREE.Color(0x1f140d);
+        scene.fog = new THREE.FogExp2(0x241913, 0.0055);
+        const camera = new THREE.PerspectiveCamera(34, 16 / 9, 0.1, 180);
         const renderer = new THREE.WebGLRenderer({
           antialias: true,
           powerPreference: "high-performance",
@@ -1809,41 +2741,8 @@
           material.color.convertSRGBToLinear();
           return material;
         }
-        const timber = timberMaterial(0xa9663e),
-          baseTimber = timberMaterial(0x794428);
-        // Turned wood base with continuous lathed silhouette and brass shoulders.
-        const baseProfile = [
-          [0, 0.08],
-          [1.76, 0.08],
-          [2.02, 0.1],
-          [2.15, 0.18],
-          [2.17, 0.33],
-          [2.12, 0.45],
-          [1.98, 0.5],
-          [2, 0.57],
-          [2.09, 0.61],
-          [2.08, 0.67],
-          [1.98, 0.72],
-          [1.94, 0.91],
-          [1.9, 0.97],
-          [0, 0.97],
-        ];
-        mesh(
-          new THREE.LatheGeometry(
-            baseProfile.map((p) => new THREE.Vector2(...p)),
-            128,
-          ),
-          baseTimber,
-          globe,
-        );
-        torus(globe, 2.095, 0.025, 0.61, brass);
-        torus(globe, 1.96, 0.025, 0.86, brass);
-        torus(globe, 2.12, 0.022, 0.2, brass);
-        torus(globe, 1.945, 0.028, 0.96, ivoryGlow);
-        for (let i = 0; i < 36; i++) {
-          const a = (i * TAU) / 36;
-          bulb(globe, Math.sin(a) * 1.97, 0.92, Math.cos(a) * 1.97, 0.026);
-        }
+        const timber = timberMaterial(0xa9663e);
+        // (4 complete 3D Theme Pedestals, Caps & Climate Gauges are built by createSnowglobeThemes)
         // Snow island with an uneven radial surface and soft connected edge drifts.
         function snowIsland(radius, height, parent) {
           const positions = [],
@@ -1991,19 +2890,28 @@
             0,
           );
           panel.rotation.z = -side * 0.72;
-          const roofSnow = new THREE.PlaneGeometry(1.04, 1.44, 14, 18);
+          const roofSnow = new THREE.PlaneGeometry(1.04, 1.44, 18, 24);
           roofSnow.rotateX(-Math.PI / 2);
           const a = roofSnow.attributes.position;
-          for (let i = 0; i < a.count; i++)
-            a.setY(
-              i,
-              0.025 +
-                Math.sin(a.getX(i) * 17 + a.getZ(i) * 9) * 0.012 +
-                random() * 0.022,
-            );
+          for (let i = 0; i < a.count; i++) {
+            const vx = a.getX(i), vz = a.getZ(i);
+            // Organic multi-octave drift heightfield so snow emerges patch-by-patch out of the brown roof as it accumulates!
+            const drift =
+              0.022 * Math.sin(vx * 6.5 + vz * 4.2) +
+              0.016 * Math.cos(vx * 11.3 - vz * 7.8) +
+              0.012 * Math.sin(vx * 19.0 + vz * 13.5) +
+              random() * 0.014;
+            a.setY(i, 0.032 + drift);
+          }
           roofSnow.computeVertexNormals();
+          const roofSnowCaps = house.userData.roofSnowCaps || (house.userData.roofSnowCaps = []);
           const cap = mesh(roofSnow, floorSnow, house, side * 0.4, 1.72, 0);
           cap.rotation.z = -side * 0.72;
+          cap.userData.roofSide = side;
+          cap.userData.basePos = cap.position.clone();
+          cap.visible = false;
+          mark(cap, "roofSnow");
+          roofSnowCaps.push(cap);
           const puffs = [];
           for (let j = 0; j < 16; j++)
             puffs.push({
@@ -2014,10 +2922,17 @@
               sy: 0.045,
               sz: 0.07,
             });
-          instances(house, sphereGeometry, floorSnow, puffs);
+          const eavePuffs = instances(house, sphereGeometry, floorSnow, puffs);
+          eavePuffs.userData.isEave = true;
+          eavePuffs.visible = false;
+          roofSnowCaps.push(eavePuffs);
           rod(house, [0, 2.04, 0.71], [side * 0.83, 1.33, 0.71], 0.04, beams);
         }
-        rod(house, [0, 2.04, -0.72], [0, 2.04, 0.72], 0.065, floorSnow);
+        const ridgeSnow = rod(house, [0, 2.04, -0.72], [0, 2.04, 0.72], 0.065, floorSnow);
+        ridgeSnow.userData.isRidge = true;
+        ridgeSnow.userData.baseScale = ridgeSnow.scale.clone();
+        ridgeSnow.visible = false;
+        house.userData.roofSnowCaps.push(ridgeSnow);
         const iceMat = standard(0xb9d9ed, 0.2, 0.1);
         for (let i = 0; i < 22; i++) {
           const side = i % 2 ? -1 : 1,
@@ -2161,7 +3076,8 @@
           roughness: 0.86,
           side: THREE.DoubleSide,
         });
-        // Layered pine branches, individual snow clumps, spiral fairy lights and ornaments.
+        // Original realistic pine-needle Christmas tree — with ALL smooth cones removed
+        // and replaced by dense layered pine fronds + natural pine-frond apex!
         function christmasTree(
           parent,
           x,
@@ -2174,64 +3090,63 @@
           tree.position.set(x, y, z);
           parent.add(tree);
           tree.scale.setScalar(height / 2.6);
+          // Slim wooden trunk running up the center (hidden inside the pine fronds)
           mesh(
-            new THREE.CylinderGeometry(0.075, 0.11, 0.55, 12),
+            new THREE.CylinderGeometry(0.035, 0.11, 2.25, 12),
             timber,
             tree,
             0,
-            0.24,
+            1.1,
             0,
           );
           const foliage = [],
             snowTips = [];
-          for (let level = 0; level < 10; level++) {
-            const ly = 0.3 + level * 0.213,
-              radius = 0.87 * (1 - level / 11.3);
-            mesh(
-              new THREE.ConeGeometry(radius, 0.55, 14),
-              level % 2 ? pineMid : pineDark,
-              tree,
-              0,
-              ly + 0.23,
-              0,
-            );
-            const branches = 16 - level;
+          for (let level = 0; level < 12; level++) {
+            const ly = 0.28 + level * 0.188,
+              radius = 0.89 * (1 - level / 12.6);
+            const branches = Math.max(7, 18 - level);
             for (let j = 0; j < branches; j++) {
               const a = (j / branches) * TAU + level * 0.65,
-                r = radius * 0.57;
-              const span = radius * (0.53 + 0.075 * Math.sin(j * 2.1 + level));
+                r = radius * 0.42;
+              const span = radius * (0.72 + 0.08 * Math.sin(j * 2.1 + level));
               foliage.push({
                 x: Math.sin(a) * r,
-                y: ly + 0.13 + 0.037 * Math.sin(j * 1.7 + level),
+                y: ly + 0.13 + 0.032 * Math.sin(j * 1.7 + level),
                 z: Math.cos(a) * r,
-                sx: Math.max(0.082, radius * 0.54),
-                sy: 0.26 + radius * 0.16,
+                sx: Math.max(0.095, radius * 0.62),
+                sy: 0.28 + radius * 0.18,
                 sz: span,
-                rx: 0.28 + 0.14 * Math.sin(j * 2.2),
+                rx: 0.24 + 0.12 * Math.sin(j * 2.2) - level * 0.025,
                 ry: a,
               });
-              if (j % 2 === 0)
+              if (j % 2 === 0 && level < 10)
                 snowTips.push({
-                  x: Math.sin(a) * (r + span * 0.37),
-                  y: ly + 0.205,
-                  z: Math.cos(a) * (r + span * 0.37),
-                  sx: radius * 0.18,
-                  sy: 0.026,
-                  sz: radius * 0.25,
+                  x: Math.sin(a) * (r + span * 0.44),
+                  y: ly + 0.2,
+                  z: Math.cos(a) * (r + span * 0.44),
+                  sx: radius * 0.17,
+                  sy: 0.024,
+                  sz: radius * 0.24,
                   ry: a,
                 });
             }
           }
+          // Natural upright pine-needle crown tuft at the apex (replaces the old smooth top cone!)
+          for (let k = 0; k < 5; k++) {
+            const a = (k / 5) * TAU;
+            foliage.push({
+              x: Math.sin(a) * 0.02,
+              y: 2.38,
+              z: Math.cos(a) * 0.02,
+              sx: 0.11,
+              sy: 0.22,
+              sz: 0.26,
+              rx: -1.18,
+              ry: a,
+            });
+          }
           instances(tree, pineBough, needles, foliage);
-          instances(tree, sphereGeometry, floorSnow, snowTips);
-          mesh(
-            new THREE.ConeGeometry(0.16, 0.51, 12),
-            pineMid,
-            tree,
-            0,
-            2.47,
-            0,
-          );
+          tree.userData.snowTipsMesh = instances(tree, sphereGeometry, floorSnow, snowTips);
           if (decorated) {
             const points = [];
             for (let i = 0; i < 190; i++) {
@@ -2293,10 +3208,10 @@
               ivoryGlow,
               tree,
               0,
-              2.7,
+              2.68,
               0,
             );
-            halo(tree, 0, 2.7, 0.03, 0.8, 0.65);
+            halo(tree, 0, 2.68, 0.03, 0.8, 0.65);
             const light = new THREE.PointLight(0xffc25d, 0.8, 3, 2);
             light.position.set(0, 1.4, 0.6);
             tree.add(light);
@@ -2322,61 +3237,137 @@
         christmasTree(globe, -1.32, FLOOR, -0.92, 1.45, false);
         habitat.obstacle(-0.95, -0.38, 1.26, 1.43, 1.19);
         habitat.obstacle(1.51, -0.5, 0.44, 0.83, 0.5);
-        function present(x, z, size, color) {
+        // === BOUTIQUE LUXURY CHRISTMAS GIFT BOXES (Beveled Silhouettes, Patterned Foil Paper & Lush Satin Bows) ===
+        function makeGiftPaperMat(baseHex, patternType) {
+          const c = document.createElement("canvas");
+          c.width = c.height = 256;
+          const g = c.getContext("2d");
+          g.fillStyle = baseHex;
+          g.fillRect(0, 0, 256, 256);
+          if (patternType === "stripes") {
+            g.strokeStyle = "rgba(255, 224, 152, 0.36)";
+            g.lineWidth = 7;
+            for (let x = -256; x < 512; x += 28) {
+              g.beginPath(); g.moveTo(x, 0); g.lineTo(x + 256, 256); g.stroke();
+            }
+          } else if (patternType === "dots") {
+            g.fillStyle = "rgba(255, 250, 236, 0.52)";
+            for (let y = 16; y < 256; y += 32) {
+              for (let x = 16; x < 256; x += 32) {
+                g.beginPath();
+                g.arc(x + ((y / 32) % 2) * 16, y, 4.2, 0, Math.PI * 2);
+                g.fill();
+              }
+            }
+          } else {
+            // Classic Christmas gold tartan plaid
+            g.fillStyle = "rgba(255, 220, 140, 0.22)";
+            for (let i = 0; i < 256; i += 42) {
+              g.fillRect(i, 0, 10, 256);
+              g.fillRect(0, i, 256, 10);
+            }
+            g.fillStyle = "rgba(210, 32, 54, 0.25)";
+            for (let i = 18; i < 256; i += 42) {
+              g.fillRect(i, 0, 4, 256);
+              g.fillRect(0, i, 256, 4);
+            }
+          }
+          const tex = new THREE.CanvasTexture(c);
+          tex.encoding = THREE.sRGBEncoding;
+          tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+          return new THREE.MeshPhysicalMaterial({
+            map: tex,
+            roughness: 0.26,
+            metalness: 0.14,
+            clearcoat: 0.78,
+            clearcoatRoughness: 0.16,
+          });
+        }
+        function makeBeveledBoxGeo(w, h, d, r = 0.022) {
+          const s = new THREE.Shape();
+          const hw = w / 2 - r, hd = d / 2 - r;
+          s.moveTo(-hw, -hd - r);
+          s.lineTo(hw, -hd - r);
+          s.quadraticCurveTo(hw + r, -hd - r, hw + r, -hd);
+          s.lineTo(hw + r, hd);
+          s.quadraticCurveTo(hw + r, hd + r, hw, hd + r);
+          s.lineTo(-hw, hd + r);
+          s.quadraticCurveTo(-hw - r, hd + r, -hw - r, hd);
+          s.lineTo(-hw - r, -hd);
+          s.quadraticCurveTo(-hw - r, -hd - r, -hw, -hd - r);
+          const geo = new THREE.ExtrudeGeometry(s, {
+            depth: Math.max(0.01, h - r * 1.4),
+            bevelEnabled: true,
+            bevelThickness: r * 0.7,
+            bevelSize: r * 0.65,
+            bevelSegments: 3,
+            curveSegments: 8,
+          });
+          geo.rotateX(-Math.PI / 2);
+          geo.center();
+          return geo;
+        }
+        const giftBoxes = [];
+        function present(x, z, size, colorHex, patternType, ribbonHex = 0xf4c868) {
           const group = new THREE.Group();
-          group.position.set(x, FLOOR + 0.03, z);
+          group.position.set(x, FLOOR + 0.02, z);
           globe.add(group);
           mark(group, "gift");
-          habitat.obstacle(x, z, size, size, size * 0.82);
-          const paper = standard(color, 0.38, 0.1);
-          block(group, size, size * 0.82, size * 0.8, paper, 0, size * 0.41, 0);
-          block(
-            group,
-            size * 1.05,
-            0.045,
-            size * 0.85,
-            paper,
-            0,
-            size * 0.85,
-            0,
-          );
-          block(
-            group,
-            0.04,
-            size * 0.88,
-            size * 0.81,
-            brass,
-            0,
-            size * 0.44,
-            0,
-          );
-          block(
-            group,
-            size * 1.06,
-            0.04,
-            size * 0.85,
-            brass,
-            0,
-            size * 0.69,
-            0,
-          );
-          for (const side of [-1, 1]) {
-            const bow = mesh(
-              new THREE.TorusGeometry(size * 0.17, 0.018, 6, 20),
-              brass,
-              group,
-              side * size * 0.13,
-              size * 0.92,
-              0,
+          habitat.obstacle(x, z, size, size, size * 0.86);
+
+          const paper = makeGiftPaperMat(colorHex, patternType);
+          const ribbonMat = new THREE.MeshPhysicalMaterial({
+            color: new THREE.Color(ribbonHex).convertSRGBToLinear(),
+            metalness: 0.72,
+            roughness: 0.22,
+            clearcoat: 0.75,
+          });
+          const boxH = size * 0.76;
+          // Softly rounded beveled box body
+          mesh(makeBeveledBoxGeo(size, boxH, size * 0.86, size * 0.065), paper, group, 0, boxH * 0.5, 0);
+          // Wide lush satin ribbon bands wrapping all 4 sides
+          block(group, size * 0.17, boxH + 0.008, size * 0.88, ribbonMat, 0, boxH * 0.5, 0);
+          block(group, size + 0.018, boxH + 0.008, size * 0.17, ribbonMat, 0, boxH * 0.5, 0);
+
+          // Hinged Beveled Lid Pivot at back top edge
+          const lidPivot = new THREE.Group();
+          lidPivot.position.set(0, boxH, -size * 0.43);
+          group.add(lidPivot);
+          const lz = size * 0.43;
+          mesh(makeBeveledBoxGeo(size * 1.09, size * 0.18, size * 0.94, size * 0.055), paper, lidPivot, 0, size * 0.065, lz);
+          block(lidPivot, size * 0.175, size * 0.19, size * 0.96, ribbonMat, 0, size * 0.068, lz);
+          block(lidPivot, size * 1.11, size * 0.19, size * 0.175, ribbonMat, 0, size * 0.068, lz);
+
+          // Plump Double-Tiered Sculpted Satin Bow (4 full outer puffs + 4 inner curls + drooping ribbon tails + gold bell!)
+          const puffGeo = new THREE.SphereGeometry(size * 0.145, 16, 12);
+          for (let i = 0; i < 4; i++) {
+            const a = (i * Math.PI) / 2 + Math.PI / 4;
+            const lp = mesh(
+              puffGeo,
+              ribbonMat,
+              lidPivot,
+              Math.cos(a) * size * 0.155,
+              size * 0.22,
+              lz + Math.sin(a) * size * 0.14,
             );
-            bow.rotation.x = 0.9;
-            bow.rotation.y = side * 0.5;
-            bow.scale.y = 0.65;
+            lp.rotation.y = -a;
+            lp.rotation.z = -0.35;
+            lp.scale.set(1.35, 0.56, 0.72);
           }
+          // Cute drooping satin tails hugging the front lid edge
+          for (const s of [-1, 1]) {
+            const tail = block(lidPivot, size * 0.11, size * 0.22, size * 0.02, ribbonMat, s * size * 0.12, size * 0.11, lz + size * 0.47);
+            tail.rotation.z = -s * 0.34;
+            tail.rotation.x = -0.25;
+          }
+          // Sparkling golden knot & miniature jingle bell at center of bow
+          ball(lidPivot, size * 0.078, ribbonMat, 0, size * 0.22, lz);
+          ball(lidPivot, size * 0.045, ivoryGlow, 0, size * 0.265, lz + size * 0.05);
+          giftBoxes.push({ group, lidPivot, openTimer: 0 });
         }
-        present(-1.3, 0.71, 0.33, 0xa82031);
-        present(-1.06, 1, 0.27, 0xd99f4c);
-        present(1.29, 0.74, 0.32, 0x32717b);
+        present(-1.3, 0.71, 0.33, "#b8182e", "stripes", 0xf6cf74);
+        present(-1.06, 1, 0.27, "#e0aa4f", "dots", 0xc81a32);
+        present(1.29, 0.74, 0.32, "#165c62", "plaid", 0xf6cf74);
         const pit = new THREE.Group();
         pit.position.set(FIRE_X, FLOOR, FIRE_Z);
         globe.add(pit);
@@ -2502,19 +3493,49 @@
         );
         sparks.frustumCulled = false;
         fireGroup.add(sparks);
+        // Vintage Victorian Christmas Street Lanterns (Fluted Post, 6-Pane Brass Cage, Glow & Red Bow!)
+        const lampIron = new THREE.MeshPhysicalMaterial({
+          color: 0x262220, roughness: 0.35, metalness: 0.78, clearcoat: 0.4,
+        });
+        const lampGlassMat = new THREE.MeshBasicMaterial({
+          color: new THREE.Color(0xfff1c4).convertSRGBToLinear(),
+          transparent: true,
+          opacity: 0.9,
+          toneMapped: false,
+        });
+        const lampBowMat = standard(0xc8182e, 0.45, 0.08);
         function lamp(x, z) {
-          habitat.obstacle(x, z, 0.13, 0.78, 0.13);
-          rod(globe, [x, FLOOR, z], [x, FLOOR + 0.6, z], 0.018, brass);
-          block(globe, 0.13, 0.19, 0.13, paneMat, x, FLOOR + 0.64, z);
-          mesh(
-            new THREE.ConeGeometry(0.13, 0.11, 4),
-            beams,
-            globe,
-            x,
-            FLOOR + 0.79,
-            z,
-          ).rotation.y = Math.PI / 4;
-          bulb(globe, x, FLOOR + 0.64, z, 0.025);
+          habitat.obstacle(x, z, 0.14, 0.86, 0.14);
+          const lp = new THREE.Group();
+          lp.position.set(x, FLOOR, z);
+          globe.add(lp);
+          mesh(new THREE.CylinderGeometry(0.045, 0.078, 0.07, 8), lampIron, lp, 0, 0.035, 0);
+          mesh(new THREE.CylinderGeometry(0.032, 0.045, 0.06, 8), brass, lp, 0, 0.09, 0);
+          mesh(new THREE.CylinderGeometry(0.017, 0.026, 0.52, 12), lampIron, lp, 0, 0.36, 0);
+          torus(lp, 0.028, 0.008, 0.54, brass);
+          for (const s of [-1, 1]) {
+            const bLoop = mesh(new THREE.TorusGeometry(0.028, 0.009, 8, 16), lampBowMat, lp, s * 0.025, 0.51, 0.022);
+            bLoop.scale.set(1.1, 0.7, 0.6);
+          }
+          ball(lp, 0.014, brass, 0, 0.51, 0.028);
+          mesh(new THREE.CylinderGeometry(0.075, 0.048, 0.035, 6), lampIron, lp, 0, 0.60, 0);
+          mesh(new THREE.CylinderGeometry(0.078, 0.056, 0.175, 6), lampGlassMat, lp, 0, 0.70, 0);
+          for (let i = 0; i < 6; i++) {
+            const a = (i * TAU) / 6;
+            rod(
+              lp,
+              [Math.sin(a) * 0.058, 0.61, Math.cos(a) * 0.058],
+              [Math.sin(a) * 0.082, 0.79, Math.cos(a) * 0.082],
+              0.007,
+              brass,
+            );
+          }
+          mesh(new THREE.ConeGeometry(0.115, 0.095, 6), lampIron, lp, 0, 0.835, 0);
+          mesh(new THREE.ConeGeometry(0.096, 0.05, 6), floorSnow, lp, 0, 0.858, 0);
+          ball(lp, 0.018, brass, 0, 0.895, 0);
+          bulb(lp, 0, 0.70, 0, 0.028);
+          const lh = halo(lp, 0, 0.70, 0, 0.52, 0.72);
+          lh.material.color.setHex(0xffd27a);
         }
         lamp(-1.61, 0.58);
         lamp(1.52, 0.27);
@@ -2562,7 +3583,487 @@
           wrap.visible = false;
           return wrap;
         }
+        // === SEAMLESS SCULPTED 3D PLUSH SANTA HAT (Continuous Curved Loft + Cloud-Puff Sherpa Fur Brim!) ===
+        const santaRedMat = new THREE.MeshPhysicalMaterial({
+          color: new THREE.Color(0xc41428).convertSRGBToLinear(),
+          roughness: 0.62,
+          metalness: 0.03,
+          clearcoat: 0.18,
+          clearcoatRoughness: 0.65,
+        });
+        const santaFurMat = new THREE.MeshStandardMaterial({
+          color: new THREE.Color(0xfffbf4).convertSRGBToLinear(),
+          roughness: 0.94,
+          metalness: 0,
+        });
+        function makeSeamlessSantaConeGeo(h, side) {
+          // Single continuous lofted tube along a graceful S-curve spine — ZERO broken seams!
+          const spine = new THREE.CatmullRomCurve3([
+            new THREE.Vector3(0, 0, 0),
+            new THREE.Vector3(-side * 0.02 * h, 0.11 * h, -0.005 * h),
+            new THREE.Vector3(-side * 0.09 * h, 0.22 * h, -0.015 * h),
+            new THREE.Vector3(-side * 0.20 * h, 0.25 * h, -0.025 * h),
+            new THREE.Vector3(-side * 0.26 * h, 0.17 * h, -0.03 * h),
+          ]);
+          const rings = 24, segs = 22;
+          const frames = spine.computeFrenetFrames(rings, false);
+          const positions = [], indices = [];
+          for (let i = 0; i <= rings; i++) {
+            const t = i / rings;
+            const center = spine.getPointAt(t);
+            const N = frames.normals[i];
+            const B = frames.binormals[i];
+            const baseR = 0.185 * h * Math.pow(1 - t, 0.88) + 0.014 * h;
+            for (let j = 0; j <= segs; j++) {
+              const a = (j / segs) * TAU;
+              // Soft organic plush fabric crease ripple
+              const fold = 1 + 0.04 * Math.sin(t * Math.PI * 3) * Math.cos(a * 2);
+              const r = baseR * fold;
+              const px = center.x + (N.x * Math.cos(a) + B.x * Math.sin(a)) * r;
+              const py = center.y + (N.y * Math.cos(a) + B.y * Math.sin(a)) * r;
+              const pz = center.z + (N.z * Math.cos(a) + B.z * Math.sin(a)) * r;
+              positions.push(px, py, pz);
+            }
+          }
+          for (let i = 0; i < rings; i++) {
+            for (let j = 0; j < segs; j++) {
+              const a = i * (segs + 1) + j;
+              const b = a + segs + 1;
+              indices.push(a, b, a + 1, b, b + 1, a + 1);
+            }
+          }
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+          geo.setIndex(indices);
+          geo.computeVertexNormals();
+          return { geo, tip: spine.getPointAt(1) };
+        }
+        let santaHatTemplate = null;
+        const pendingSantaHats = [];
+        function mountSantaHatModel(hat, bear) {
+          if (!santaHatTemplate) return;
+          while (hat.children.length) hat.remove(hat.children[0]);
+          const clone = santaHatTemplate.clone(true);
+          const side = bear.kind === "bubu" ? -1 : 1;
+          // Normalized template has width=1.0, bottom at y=0, centered at x=0,z=0
+          const targetWidth = 0.49 * bear.h;
+          clone.scale.setScalar(targetWidth);
+          clone.rotation.y = side < 0 ? 0.14 : -0.14;
+          hat.add(clone);
+        }
+        function buildSantaHat(bear) {
+          const hat = new THREE.Group();
+          bear.pivot.add(hat);
+          const side = bear.kind === "bubu" ? -1 : 1;
+          hat.position.set(0, 0.328 * bear.h, 0.018 * bear.h);
+          hat.rotation.z = side * 0.11;
+          hat.rotation.x = -0.05;
+          if (santaHatTemplate) {
+            mountSantaHatModel(hat, bear);
+          } else {
+            pendingSantaHats.push({ hat, bear });
+          }
+          hat.visible = false;
+          return hat;
+        }
+
+        // Soft Fluffy Circular Snow-Puff Particle Pool (360 particles for continuous tiered tree cascade & roof slope avalanche!)
+        const puffCanvas = document.createElement("canvas");
+        puffCanvas.width = 64; puffCanvas.height = 64;
+        const pCtx = puffCanvas.getContext("2d");
+        const pGrad = pCtx.createRadialGradient(32, 32, 3, 32, 32, 30);
+        pGrad.addColorStop(0, "rgba(255, 255, 255, 1)");
+        pGrad.addColorStop(0.45, "rgba(242, 249, 255, 0.88)");
+        pGrad.addColorStop(1, "rgba(235, 246, 255, 0)");
+        pCtx.fillStyle = pGrad;
+        pCtx.fillRect(0, 0, 64, 64);
+        const snowPuffTex = new THREE.CanvasTexture(puffCanvas);
+
+        const BURST_MAX = 360;
+        const burstPos = new Float32Array(BURST_MAX * 3);
+        const burstVel = new Float32Array(BURST_MAX * 3);
+        const burstLife = new Float32Array(BURST_MAX);
+        const burstPhase = new Float32Array(BURST_MAX);
+        const burstMode = new Uint8Array(BURST_MAX); // 0 = gentle flutter, 1 = roof slope slide
+        const burstGeo = new THREE.BufferGeometry();
+        burstGeo.setAttribute("position", new THREE.BufferAttribute(burstPos, 3));
+        const burstMat = new THREE.PointsMaterial({
+          size: 0.24,
+          map: snowPuffTex,
+          color: 0xffffff,
+          transparent: true,
+          opacity: 0.96,
+          depthWrite: false,
+        });
+        const burstPoints = new THREE.Points(burstGeo, burstMat);
+        burstPoints.frustumCulled = false;
+        burstPoints.visible = false;
+        globe.add(burstPoints);
+
+        // Paired 3D Fluffy Snow-Clump InstancedMesh (180 volumetric soft snow puffs for rich visual presence!)
+        const CLUMP_MAX = 180;
+        const burstClumps = new THREE.InstancedMesh(
+          sphereGeometry,
+          new THREE.MeshStandardMaterial({
+            color: 0xf7fbff,
+            roughness: 0.9,
+            emissive: 0xdceeff,
+            emissiveIntensity: 0.22,
+          }),
+          CLUMP_MAX,
+        );
+        burstClumps.frustumCulled = false;
+        burstClumps.visible = false;
+        globe.add(burstClumps);
+        const _clumpDummy = new THREE.Object3D();
+        let burstCursor = 0;
+
+        function spawnSnowFlake(x, y, z, vx, vy, vz, life, mode = 0) {
+          const idx = burstCursor;
+          burstCursor = (burstCursor + 1) % BURST_MAX;
+          const i3 = idx * 3;
+          burstPos[i3] = x;
+          burstPos[i3 + 1] = y;
+          burstPos[i3 + 2] = z;
+          burstVel[i3] = vx;
+          burstVel[i3 + 1] = vy;
+          burstVel[i3 + 2] = vz;
+          burstLife[idx] = life;
+          burstPhase[idx] = Math.random() * TAU;
+          burstMode[idx] = mode;
+        }
+
+        let treeShakeTime = 0;
+        let treeCascadeTime = 0;
+        let treeCascadeEmit = 0;
+        let treeSnowScale = 0;
+        let roofSlideTime = 0;
+        let roofSlideEmit = 0;
+        let roofSnowScale = 0;
+        let snowAmount = 1.0;
+        let santaHatsUnlocked = false;
+        let candyCaneUnlocked = false;
+        let giftUnlockStep = 0;
+        const giftPopups = [];
+
+        function spawnGiftPopup(origin, type) {
+          const pop = new THREE.Group();
+          pop.position.set(origin.x, origin.y + 0.22, origin.z);
+          globe.add(pop);
+          if (type === "hat") {
+            if (santaHatTemplate) {
+              const mini = santaHatTemplate.clone(true);
+              mini.scale.setScalar(0.28);
+              pop.add(mini);
+            } else {
+              torus(pop, 0.1, 0.03, 0, santaFurMat);
+              mesh(new THREE.ConeGeometry(0.1, 0.19, 18), santaRedMat, pop, 0, 0.09, 0);
+              ball(pop, 0.035, santaFurMat, 0, 0.2, 0);
+            }
+          } else {
+            const canePts = [];
+            for (let i = 0; i <= 16; i++) {
+              const t = i / 16;
+              if (t < 0.65) canePts.push(new THREE.Vector3(0, t * 0.28, 0));
+              else {
+                const a = ((t - 0.65) / 0.35) * Math.PI;
+                canePts.push(new THREE.Vector3(0.055 * (1 - Math.cos(a)), 0.182 + 0.055 * Math.sin(a), 0));
+              }
+            }
+            for (let i = 1; i < canePts.length; i++) {
+              rod(pop, canePts[i - 1].toArray(), canePts[i].toArray(), 0.022, i % 2 ? santaRedMat : santaFurMat);
+            }
+          }
+          giftPopups.push({ mesh: pop, age: 0 });
+        }
+
+        function stepInteractiveDelights(dt) {
+          if (treeShakeTime > 0) {
+            treeShakeTime = Math.max(0, treeShakeTime - dt);
+            const env = treeShakeTime / 1.45;
+            fir.rotation.z = Math.sin(treeShakeTime * 24) * 0.058 * env;
+            fir.rotation.x = Math.cos(treeShakeTime * 19) * 0.036 * env;
+          } else {
+            fir.rotation.z *= 0.86;
+            fir.rotation.x *= 0.86;
+          }
+
+          // 1. Top-to-Bottom Tiered Stair-Step Tree Snow Cascade (呈阶梯式自上而下持续飘落!)
+          if (treeCascadeTime > 0) {
+            const totalDur = 2.35;
+            treeCascadeTime = Math.max(0, treeCascadeTime - dt);
+            const prog = 1 - treeCascadeTime / totalDur; // 0 (top apex) -> 1 (bottom boughs)
+            treeSnowScale = Math.max(0.08, treeSnowScale - dt * 0.24);
+            treeCascadeEmit += dt * 78;
+            while (treeCascadeEmit >= 1) {
+              treeCascadeEmit -= 1;
+              // Quantize into 7 descending pine tiers with slight overlap so snow cascades step-by-step down the tree!
+              const tierF = clamp(prog * 6.5 + (Math.random() - 0.5) * 1.1, 0, 6);
+              const tierIdx = Math.floor(tierF);
+              const tierFrac = tierIdx / 6; // 0 = top tier, 1 = bottom tier
+              const tierY = FLOOR + 2.32 - tierFrac * 1.65 + (Math.random() - 0.5) * 0.12;
+              const tierR = (0.18 + tierFrac * 0.78) * (0.72 + Math.random() * 0.35);
+              const ang = Math.random() * TAU;
+              const sx = fir.position.x + Math.cos(ang) * tierR;
+              const sz = fir.position.z + Math.sin(ang) * tierR;
+              // Gentle outward tumble onto the next lower branch tier + soft drifting fall
+              const outSpd = 0.12 + Math.random() * 0.22;
+              spawnSnowFlake(
+                sx,
+                tierY,
+                sz,
+                Math.cos(ang) * outSpd,
+                -0.14 - Math.random() * 0.18,
+                Math.sin(ang) * outSpd,
+                2.1 + Math.random() * 1.1,
+                0,
+              );
+            }
+          } else if (snowing && treeSnowScale < 1) {
+            treeSnowScale = Math.min(1, treeSnowScale + dt * 0.045 * snowAmount);
+          } else if (heat > 0.1 && !snowing && treeSnowScale > 0) {
+            treeSnowScale = Math.max(0, treeSnowScale - dt * 0.032 * heat);
+          }
+          if (fir.userData.snowTipsMesh) {
+            const sXZ = 0.62 + 0.38 * treeSnowScale;
+            fir.userData.snowTipsMesh.scale.set(sXZ, Math.max(0.001, treeSnowScale), sXZ);
+            fir.userData.snowTipsMesh.visible = treeSnowScale > 0.025;
+          }
+
+          // 2. Cabin Roof Slope-Sliding Snow Avalanche (屋顶积雪顺着41°斜坡自然滑落!)
+          const roofCaps = house.userData.roofSnowCaps || [];
+          const slopeCos = Math.cos(0.72);
+          const slopeSin = Math.sin(0.72);
+          if (roofSlideTime > 0) {
+            const slideDur = 1.95;
+            roofSlideTime = Math.max(0, roofSlideTime - dt);
+            const prog = 1 - roofSlideTime / slideDur; // 0 -> 1
+            const slideDist = prog * prog * 0.76; // smooth gravity acceleration down the roof pitch
+            roofSnowScale = Math.max(0.02, 1 - Math.pow(prog, 1.35) * 0.98);
+
+            // Physically slide both 3D roof snow blankets down along their exact roof slope!
+            for (const rc of roofCaps) {
+              if (rc.userData.roofSide && rc.userData.basePos) {
+                const s = rc.userData.roofSide;
+                rc.position.set(
+                  rc.userData.basePos.x + s * slopeCos * slideDist,
+                  rc.userData.basePos.y - slopeSin * slideDist,
+                  rc.userData.basePos.z,
+                );
+                rc.scale.set(Math.max(0.25, 1 - prog * 0.62), Math.max(0.05, roofSnowScale), 1);
+                rc.visible = roofSnowScale > 0.04;
+              } else if (rc.userData.isRidge) {
+                const bs = rc.userData.baseScale;
+                const s = Math.max(0.04, 1 - prog * 1.25);
+                rc.scale.set(bs.x * s, bs.y, bs.z * s);
+                rc.visible = prog < 0.82;
+              } else {
+                // Eave snow puffs shed smoothly as the blanket slides over the eaves
+                rc.scale.set(1, Math.max(0.04, 1 - prog * 1.15), 1);
+                rc.visible = prog < 0.88;
+              }
+            }
+
+            // Stream continuous snow-curtain particles sliding directly along both 41° roof slopes!
+            roofSlideEmit += dt * 95;
+            while (roofSlideEmit >= 1) {
+              roofSlideEmit -= 1;
+              const s = Math.random() < 0.5 ? -1 : 1;
+              const u = clamp(prog * 0.95 + Math.random() * 0.35, 0.08, 1.0); // moves from ridge (0) -> eaves (1)
+              const localX = s * (0.08 + u * 0.76);
+              const localY = 2.02 - u * 0.68 + 0.04;
+              const localZ = (Math.random() - 0.5) * 1.32;
+              const speed = 0.55 + u * 0.45 + Math.random() * 0.25;
+              spawnSnowFlake(
+                house.position.x + localX,
+                FLOOR + localY - 1.02 + house.position.y,
+                house.position.z + localZ,
+                s * slopeCos * speed + (Math.random() - 0.5) * 0.08,
+                -slopeSin * speed,
+                (Math.random() - 0.5) * 0.14,
+                1.8 + Math.random() * 0.9,
+                1,
+              );
+            }
+          } else {
+            if (snowing && roofSnowScale < 1) {
+              roofSnowScale = Math.min(1, roofSnowScale + dt * 0.028 * snowAmount);
+            } else if (heat > 0.1 && !snowing && roofSnowScale > 0) {
+              roofSnowScale = Math.max(0, roofSnowScale - dt * 0.025 * heat);
+            }
+            for (const rc of roofCaps) {
+              if (rc.userData.roofSide && rc.userData.basePos) {
+                // Organic 3D height-emergence: bumpy snow drifts gradually rise out of the brown roof panel from patchy spots -> full thick blanket!
+                const s = rc.userData.roofSide;
+                const emerge = THREE.MathUtils.lerp(-0.092, 0.0, Math.pow(roofSnowScale, 0.82));
+                // Offset strictly along the roof panel's surface normal (nx = s * sin(0.72), ny = cos(0.72))!
+                rc.position.set(
+                  rc.userData.basePos.x + s * slopeSin * emerge,
+                  rc.userData.basePos.y + slopeCos * emerge,
+                  rc.userData.basePos.z,
+                );
+                rc.scale.set(1, 0.45 + 0.55 * roofSnowScale, 1);
+                rc.visible = roofSnowScale > 0.04;
+              } else if (rc.userData.isRidge) {
+                const ridgeP = THREE.MathUtils.smoothstep(roofSnowScale, 0.32, 0.92);
+                const bs = rc.userData.baseScale;
+                rc.scale.set(bs.x * Math.max(0.01, ridgeP), bs.y, bs.z * Math.max(0.01, ridgeP));
+                rc.visible = ridgeP > 0.02;
+              } else {
+                const eaveP = THREE.MathUtils.smoothstep(roofSnowScale, 0.42, 1.0);
+                rc.scale.set(1, Math.max(0.01, eaveP), 1);
+                rc.visible = eaveP > 0.02;
+              }
+            }
+          }
+
+          // 3. Natural Air-Drag & Gentle Flutter Snow Physics (3D蓬松雪团 + 细雪雾持续轻盈飘落!)
+          let aliveBursts = 0;
+          let aliveClumps = 0;
+          for (let i = 0; i < BURST_MAX; i++) {
+            if (burstLife[i] <= 0) {
+              burstPos[i * 3 + 1] = -99;
+              if (i < CLUMP_MAX) {
+                _clumpDummy.position.set(0, -99, 0);
+                _clumpDummy.scale.setScalar(0.0001);
+                _clumpDummy.updateMatrix();
+                burstClumps.setMatrixAt(i, _clumpDummy.matrix);
+              }
+              continue;
+            }
+            aliveBursts++;
+            burstLife[i] = Math.max(0, burstLife[i] - dt);
+            const i3 = i * 3;
+            const isRoof = burstMode[i] === 1;
+            const grav = isRoof ? 0.85 : 0.42;
+            const maxFall = isRoof ? -0.95 : -0.52;
+            burstVel[i3 + 1] = Math.max(maxFall, burstVel[i3 + 1] - grav * dt);
+            const drag = Math.exp(-dt * (isRoof ? 1.4 : 2.1));
+            burstVel[i3] *= drag;
+            burstVel[i3 + 2] *= drag;
+            const sway = Math.sin(elapsed * 3.8 + burstPhase[i]) * 0.14;
+            const swayZ = Math.cos(elapsed * 3.1 + burstPhase[i] * 1.3) * 0.11;
+            burstPos[i3] += (burstVel[i3] + sway) * dt;
+            burstPos[i3 + 1] += burstVel[i3 + 1] * dt;
+            burstPos[i3 + 2] += (burstVel[i3 + 2] + swayZ) * dt;
+            if (burstPos[i3 + 1] < FLOOR + 0.025) {
+              burstPos[i3 + 1] = FLOOR + 0.025;
+              burstVel[i3] *= 0.2;
+              burstVel[i3 + 1] = 0;
+              burstVel[i3 + 2] *= 0.2;
+              burstLife[i] = Math.min(burstLife[i], 0.24);
+            }
+            if (i < CLUMP_MAX) {
+              aliveClumps++;
+              const fade = clamp(burstLife[i] / 0.35, 0, 1);
+              const r = (isRoof ? 0.036 : 0.028) * (0.75 + 0.45 * Math.sin(burstPhase[i])) * fade;
+              _clumpDummy.position.set(burstPos[i3], burstPos[i3 + 1], burstPos[i3 + 2]);
+              _clumpDummy.scale.set(r * 1.15, r * 0.85, r * 1.15);
+              _clumpDummy.updateMatrix();
+              burstClumps.setMatrixAt(i, _clumpDummy.matrix);
+            }
+          }
+          burstPoints.visible = aliveBursts > 0;
+          if (aliveBursts > 0) burstGeo.attributes.position.needsUpdate = true;
+          burstClumps.visible = aliveClumps > 0;
+          if (aliveClumps > 0) burstClumps.instanceMatrix.needsUpdate = true;
+
+          for (const gb of giftBoxes) {
+            if (gb.openTimer > 0) gb.openTimer = Math.max(0, gb.openTimer - dt);
+            const targetAngle = gb.openTimer > 0 ? -1.15 : 0;
+            gb.lidPivot.rotation.x += (targetAngle - gb.lidPivot.rotation.x) * (1 - Math.exp(-dt * 11));
+          }
+
+          for (let i = giftPopups.length - 1; i >= 0; i--) {
+            const p = giftPopups[i];
+            p.age += dt;
+            p.mesh.position.y += dt * 0.42;
+            p.mesh.rotation.y += dt * 4.5;
+            const sc = p.age < 0.25 ? p.age / 0.25 : Math.max(0, 1 - (p.age - 1.1) / 0.45);
+            p.mesh.scale.setScalar(sc);
+            if (p.age >= 1.55) {
+              globe.remove(p.mesh);
+              giftPopups.splice(i, 1);
+            }
+          }
+
+          const _hatBase = new THREE.Vector3();
+          const _hatTip = new THREE.Vector3();
+          const _hatDir = new THREE.Vector3();
+          const _hatQuat = new THREE.Quaternion();
+          const _globeInvQ = new THREE.Quaternion();
+          globe.getWorldQuaternion(_globeInvQ).invert();
+          for (const bear of habitat.bears) {
+            if (!bear.santaHat || !bear.hatBindScale) continue;
+            if (santaHatsUnlocked) {
+              bear.santaHat.visible = true;
+              bear.hatPop = Math.min(1, (bear.hatPop || 0) + dt * 4.2);
+              const bounce = 1 + Math.sin(bear.hatPop * Math.PI) * 0.18;
+              const baseScale = bear.hatPop * bounce;
+              // Soft-plush snow-floor anti-clipping guard: if the bear tumbles or leans head-down
+              // against the snow, gently compress the plush hat so its tip NEVER stabs into the snow!
+              bear.santaHat.getWorldPosition(_hatBase);
+              globe.worldToLocal(_hatBase);
+              bear.santaHat.getWorldQuaternion(_hatQuat);
+              _hatDir.set(0, 1, 0).applyQuaternion(_hatQuat).applyQuaternion(_globeInvQ).normalize();
+              const hatFullLen = 0.58 * bear.h;
+              const snowSafeY = FLOOR + 0.035;
+              let squashY = 1;
+              if (_hatDir.y < -0.02) {
+                const avail = _hatBase.y - snowSafeY;
+                const need = -_hatDir.y * hatFullLen;
+                if (avail < need) {
+                  squashY = clamp(avail / Math.max(need, 0.01), 0.16, 1);
+                }
+              }
+              bear.hatSquash = bear.hatSquash ?? 1;
+              bear.hatSquash += (squashY - bear.hatSquash) * (1 - Math.exp(-dt * 22));
+              const widenXZ = 1 + (1 - bear.hatSquash) * 0.22;
+              bear.santaHat.scale.set(
+                bear.hatBindScale.x * baseScale * widenXZ,
+                bear.hatBindScale.y * baseScale * bear.hatSquash,
+                bear.hatBindScale.z * baseScale * widenXZ,
+              );
+            }
+          }
+        }
+
         const loader = new THREE.GLTFLoader();
+        loader.load("./assets/santa_hat.glb", (gltf) => {
+          const raw = gltf.scene;
+          raw.updateMatrixWorld(true);
+          const box = new THREE.Box3().setFromObject(raw);
+          const size = box.getSize(new THREE.Vector3());
+          const center = box.getCenter(new THREE.Vector3());
+          const horiz = Math.max(size.x, size.z, 0.001);
+          const norm = 1 / horiz;
+          const wrap = new THREE.Group();
+          raw.scale.setScalar(norm);
+          raw.position.set(
+            -center.x * norm,
+            -box.min.y * norm,
+            -center.z * norm,
+          );
+          raw.traverse((obj) => {
+            if (!obj.isMesh) return;
+            obj.castShadow = true;
+            obj.receiveShadow = false;
+            const mats = Array.isArray(obj.material)
+              ? obj.material
+              : [obj.material];
+            for (const m of mats) {
+              if (!m) continue;
+              m.envMapIntensity = 0.72;
+              if (m.roughness !== undefined) m.roughness = Math.max(m.roughness, 0.55);
+            }
+          });
+          wrap.add(raw);
+          santaHatTemplate = wrap;
+          while (pendingSantaHats.length) {
+            const { hat, bear } = pendingSantaHats.shift();
+            mountSantaHatModel(hat, bear);
+          }
+        });
         function loadBear(kind, x, z, height, yaw) {
           loader.load(
             kind === "yier" ? "./models/yier_panda.glb" : "./models/bubu.glb",
@@ -2593,6 +4094,10 @@
               bear.scarf = winterScarf(bear);
               rig.chest.attach(bear.scarf);
               bear.scarfBindScale = bear.scarf.scale.clone();
+              bear.santaHat = buildSantaHat(bear);
+              rig.head.attach(bear.santaHat);
+              bear.hatBindScale = bear.santaHat.scale.clone();
+              bear.hatPop = 0;
               bear.motion.reset();
               mark(pivot, kind);
               models[kind] = pivot;
@@ -2626,7 +4131,7 @@
         );
         const lcdCanvas = document.createElement("canvas");
         lcdCanvas.width = 1024;
-        lcdCanvas.height = 256;
+        lcdCanvas.height = 384;
         const lcdContext = lcdCanvas.getContext("2d");
         const lcdTexture = new THREE.CanvasTexture(lcdCanvas);
         lcdTexture.encoding = THREE.sRGBEncoding;
@@ -2635,48 +4140,11 @@
           renderer.capabilities.getMaxAnisotropy(),
         );
         const lcdFrame = new THREE.Group();
-        lcdFrame.position.set(0, 0.535, 2.105);
-        lcdFrame.scale.set(1.4, 1.36, 1);
+        lcdFrame.position.set(0, 0.54, 2.09);
+        lcdFrame.scale.set(1.18, 1.18, 1);
         globe.add(lcdFrame);
-        const crystalShape = new THREE.Shape();
-        crystalShape.moveTo(-0.49, 0.02);
-        crystalShape.quadraticCurveTo(-0.53, 0.08, -0.45, 0.115);
-        crystalShape.bezierCurveTo(-0.3, 0.14, -0.13, 0.112, 0, 0.125);
-        crystalShape.bezierCurveTo(0.18, 0.116, 0.34, 0.14, 0.46, 0.105);
-        crystalShape.quadraticCurveTo(0.53, 0.08, 0.49, 0.005);
-        crystalShape.quadraticCurveTo(0.5, -0.075, 0.43, -0.105);
-        crystalShape.bezierCurveTo(0.25, -0.13, -0.28, -0.13, -0.44, -0.1);
-        crystalShape.quadraticCurveTo(-0.52, -0.08, -0.49, 0.02);
-        const recess = mesh(
-          new THREE.ShapeGeometry(crystalShape, 32),
-          new THREE.MeshStandardMaterial({ color: 0x291a1a, roughness: 0.9 }),
-          lcdFrame,
-          0,
-          -0.008,
-          0.001,
-        );
-        recess.scale.set(1.1, 1.16, 1);
-        const iceGeometry = new THREE.ExtrudeGeometry(crystalShape, {
-          depth: 0.024,
-          bevelEnabled: true,
-          bevelThickness: 0.018,
-          bevelSize: 0.018,
-          bevelSegments: 3,
-          curveSegments: 24,
-        });
-        const iceMaterial = new THREE.MeshPhysicalMaterial({
-          color: 0xc8e8ed,
-          roughness: 0.26,
-          metalness: 0.04,
-          clearcoat: 0.9,
-          clearcoatRoughness: 0.17,
-          transparent: true,
-          opacity: 0.82,
-        });
-        const ice = mesh(iceGeometry, iceMaterial, lcdFrame, 0, 0, 0.008);
-        ice.castShadow = false;
         const lcdFace = mesh(
-          new THREE.PlaneGeometry(0.93, 0.19),
+          new THREE.PlaneGeometry(0.9, 0.285),
           new THREE.MeshBasicMaterial({
             map: lcdTexture,
             transparent: true,
@@ -2685,74 +4153,13 @@
           }),
           lcdFrame,
           0,
-          0,
-          0.055,
+          -0.01,
+          0.052,
         );
         lcdFace.castShadow = false;
-        const frostEdge = new THREE.LineLoop(
-          new THREE.BufferGeometry().setFromPoints(
-            crystalShape.getSpacedPoints(100),
-          ),
-          new THREE.LineBasicMaterial({
-            color: 0xe0f8ff,
-            transparent: true,
-            opacity: 0.58,
-            depthWrite: false,
-          }),
-        );
-        frostEdge.position.z = 0.056;
-        lcdFrame.add(frostEdge);
+        let themeRig = null;
         function drawLcd(inside, outside) {
-          const ctx = lcdContext;
-          ctx.clearRect(0, 0, 1024, 256);
-          const frost = ctx.createLinearGradient(0, 0, 0, 256);
-          frost.addColorStop(0, "rgba(168,213,225,.88)");
-          frost.addColorStop(0.52, "rgba(92,157,180,.80)");
-          frost.addColorStop(1, "rgba(133,192,207,.86)");
-          ctx.fillStyle = frost;
-          ctx.beginPath();
-          ctx.roundRect(2, 3, 1020, 250, 96);
-          ctx.fill();
-          ctx.strokeStyle = "rgba(238,255,255,.73)";
-          ctx.lineWidth = 3;
-          function flake(x, y, r) {
-            ctx.save();
-            ctx.translate(x, y);
-            for (let i = 0; i < 3; i++) {
-              ctx.rotate(Math.PI / 3);
-              ctx.beginPath();
-              ctx.moveTo(-r, 0);
-              ctx.lineTo(r, 0);
-              ctx.moveTo(r * 0.53, -r * 0.2);
-              ctx.lineTo(r * 0.72, 0);
-              ctx.lineTo(r * 0.53, r * 0.2);
-              ctx.stroke();
-            }
-            ctx.restore();
-          }
-          flake(70, 62, 26);
-          flake(954, 193, 30);
-          flake(121, 200, 15);
-          flake(906, 64, 17);
-          ctx.textAlign = "center";
-          ctx.fillStyle = "#447386";
-          ctx.font = "600 24px Georgia";
-          ctx.fillText("nono  ·  ICE CRYSTAL", 512, 47);
-          ctx.fillStyle = "#244b5d";
-          ctx.font = "700 32px sans-serif";
-          ctx.fillText("球 内", 270, 100);
-          ctx.fillText("球 外", 754, 100);
-          ctx.shadowColor = "#ddfaff";
-          ctx.shadowBlur = 18;
-          ctx.fillStyle = "#ffffff";
-          ctx.font = "700 92px Georgia";
-          ctx.fillText(inside.toFixed(1) + "°", 270, 188);
-          ctx.fillText(outside.toFixed(1) + "°", 754, 188);
-          ctx.shadowBlur = 0;
-          ctx.fillStyle = "#467080";
-          ctx.font = "22px sans-serif";
-          ctx.fillText("轻触调节", 512, 228);
-          lcdTexture.needsUpdate = true;
+          if (themeRig) themeRig.drawLcd(inside, outside);
         }
         drawLcd(19, 20);
         const glassMaterial = new THREE.ShaderMaterial({
@@ -2826,11 +4233,17 @@
           habitat,
           innerInk,
         );
-        function setOutsideCold(next) {
+        let outsideCold = false;
+        function setOutsideCold(next, speak = false) {
+          const changed = outsideCold !== !!next;
+          outsideCold = !!next;
           condensation.setCold(next);
           $("temperature").toggleAttribute("data-cold", next);
           $("outside-cold").setAttribute("aria-pressed", next);
           $("outside-warm").setAttribute("aria-pressed", !next);
+          if (speak && changed && typeof playLine === "function") {
+            playLine(outsideCold ? "outside_cold" : "outside_warm");
+          }
         }
         function updateThermometer() {
           const lcdReadings = [
@@ -2967,51 +4380,16 @@
           }
         }
 
-        const crownMaterial = standard(0xf8b74c, 0.31, 0.58);
-        crownMaterial.emissive.setHex(0x512008);
         const crown = new THREE.Group();
         glassDecor.add(crown);
         mark(crown, "weather");
-        const crownGeometry = new THREE.SphereGeometry(
-          RADIUS + 0.012,
-          112,
-          24,
-          0,
-          TAU,
-          0,
-          0.47,
-        );
-        const crownPositions = crownGeometry.attributes.position;
-        for (let i = 0; i < crownPositions.count; i++) {
-          const x = crownPositions.getX(i),
-            y = crownPositions.getY(i),
-            z = crownPositions.getZ(i);
-          const phi = Math.atan2(x, z),
-            theta = Math.acos(y / (RADIUS + 0.012));
-          const adjusted = theta * (1 + 0.17 * Math.cos(phi * 9));
-          crownPositions.setXYZ(
-            i,
-            Math.sin(phi) * Math.sin(adjusted) * (RADIUS + 0.012),
-            Math.cos(adjusted) * (RADIUS + 0.012),
-            Math.cos(phi) * Math.sin(adjusted) * (RADIUS + 0.012),
-          );
-        }
-        crownGeometry.computeVertexNormals();
-        mesh(crownGeometry, crownMaterial, crown, 0, CENTER.y, 0);
-        const crownEdge = [];
-        for (let i = 0; i <= 180; i++) {
-          const a = (i / 180) * TAU,
-            lat = 0.47 * (1 + 0.17 * Math.cos(a * 9));
-          crownEdge.push(onGlass(a, lat, RADIUS + 0.025));
-        }
         const trim = new THREE.MeshBasicMaterial({
           color: 0xffbd5d,
           toneMapped: false,
         });
-        curve(crown, crownEdge, 0.017, trim);
         const switchBase = new THREE.Group();
         crown.add(switchBase);
-        switchBase.position.copy(onGlass(0.17, 0.5, RADIUS + 0.074));
+        switchBase.position.copy(onGlass(0, 0.5, RADIUS + 0.074));
         switchBase.quaternion.setFromUnitVectors(
           new THREE.Vector3(0, 0, 1),
           switchBase.position.clone().sub(CENTER).normalize(),
@@ -3019,9 +4397,10 @@
         const knob = new THREE.Group();
         switchBase.add(knob);
         const enamel = standard(0x8c1524, 0.24, 0.22);
+        const coinMat = brass.clone();
         const coin = mesh(
           new THREE.CylinderGeometry(0.272, 0.285, 0.098, 64),
-          brass,
+          coinMat,
           switchBase,
           0,
           0,
@@ -3059,30 +4438,57 @@
           ball(arm, 0.015, glyph, 0, 0.186, 0.105);
         }
         const switchGlow = halo(knob, 0, 0, 0.125, 0.87, 0.34);
-        const underLight = standard(0x241321, 0.33, 0.15);
-        mesh(
-          new THREE.CylinderGeometry(2.16, 2.176, 0.151, 128),
-          underLight,
+        // Initialize all 4 complete 3D Themes (Original Wood / Hublot Tech / Cake / Red Christmas)
+        themeRig = createSnowglobeThemes({
           globe,
-          0,
-          0.299,
-          0,
-        );
-        for (const height of [0.219, 0.374])
-          torus(globe, 2.15, 0.014, height, brass);
-        const studs = [];
-        for (let i = 0; i < 72; i++) {
-          const a = (i * TAU) / 72;
-          studs.push({
-            x: Math.sin(a) * 2.17,
-            y: 0.299,
-            z: Math.cos(a) * 2.17,
-            sx: 0.015,
-            sy: i % 3 === 0 ? 0.047 : 0.014,
-            sz: 0.015,
+          crown,
+          lcdFrame,
+          lcdTexture,
+          lcdContext,
+          RADIUS,
+          CENTER,
+          TAU,
+          mesh,
+          block,
+          ball,
+          rod,
+          torus,
+          curve,
+          bulb,
+          instances,
+          sphereGeometry,
+          onGlass,
+          brass,
+          ivoryGlow,
+          standard,
+          timberMaterial,
+          knobMats: { coinMat, enamel, trim, glyph, switchGlow },
+        });
+        stage.dataset.theme = "christmas";
+        let projector = null;
+        function applyTheme(key, announce = true) {
+          if (!THEME_META[key]) return;
+          themeRig.setTheme(key);
+          if (projector?.setTheme) projector.setTheme(key);
+          stage.dataset.theme = key;
+          // Slightly tune lcdFace width for christmas twin-tubes vs full-width themes
+          lcdFace.scale.x = key === "christmas" ? 0.84 : 1.0;
+          document.querySelectorAll(".theme-btn").forEach((b) => {
+            b.setAttribute("aria-pressed", String(b.dataset.themeKey === key));
           });
+          if (announce) {
+            playChime(880);
+            const themeLine = key === "wood" ? "theme_wood" : key === "cake" ? "theme_cake" : "theme_xmas";
+            if (typeof playLine === "function") playLine(themeLine);
+            else say(THEME_META[key].icon + " 已切换至「" + THEME_META[key].desc + "」", 1800);
+          }
         }
-        instances(globe, sphereGeometry, brass, studs);
+        applyTheme("christmas", false);
+        document.querySelectorAll(".theme-btn").forEach((b) => {
+          b.addEventListener("click", () => applyTheme(b.dataset.themeKey, true));
+        });
+        const underLight = standard(0x241321, 0.33, 0.15);
+        // (Old circular underLight cylinder & circular studs removed for clean octagonal pedestal)
         for (let i = 0; i < 9; i++) {
           const a = (i / 9) * TAU;
           const p = onGlass(a, 0.54, RADIUS + 0.04);
@@ -3105,7 +4511,7 @@
           bead.castShadow = false;
         }
         // Snow velocity is integrated in globe-local coordinates and constrained by its spherical wall.
-        const SNOW_COUNT = 1450,
+        const SNOW_COUNT = 2600,
           snowPosition = new Float32Array(SNOW_COUNT * 3),
           snowVelocity = new Float32Array(SNOW_COUNT * 3),
           snowSizes = new Float32Array(SNOW_COUNT),
@@ -3204,6 +4610,7 @@
           0,
         );
         table.receiveShadow = false;
+        table.material.visible = false;
         const contact = new THREE.MeshBasicMaterial({
           map: glowMap,
           color: 0x13090d,
@@ -3221,7 +4628,7 @@
         );
         tableShadow.rotation.x = -Math.PI / 2;
         tableShadow.castShadow = false;
-        winterRoom({
+        const roomCtrl = winterRoom({
           room,
           mesh,
           block,
@@ -3238,6 +4645,192 @@
           sphereGeometry,
           range,
           standard,
+        });
+        projector = createGlobeProjector({
+          globe,
+          cabinRoot: roomCtrl.cabinRoot,
+          center: CENTER,
+          radius: RADIUS,
+          roomHalf: roomCtrl.roomHalf,
+          cabinScale: roomCtrl.cabinScale,
+        });
+        const stationaryBase = new THREE.Group();
+        stationaryBase.name = "StationaryPedestalAnchor";
+        globe.add(stationaryBase);
+        themeRig.bases.forEach((b) => stationaryBase.add(b));
+        stationaryBase.add(crown); // Fixed top cap & snow-knob button supported by the meridian arch pillars!
+        stationaryBase.add(lcdFrame);
+        stationaryBase.add(
+          projector.inSlotGroup,
+          projector.outSlotGroup,
+          projector.inTapeMesh,
+          projector.outTapeMesh,
+          projector.turret,
+          projector.beamMesh,
+        );
+        let spinAuto = false;
+        let spinAngle = 0;
+        let spinTarget = 0;
+        $("spin-globe").onclick = () => {
+          spinAuto = !spinAuto;
+          $("spin-globe").setAttribute("aria-pressed", String(spinAuto));
+          playChime(spinAuto ? 880 : 660);
+          if (spinAuto && typeof playLine === "function") playLine("spin_on");
+          else say("已暂停水晶球旋转", 1600);
+        };
+        addEventListener("keydown", (ev) => {
+          if (writing || view) return;
+          if (ev.key === "ArrowLeft") {
+            spinAuto = false;
+            $("spin-globe").setAttribute("aria-pressed", "false");
+            spinTarget -= 0.35;
+          } else if (ev.key === "ArrowRight") {
+            spinAuto = false;
+            $("spin-globe").setAttribute("aria-pressed", "false");
+            spinTarget += 0.35;
+          }
+        });
+        mark(projector.inSlotGroup, "filmInSlot");
+        mark(projector.outSlotGroup, "filmOutTape");
+        mark(projector.outTapeMesh, "filmOutTape");
+        mark(projector.turret, "projectorTurret");
+        let tapeDragId = null;
+        const tapeDragPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -0.62);
+        const tapeDragHit = new THREE.Vector3();
+        const projPanel = $("projector-panel");
+        const projPowerBtn = $("proj-power");
+        const projThumbsEl = $("proj-thumbs");
+
+        function renderProjectorThumbs() {
+          if (!projThumbsEl) return;
+          const list = projector.getSlides();
+          projThumbsEl.innerHTML = "";
+          for (const item of list) {
+            const card = document.createElement("div");
+            card.className = "proj-thumb" + (item.enabled ? " active" : "");
+            card.title = `${item.name}（单击启用/停用，双击立即放映）`;
+            const img = document.createElement("img");
+            img.src = item.url;
+            img.alt = item.name;
+            card.appendChild(img);
+            const badge = document.createElement("span");
+            badge.className = "proj-thumb-badge";
+            badge.textContent = item.enabled ? "✓" : "○";
+            card.appendChild(badge);
+            card.onclick = () => {
+              projector.toggleSlide(item.id);
+              backdropDirty = true;
+            };
+            card.ondblclick = (ev) => {
+              ev.stopPropagation();
+              if (!item.enabled) projector.toggleSlide(item.id);
+              projector.jumpToSlide(item.id);
+              if (!projector.enabled) toggleProjector(true);
+              backdropDirty = true;
+            };
+            if (item.custom) {
+              const del = document.createElement("button");
+              del.type = "button";
+              del.className = "proj-thumb-del";
+              del.textContent = "×";
+              del.title = "移除这张自定义照片";
+              del.onclick = (ev) => {
+                ev.stopPropagation();
+                projector.removeSlide(item.id);
+                backdropDirty = true;
+              };
+              card.appendChild(del);
+            }
+            projThumbsEl.appendChild(card);
+          }
+        }
+        projector.onSlidesChange(renderProjectorThumbs);
+        renderProjectorThumbs();
+
+        function syncProjectorButtons() {
+          const on = projector.enabled;
+          $("projector").setAttribute("aria-pressed", String(on || !projPanel.hidden));
+          projPowerBtn.setAttribute("aria-pressed", String(on));
+          projPowerBtn.textContent = on ? "放映中 · 关闭" : "开启投影";
+        }
+
+        function toggleProjector(next) {
+          const on = projector.setEnabled(next);
+          syncProjectorButtons();
+          backdropDirty = true;
+          if (on) {
+            // Frame the Cinema Projection so the ENTIRE wall screen + snowglobe + filmstrip fit cleanly in view without touching the sofa!
+            orbit = 0.02;
+            elevation = -0.095;
+            distance = 12.2;
+            playChime(920);
+            if (typeof playLine === "function") playLine("projector_on");
+            else say("🎬 胶片投影已开启！可在右下角切换放映方式、速度与照片~", 2800);
+          } else {
+            orbit = 0.17;
+            elevation = 0.205;
+            distance = 11;
+            say("胶片投影已关闭", 1500);
+          }
+        }
+
+        $("projector").onclick = () => {
+          const opening = projPanel.hidden;
+          projPanel.hidden = !opening;
+          if (opening) {
+            $("temperature").open = false;
+            $("climate-toggle").setAttribute("aria-pressed", "false");
+            if (!projector.enabled) toggleProjector(true);
+          }
+          syncProjectorButtons();
+        };
+        projPowerBtn.onclick = () => toggleProjector(!projector.enabled);
+        $("proj-close").onclick = () => {
+          projPanel.hidden = true;
+          syncProjectorButtons();
+        };
+        $("proj-modes").onclick = (ev) => {
+          const btn = ev.target.closest(".proj-mode-btn");
+          if (!btn) return;
+          const mode = btn.dataset.mode;
+          projector.setMode(mode);
+          for (const b of $("proj-modes").querySelectorAll(".proj-mode-btn")) {
+            b.setAttribute("aria-pressed", String(b === btn));
+          }
+          if (!projector.enabled) toggleProjector(true);
+          backdropDirty = true;
+          playChime(840);
+          if (typeof playLine === "function") playLine("projector_mode");
+        };
+        $("proj-speed").oninput = (ev) => {
+          const v = Number(ev.target.value);
+          projector.setSpeed(v);
+          $("proj-speed-val").textContent = v.toFixed(1) + "×";
+        };
+        $("proj-add-photo").onclick = () => $("projector-files").click();
+        $("projector-upload").onclick = () => $("projector-files").click();
+        $("projector-files").onchange = (ev) => {
+          const files = ev.target.files;
+          if (files && files.length) {
+            projector.addPhotos(files);
+            projPanel.hidden = false;
+            toggleProjector(true);
+            if (typeof playLine === "function") playLine("projector_upload");
+            else say(`🎞️ 已塞入 ${files.length} 张照片胶片，墙上马上开始放映啦~`, 2600);
+            ev.target.value = "";
+          }
+        };
+        $("climate-toggle").onclick = () => {
+          const nextOpen = !$("temperature").open;
+          $("temperature").open = nextOpen;
+          $("climate-toggle").setAttribute("aria-pressed", String(nextOpen));
+          if (nextOpen) {
+            projPanel.hidden = true;
+            syncProjectorButtons();
+          }
+        };
+        $("temperature").addEventListener("toggle", () => {
+          $("climate-toggle").setAttribute("aria-pressed", String($("temperature").open));
         });
         for (const [parent, items] of bulbBatches) {
           const batch = instances(parent, sphereGeometry, ivoryGlow, items);
@@ -3404,7 +4997,7 @@
           icon($("hold"), "hand", next ? "放下" : "拿起");
           $("hold").setAttribute("aria-pressed", next);
         }
-        function setView(next) {
+        function setView(next, speak = true) {
           if (next && !models[next]) return;
           if (writing && next) setWriting(false);
           view = next;
@@ -3433,16 +5026,18 @@
           $("other").style.display = view ? "flex" : "none";
           icon($("other"), "eye", view === "bubu" ? "换到一二" : "换到布布");
           stage.dataset.view = view || "outside";
+          if (next && speak && typeof playLine === "function") playLine("view_bear");
         }
         const objectLines = {
-          bubu: ["bubu_hello", "bubu_snow", "bubu_thanks"],
-          yier: ["yier_hello", "yier_wish", "yier_thanks"],
-          tree: ["tree_star", "tree_wish"],
-          gift: ["gift_open", "gift_wish"],
+          bubu: ["bubu_hello", "bubu_hug"],
+          yier: ["yier_hello", "yier_wish"],
+          tree: ["tree_cascade", "tree_star"],
+          gift: ["gift_hat", "gift_cane"],
           house: ["house_home"],
         };
         const lineIndex = {};
         function playLine(id, target = null) {
+          if (!lines[id]) return;
           const { speaker, text, gesture } = lines[id];
           say(text, Math.max(3250, text.length * 235), speaker);
           dialogue.play(id);
@@ -3472,16 +5067,69 @@
         function interact(kind, point = null, scriptedLine = null) {
           if (kind === "weather") return setWeather(!snowing);
           if (kind === "fire") return setFire(!burning);
+          if (kind === "projectorTurret") return toggleProjector(!projector.enabled);
+          if (kind === "filmInSlot") {
+            if (!projector.enabled) toggleProjector(true);
+            else $("projector-files").click();
+            return;
+          }
+          if (kind === "filmOutTape") {
+            if (!projector.enabled) toggleProjector(true);
+            else say("🎞️ 按住右侧吐出的胶片向左拖到左侧入口，就能手动回卷循环哦~", 2400);
+            return;
+          }
+          if (kind === "roofSnow") {
+            playChime(1040);
+            snowEnergy = Math.max(snowEnergy, 1.8);
+            if (roofSnowScale > 0.15 && roofSlideTime <= 0.05) {
+              roofSlideTime = 1.95;
+              roofSlideEmit = 0;
+              playLine("roof_slide", point);
+            } else if (roofSlideTime <= 0.05) {
+              say("房顶已经扫干净啦，下雪后还会再积起来哦~", 1800);
+            }
+            return;
+          }
           const options = objectLines[kind];
           if (!options) return;
           const index = lineIndex[kind] ?? 0;
           const id = scriptedLine || options[index];
           if (!scriptedLine) lineIndex[kind] = (index + 1) % options.length;
           playChime(kind === "tree" ? 990 : 740);
-          if (kind === "tree") snowEnergy = 2;
+          if (kind === "tree") {
+            snowEnergy = 2;
+            treeShakeTime = 1.45;
+            treeCascadeTime = 2.35;
+            treeCascadeEmit = 0;
+          }
           if (kind === "gift") {
             snowEnergy = Math.max(snowEnergy, 1.9);
             kick(0.08, 0.16, 0.8);
+            let nearest = giftBoxes[0];
+            if (point && giftBoxes.length) {
+              let bestD = Infinity;
+              for (const gb of giftBoxes) {
+                const d = gb.group.position.distanceTo(point);
+                if (d < bestD) { bestD = d; nearest = gb; }
+              }
+            }
+            if (nearest) nearest.openTimer = 1.45;
+            if (!scriptedLine && nearest) {
+              if (!santaHatsUnlocked) {
+                santaHatsUnlocked = true;
+                spawnGiftPopup(nearest.group.position, "hat");
+                playLine("gift_hat", point);
+                return;
+              } else if (!candyCaneUnlocked) {
+                candyCaneUnlocked = true;
+                pawWriting.setCandyCane(true);
+                spawnGiftPopup(nearest.group.position, "cane");
+                playLine("gift_cane", point);
+                return;
+              } else {
+                spawnGiftPopup(nearest.group.position, giftUnlockStep++ % 2 === 0 ? "hat" : "cane");
+              }
+            }
           }
           playLine(id, kind === "bubu" || kind === "yier" ? null : point);
         }
@@ -3606,6 +5254,9 @@
             $("temperature").open = false;
             stopDemo();
             pawWriting.stop();
+            spinAuto = false;
+            $("spin-globe").setAttribute("aria-pressed", "false");
+            spinTarget = Math.round(spinTarget / TAU) * TAU;
             if (view) setView("");
             hold(false);
             orbit = 0;
@@ -3656,14 +5307,60 @@
         function stopDemo() {
           if (demoStart < 0) return;
           demoStart = -1;
+          demoAutoHeart = null;
+          demoSpinAnim = null;
+          demoOuterFade = null;
+          demoBeatPulse = false;
+          demoBearAimWall = false;
+          demoTimeScale = 1.0;
+          demoMeltBoost = 1.0;
+          beatZoomPunch = 0;
+          beatFovPunch = 0;
+          beatRoll = 0;
+          beatShake = 0;
+          if (demoBgm) {
+            demoBgm.pause();
+            demoBgm.currentTime = 0;
+          }
           stage.classList.remove("playing");
           message.classList.remove("show");
           dialogue.stop();
         }
+        let outerPen = null;
+        let lastOuterWriteSpeech = -Infinity;
+        let lastBlizzardSpeech = -Infinity;
+        function wipeOuterAt(event) {
+          pointRay(event);
+          const hit = raycaster.intersectObject(glass)[0];
+          const outer = condensation.surface(false);
+          if (
+            outer.amount < 0.025 ||
+            !hit?.uv ||
+            Math.abs(pointer.x) > 1 ||
+            Math.abs(pointer.y) > 1
+          ) {
+            outer.writing.breakStroke();
+            return false;
+          }
+          const radius = 0.011 + (brushWidth - 1) * 0.0036;
+          outer.writing.wipe(hit.uv, brushWidth, "clear", radius);
+          return true;
+        }
         canvas.oncontextmenu = (e) => e.preventDefault();
         canvas.ondblclick = () => stage.classList.remove("clean");
         canvas.onpointerdown = (e) => {
-          if (drag.active || pen !== null) return;
+          if (drag.active || pen !== null || tapeDragId !== null || outerPen !== null) return;
+          if (projector.enabled && e.button === 0 && !e.shiftKey && !writing && !view) {
+            pointRay(e);
+            if (raycaster.intersectObjects([projector.outTapeMesh, projector.outSlotGroup], true).length) {
+              tapeDragId = e.pointerId;
+              canvas.setPointerCapture(tapeDragId);
+              canvas.classList.add("dragging");
+              projector.beginTapeDrag();
+              say("🎞️ 拖住胶片绕到左侧竖槽入口松手，即可重新装片循环~", 2200);
+              return;
+            }
+          }
           if (writing && e.button === 0 && !e.shiftKey) {
             pointRay(e);
             if (raycaster.intersectObject(lcdFace).length) {
@@ -3674,6 +5371,31 @@
             canvas.setPointerCapture(pen);
             wipeAt(e);
             return;
+          }
+          // Direct outer-glass fog writing: when outer wall has mist, left-drag directly writes on the foggy glass without entering writing mode!
+          if (
+            !writing &&
+            !view &&
+            !held &&
+            !pawWriting.active &&
+            e.button === 0 &&
+            !e.shiftKey &&
+            condensation.surface(false).amount >= 0.025
+          ) {
+            pointRay(e);
+            const hitGlass = raycaster.intersectObject(glass)[0];
+            const hitUiMesh = raycaster.intersectObjects([lcdFace, crown], true).length > 0;
+            if (hitGlass?.uv && !hitUiMesh) {
+              stopDemo();
+              outerPen = {
+                id: e.pointerId,
+                startX: e.clientX,
+                startY: e.clientY,
+                moved: false,
+              };
+              canvas.setPointerCapture(e.pointerId);
+              return;
+            }
           }
           if (
             writing ||
@@ -3694,6 +5416,26 @@
           canvas.classList.add("dragging");
         };
         canvas.onpointermove = (e) => {
+          if (outerPen && outerPen.id === e.pointerId) {
+            if (!outerPen.moved) {
+              const dist = Math.hypot(e.clientX - outerPen.startX, e.clientY - outerPen.startY);
+              if (dist < 4) return;
+              outerPen.moved = true;
+              condensation.surface(false).writing.setEditing(true);
+            }
+            for (const sample of e.getCoalescedEvents?.() || []) wipeOuterAt(sample);
+            wipeOuterAt(e);
+            return;
+          }
+          if (tapeDragId === e.pointerId) {
+            pointRay(e);
+            if (raycaster.ray.intersectPlane(tapeDragPlane, tapeDragHit)) {
+              globe.worldToLocal(tapeDragHit);
+              projector.moveTapeDrag(tapeDragHit);
+              backdropDirty = true;
+            }
+            return;
+          }
           if (pen === e.pointerId) {
             for (const sample of e.getCoalescedEvents?.() || []) wipeAt(sample);
             wipeAt(e);
@@ -3731,6 +5473,36 @@
           }
         };
         function release(e) {
+          if (outerPen && outerPen.id === e.pointerId) {
+            const wasMoved = outerPen.moved;
+            outerPen = null;
+            if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
+            if (wasMoved) {
+              if (e.type === "pointerup") wipeOuterAt(e);
+              condensation.surface(false).writing.end();
+              condensation.surface(false).writing.setEditing(false);
+              const now = performance.now();
+              if (now - lastOuterWriteSpeech > 12000) {
+                lastOuterWriteSpeech = now;
+                playLine("outer_fog_write");
+              }
+            } else if (e.type === "pointerup") {
+              pick(e);
+            }
+            return;
+          }
+          if (tapeDragId === e.pointerId) {
+            tapeDragId = null;
+            canvas.classList.remove("dragging");
+            if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
+            const res = projector.endTapeDrag();
+            backdropDirty = true;
+            if (res.looped) {
+              playChime(1180);
+              playLine("projector_loop");
+            }
+            return;
+          }
           if (pen === e.pointerId) {
             if (e.type === "pointerup") wipeAt(e);
             endWriting();
@@ -3762,8 +5534,26 @@
         );
         $("inside-snow").onclick = () => setWeather(!snowing);
         $("inside-fire").onclick = () => setFire(!burning);
-        $("outside-warm").onclick = () => setOutsideCold(false);
-        $("outside-cold").onclick = () => setOutsideCold(true);
+        $("snow-amount").oninput = (ev) => {
+          snowAmount = clamp(Number(ev.target.value) || 1.0, 0.25, 2.0);
+          const lbl =
+            snowAmount < 0.5 ? "微雪"
+            : snowAmount < 0.85 ? "小雪"
+            : snowAmount < 1.3 ? "中雪"
+            : snowAmount < 1.7 ? "大雪"
+            : "暴雪";
+          $("snow-amount-label").textContent = `${lbl} ${Math.round(snowAmount * 100)}%`;
+          if (!snowing) setWeather(true, false);
+          if (snowAmount >= 1.5) {
+            const now = performance.now();
+            if (now - lastBlizzardSpeech > 9000) {
+              lastBlizzardSpeech = now;
+              playLine("snow_blizzard");
+            }
+          }
+        };
+        $("outside-warm").onclick = () => setOutsideCold(false, true);
+        $("outside-cold").onclick = () => setOutsideCold(true, true);
         $("write-fog").onclick = () => setWriting(!writing);
         widthControl.oninput = () => {
           brushWidth = widthControl.valueAsNumber;
@@ -3856,79 +5646,424 @@
             stopDemo();
             startShake();
           }
-          if (e.key === "F9") {
+          if (e.key === "F9" && isLocalStudio) {
             e.preventDefault();
-            startDemo();
+            $("demo-menu").hidden = !$("demo-menu").hidden;
           }
         });
-        const demoSteps = [
-          [1.65, () => setWeather(true)],
-          [2.55, () => startShake(false)],
-          [
-            5.6,
-            () => {
-              distance = 6.5;
-              orbit = 0.1;
-              elevation = 0.235;
+
+        const isLocalStudio =
+          /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ||
+          location.protocol === "file:";
+        if (!isLocalStudio) {
+          $("replay").hidden = true;
+          $("demo-menu").hidden = true;
+        }
+
+        // =========================================================================
+        // 🎬 3-Script Audio-Clock-Synced Auto-Director Engine (Zero Drift + Smart BGM Ducking!)
+        // =========================================================================
+        const demoBgm = new Audio();
+        demoBgm.preload = "none";
+        let demoBgmBaseVol = 0.6;
+        let activeDemoSteps = [];
+        let demoAutoHeart = null;
+        let demoSpinAnim = null; // { startT, dur, startAngle } for exact 1-revolution (2π) smooth spin!
+        let beatZoomPunch = 0;
+        let beatFovPunch = 0;
+        let beatRoll = 0;
+        let beatShake = 0;
+        let beatRollSign = 1;
+        let demoBeatPulse = false;
+        let demoBearAimWall = false;
+        let lastBeatPulseIdx = -1;
+        let demoTimeScale = 1.0;
+        let demoMeltBoost = 1.0;
+        let demoOuterFade = null; // { startT, dur }
+
+        function triggerBeatKick(strength = 1.0) {
+          beatRollSign = -beatRollSign;
+          beatZoomPunch = -2.35 * strength;
+          beatFovPunch = 10.8 * strength;
+          beatRoll = 0.135 * strength * beatRollSign;
+          beatShake = 0.38 * strength;
+        }
+
+        function triggerOuterHeartFadeOut(dur = 1.8) {
+          demoOuterFade = {
+            startT: performance.now() / 1000,
+            dur,
+          };
+        }
+
+        function spinByAngle(deltaAngle = TAU, dur = 6.65) {
+          spinAuto = false;
+          $("spin-globe").setAttribute("aria-pressed", "false");
+          demoSpinAnim = {
+            startT: performance.now() / 1000,
+            dur,
+            startAngle: spinAngle,
+            deltaAngle,
+          };
+        }
+
+        function spinOneTurn(dur = 6.65) {
+          spinByAngle(TAU, dur);
+        }
+
+        // Convert exact (angle, y) strictly inside pawWriting's guide box into sphere UV!
+        function sheetAngleYToUv(angle, y) {
+          const theta = Math.acos(clamp((y - CENTER.y) / RADIUS, -1, 1));
+          const v = 1 - theta / thetaMax;
+          const u = (Math.PI / 2 + angle) / TAU;
+          return new THREE.Vector2(u, v);
+        }
+
+        function buildSheetHeartUvPoints(angleSpan = 0.30, yCenter = 1.96, ySpan = 0.40, steps = 40) {
+          const pts = [];
+          for (let i = 0; i <= steps; i++) {
+            const a = (i / steps) * Math.PI * 2;
+            const hx = Math.pow(Math.sin(a), 3);
+            const hy = (13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) / 16;
+            // Strictly clamped inside sheet: angle in [-0.52, +0.52], y in [FLOOR+0.30, FLOOR+1.52]
+            const ang = clamp(hx * angleSpan, -0.52, 0.52);
+            const yy = clamp(yCenter + hy * ySpan, FLOOR + 0.32, FLOOR + 1.50);
+            pts.push(sheetAngleYToUv(ang, yy));
+          }
+          return pts;
+        }
+
+        function snapCam(d, az, el) {
+          distance = d;
+          orbit = az;
+          elevation = el;
+          Object.assign(currentOrbit, { distance: d, az, el });
+          backdropDirty = true;
+        }
+
+        function glideCam(d, az, el) {
+          distance = d;
+          orbit = az;
+          elevation = el;
+        }
+
+        function triggerOuterHeart(dur = 2.0) {
+          const surf = condensation.surface(false);
+          surf.amount = Math.max(surf.amount, 0.72);
+          surf.writing.clear();
+          surf.writing.setEditing(true);
+          demoAutoHeart = {
+            surf,
+            startT: performance.now() / 1000,
+            dur,
+            pts: buildSheetHeartUvPoints(0.36, 2.08, 0.46, 44),
+            idx: 0,
+          };
+        }
+
+        function triggerBubuHeartWrite(speak = true) {
+          const inner = condensation.surface(true);
+          inner.amount = Math.max(inner.amount, 0.95);
+          condensation.draft.clear();
+          // High-contrast thick clear wipe ("clear") strictly inside Bubu's writing box + glowing starlight nib shimmer!
+          const pts = buildSheetHeartUvPoints(0.24, 1.96, 0.31, 22);
+          draftStrokes.length = 0;
+          draftStrokes.push({ width: 7, style: "clear", radius: 0.026, points: pts });
+          for (const p of pts) condensation.draft.wipe(p, 7, "clear", 0.026);
+          condensation.draft.end();
+          pawWriting.start(models.bubu?.userData.bear, draftStrokes);
+          if (speak) playLine("writing_bubu");
+        }
+
+        function triggerDemoGift(kind) {
+          const gb = giftBoxes[0];
+          if (gb) gb.openTimer = 1.45;
+          if (kind === "hat") {
+            santaHatsUnlocked = true;
+            if (gb) spawnGiftPopup(gb.group.position, "hat");
+            playChime(980);
+          } else {
+            candyCaneUnlocked = true;
+            pawWriting.setCandyCane(true);
+            if (gb) spawnGiftPopup(gb.group.position, "cane");
+            playChime(1040);
+          }
+        }
+
+        function triggerDemoSnowSet(amount, on = true) {
+          snowAmount = amount;
+          $("snow-amount").value = String(amount);
+          setWeather(on, false);
+        }
+
+        function triggerDemoProjector(on, mode = "shard_shatter", speed = 1.5, snap = false) {
+          if (on) {
+            projector.setMode(mode);
+            projector.setSpeed(speed);
+            projector.setEnabled(true);
+            if (snap) snapCam(12.2, 0.02, -0.095);
+            else glideCam(12.2, 0.02, -0.095);
+            backdropDirty = true;
+          } else {
+            projector.setEnabled(false);
+            backdropDirty = true;
+          }
+        }
+
+        const DEMO_SCRIPTS = {
+          // 1. mefalo_1.mp3 (45s — Strong Shake/FOV Beat-Kick + Spin->Bubu POV + Outer Heart Dissolve->Clear Shimmer Heart + Projection + Campfire Snow-Melt Finale!)
+          mejalo: {
+            bgm: "./assets/bgm/mejalo.mp3",
+            vol: 0.82,
+            init() {
+              applyTheme("christmas", false);
+              triggerDemoSnowSet(1.4, true);
+              roofSnowScale = 0.72;
+              treeSnowScale = 0.78;
+              condensation.surface(false).amount = 0.76;
+              condensation.surface(false).writing.strength.value = 1;
+              demoBeatPulse = false;
+              demoTimeScale = 1.0;
+              demoMeltBoost = 1.0;
+              demoOuterFade = null;
+              lastBeatPulseIdx = -1;
+              snapCam(12.4, -0.56, 0.38);
             },
-          ],
-          [6.3, () => interact("bubu", null, "bubu_hello")],
-          [9.35, () => interact("yier", null, "yier_hello")],
-          [
-            12.2,
-            () => {
-              setFire(true, false);
-              setWeather(false, false);
+            steps: [
+              // 0.13s (EXACT Peak #00): Immediate beat-locked swoop-in to front center while drawing BIG clear heart on outer fog!
+              [0.13, () => { triggerOuterHeart(2.7); glideCam(8.4, 0.0, 0.14); triggerBeatKick(1.1); }],
+              // 2.05s (EXACT Peak #03): SNAP ZOOM-IN #1!
+              [2.05, () => { snapCam(6.5, -0.18, 0.13); triggerBeatKick(1.3); glideCam(6.1, -0.10, 0.14); }],
+              // 3.67s (EXACT Peak #07): SNAP ZOOM-IN #2 (close-up punch!) -> Santa Hat pop onto Bubu & Yier!
+              [3.67, () => { snapCam(5.4, 0.16, 0.15); triggerBeatKick(1.55); triggerDemoGift("hat"); }],
+              // 5.35s (EXACT Peak #10): WHIP ZOOM-OUT RIGHT HIGH-ANGLE -> Cake Theme + Tree 7-tier snow cascade!
+              [5.35, () => { snapCam(9.4, 0.48, 0.32); triggerBeatKick(1.45); applyTheme("cake", false); backdropDirty = true; treeShakeTime = 1.45; treeCascadeTime = 2.35; treeCascadeEmit = 0; playChime(990); }],
+              // 7.01s (EXACT Peak #13, flux 5401): BIG DROP 3-Theme rapid 2-beat slam cuts!
+              [7.01, () => { snapCam(12.2, -0.40, 0.22); triggerBeatKick(1.6); applyTheme("wood", false); backdropDirty = true; }],
+              [7.85, () => { snapCam(8.0, 0.36, 0.24); triggerBeatKick(1.6); applyTheme("cake", false); backdropDirty = true; }],
+              [8.69, () => { snapCam(6.0, 0.0, 0.10); triggerBeatKick(1.75); applyTheme("christmas", false); backdropDirty = true; }],
+              // 9.73s (EXACT Peak #18, syncopated hit flux 4380): SNAP ZOOM-OUT high crane -> Vintage Wood Theme + Roof snow avalanche!
+              [9.73, () => { snapCam(8.6, 0.34, 0.36); triggerBeatKick(1.45); applyTheme("wood", false); backdropDirty = true; roofSlideTime = 1.95; roofSlideEmit = 0; playChime(1040); }],
+              // 10.80s (EXACT Peak #20) -> 16.80s: WHIP ZOOM-OUT + Vintage Wood Music-Box 360° REVOLUTION + 200% Blizzard!
+              [10.80, () => { snapCam(11.8, -0.38, 0.14); triggerBeatKick(1.45); spinOneTurn(6.0); triggerDemoSnowSet(2.0, true); glideCam(8.8, 0.24, 0.22); }],
+              // 12.03s (EXACT Peak #22, HUGE flux 6623!): Mid-spin bass-drop shake punch!
+              [12.03, () => { triggerBeatKick(1.55); }],
+              // 13.71s (EXACT Peak #25, halfway through 360° spin!): Cut straight INTO Bubu's First-Person Eye View silently!
+              [13.71, () => { setView("bubu", false); lookYaw = -0.22; lookPitch = 0.14; viewZoom = -4; triggerBeatKick(1.2); }],
+              // 15.17s (EXACT Peak #28): Snap back outside -> Cake Theme + Outer big heart dissolves cleanly!
+              [15.17, () => { setView("", false); applyTheme("cake", false); backdropDirty = true; snapCam(9.4, 0.14, 0.16); triggerBeatKick(1.4); triggerOuterHeartFadeOut(1.65); glideCam(8.2, 0.0, 0.12); }],
+              // 17.20s (EXACT Peak #30): Stop blizzard, SNAP ZOOM-IN + Cake Theme cozy campfire slow snow melt + rising inner frost!
+              [17.20, () => {
+                snapCam(6.8, -0.06, 0.14);
+                triggerBeatKick(1.35);
+                setWeather(false, false);
+                depth = 0;
+                updateTerrain();
+                for (const b of habitat.bears) b.coat.value = Math.max(b.coat.value, 0.68);
+                setFire(true, false);
+                setOutsideCold(true, false);
+                demoMeltBoost = 1.0;
+                glideCam(5.8, 0.08, 0.12);
+              }],
+              // 20.36s (EXACT Peak #35, rms 11388): SNAP ZOOM-OUT slightly as snow finishes melting & crystal-clear inner frost thickens!
+              [20.36, () => {
+                snapCam(8.2, 0.0, 0.11);
+                triggerBeatKick(1.2);
+                condensation.forceInnerFog(0.95);
+              }],
+              // 22.04s (EXACT Peak #38, flux 5167): Snow completely melted! SNAP ZOOM-IN -> Christmas Theme + Candy Cane -> Bubu draws clear starlight heart!
+              [22.04, () => {
+                applyTheme("christmas", false);
+                backdropDirty = true;
+                snapCam(6.8, -0.06, 0.10);
+                triggerBeatKick(1.5);
+                for (const b of habitat.bears) b.coat.value = 0;
+                condensation.forceInnerFog(0.95);
+                triggerDemoGift("cane");
+                demoTimeScale = 2.85;
+                triggerBubuHeartWrite(false);
+                glideCam(6.3, -0.15, 0.09);
+              }],
+              // 25.37s (EXACT Peak #43, flux 4037): SNAP ZOOM-IN #2 right angle -> Wood Theme for cozy heart completion!
+              [25.37, () => { applyTheme("wood", false); backdropDirty = true; snapCam(5.9, 0.18, 0.12); triggerBeatKick(1.35); glideCam(6.4, 0.12, 0.12); }],
+              // 28.71s (EXACT Peak #49, rms 10812): SNAP ZOOM-OUT -> Christmas Theme to admire completed heart!
+              [28.71, () => { demoTimeScale = 1.0; applyTheme("christmas", false); backdropDirty = true; snapCam(8.8, 0.0, 0.13); triggerBeatKick(1.35); }],
+              // 30.80s (EXACT Peak #53, flux 3450): HIGHEST ENERGY PEAK! Hide glass fog/writing + WHIP ZOOM-OUT WIDE + Full Cinema Wall Projection!
+              [30.80, () => {
+                demoTimeScale = 1.0;
+                setOutsideCold(false, false);
+                condensation.surface(true).amount = 0;
+                condensation.surface(true).writing.strength.value = 0;
+                condensation.surface(false).amount = 0;
+                condensation.surface(false).writing.clear();
+                demoBeatPulse = true;
+                triggerDemoProjector(true, "shard_shatter", 1.75, true);
+                projector.triggerTransition();
+                snapCam(12.6, 0.02, -0.095);
+                triggerBeatKick(1.75);
+              }],
+              // 32.45s (EXACT Peak #55): SNAP ZOOM-IN #1 -> Cake Theme Projector Turret charging toward the globe!
+              [32.45, () => { applyTheme("cake", false); backdropDirty = true; snapCam(9.0, -0.14, -0.04); triggerBeatKick(1.5); }],
+              // 32.86s (EXACT Peak #56): SNAP ZOOM-IN #2 -> Vintage Wood Dual-Reel Projector diving right into the glass!
+              [32.86, () => { applyTheme("wood", false); backdropDirty = true; snapCam(6.3, 0.10, 0.04); triggerBeatKick(1.6); }],
+              // 33.67s (EXACT Peak #57): CUT INTO BUBU POV (100% fog-free glass!) + SPIN 180° over exact 1.68s to arrive right on Peak #59 (35.35s)!
+              [33.67, () => {
+                condensation.surface(true).amount = 0;
+                condensation.surface(true).writing.strength.value = 0;
+                condensation.surface(false).amount = 0;
+                setView("bubu", false);
+                lookYaw = 0.0;
+                lookPitch = 0.08;
+                viewZoom = -6;
+                demoBearAimWall = true;
+                spinByAngle(Math.PI, 1.68);
+                projector.setMode("vortex_flash");
+                projector.setSpeed(1.85);
+                backdropDirty = true;
+                triggerBeatKick(1.5);
+              }],
+              // 35.35s (EXACT Peak #59): Spin finishes dead-center on the projection screen -> INSTANT BEAT-SYNCED PHOTO TRANSITION!
+              [35.35, () => {
+                viewZoom = -8;
+                projector.setMode("vortex_flash");
+                projector.triggerTransition();
+                backdropDirty = true;
+                triggerBeatKick(1.65);
+              }],
+              // 37.02s (EXACT Peak #62, flux 3803): Dead-center inside Bubu POV -> INSTANT BEAT-SYNCED Portal Dive transition!
+              [37.02, () => {
+                viewZoom = -9;
+                projector.setMode("portal_dive");
+                projector.triggerTransition();
+                backdropDirty = true;
+                triggerBeatKick(1.75);
+              }],
+              // 39.54s (EXACT Peak #67, rms 9595): WHIP ZOOM-OUT BACK TO WIDE + Christmas Theme + SPIN REMAINING 180° TO FRONT + Cyber Glitch Transition!
+              [39.54, () => {
+                demoBearAimWall = false;
+                setView("", false);
+                applyTheme("christmas", false);
+                spinByAngle(Math.PI, 1.25);
+                snapCam(12.8, 0.0, -0.095);
+                projector.setMode("cyber_glitch");
+                projector.setSpeed(2.05);
+                projector.triggerTransition();
+                backdropDirty = true;
+                triggerBeatKick(1.8);
+              }],
+              // 42.01s (EXACT Peak #71, flux 3252): HEARTWARMING EPILOGUE! Close projection, reveal delicate clear heart framing Bubu & Yier warming by campfire!
+              [42.01, () => {
+                demoBeatPulse = false;
+                triggerDemoProjector(false);
+                condensation.surface(true).amount = 0.22;
+                condensation.surface(true).writing.strength.value = 1;
+                snapCam(7.2, 0.12, 0.18);
+                triggerBeatKick(1.1);
+                glideCam(5.9, -0.05, 0.14);
+              }],
+              // 46.99s (EXACT Peak #80): Warm cozy finale stop!
+              [46.99, () => stopDemo()],
+            ],
+          },
+          // 2. last christmas.mp3 (127 BPM — spacious non-overlapping voices with auto BGM ducking!)
+          last_christmas: {
+            bgm: "./assets/bgm/last_christmas.mp3",
+            vol: 0.62,
+            init() {
+              applyTheme("christmas", false);
+              triggerDemoSnowSet(1.0, false);
+              roofSnowScale = 0;
+              treeSnowScale = 0;
+              snapCam(10.8, 0.22, 0.17);
             },
-          ],
-          [13.1, () => interact("gift", null, "gift_open")],
-          [
-            15.1,
-            () => {
-              snowEnergy = 2;
-              playChime(990);
+            steps: [
+              [0.96, () => { glideCam(9.6, -0.06, 0.16); }],
+              // Voice 1 (4.76s, dur ~4.8s -> finishes at 9.6s)
+              [4.76, () => { triggerDemoSnowSet(1.9, true); playLine("snow_on"); }],
+              // Voice 2 (10.40s, dur ~5.5s -> finishes at 15.9s)
+              [10.40, () => { glideCam(7.6, 0.04, 0.17); triggerDemoGift("hat"); playLine("gift_hat"); }],
+              // Voice 3 (16.56s, dur ~4.4s -> finishes at 21.0s)
+              [16.56, () => { glideCam(8.6, 0.0, 0.14); triggerOuterHeart(2.8); playLine("outer_fog_write"); }],
+              // Voice 4 (21.74s, dur ~4.8s -> finishes at 26.5s)
+              [21.74, () => { snapCam(11.0, 0.1, 0.18); applyTheme("cake", false); playLine("theme_cake"); }],
+              [26.80, () => { applyTheme("wood", false); backdropDirty = true; }],
+              [28.00, () => { applyTheme("christmas", false); spinAuto = true; backdropDirty = true; }],
+              // Big Chorus Drop (29.30s): Cinema Projection opens cleanly!
+              [29.30, () => { triggerDemoProjector(true, "shard_shatter", 1.4, true); }],
+              // Voice 5 (32.80s, dur ~4.5s -> finishes at 37.3s)
+              [32.80, () => { projector.setMode("vortex_flash"); playLine("ending_cta"); }],
+              [38.20, () => stopDemo()],
+            ],
+          },
+          // 3. 等一场雪.mp3 (Lyrical micro-film — generous spacing so every voice finishes cleanly!)
+          first_snow: {
+            bgm: "./assets/bgm/first_snow.mp3",
+            vol: 0.62,
+            init() {
+              applyTheme("christmas", false);
+              triggerDemoSnowSet(0.7, false);
+              roofSnowScale = 0;
+              treeSnowScale = 0;
+              snapCam(13.2, 0.16, 0.14);
             },
-          ],
-          [
-            16.3,
-            () => {
-              distance = 11;
-              orbit = 0.17;
-              elevation = 0.205;
-            },
-          ],
-          [
-            17.1,
-            () => {
-              dialogue.stop();
-              say(copy.cta, 0);
-            },
-          ],
-          [
-            20,
-            () => {
-              demoStart = -1;
-              stage.classList.remove("playing");
-            },
-          ],
-        ];
-        function startDemo() {
+            steps: [
+              // Voice 1 (0.76s, dur ~5.3s -> finishes at 6.1s)
+              [0.76, () => { glideCam(9.4, 0.04, 0.16); playLine("yier_hello"); }],
+              // Snow starts & builds on roof/tree
+              [6.64, () => { triggerDemoSnowSet(1.7, true); }],
+              // Voice 2 (8.20s, dur ~5.5s -> finishes at 13.7s)
+              [8.20, () => { treeShakeTime = 1.45; treeCascadeTime = 2.35; treeCascadeEmit = 0; playLine("tree_cascade"); }],
+              // Voice 3 (14.40s, dur ~5.3s -> finishes at 19.7s): Outside drops to 2°C -> fireplace extinguishes!
+              [14.40, () => { setOutsideCold(true, false); glideCam(10.0, 0.0, 0.12); playLine("outside_cold"); }],
+              // Unlock candy cane wand right before Bubu writes
+              [19.20, () => { triggerDemoGift("cane"); }],
+              // Voice 4 (20.40s, dur ~5.5s -> finishes at 25.9s): Bubu writes heart strictly INSIDE the writing box!
+              [20.40, () => { glideCam(8.5, 0.0, 0.12); triggerBubuHeartWrite(); }],
+              // Voice 5 (29.20s, dur ~4.1s -> finishes at 33.3s): Outside warms back to 20°C -> fireplace reignites!
+              [29.20, () => { setOutsideCold(false, false); spinAuto = true; glideCam(11.2, 0.06, 0.15); playLine("outside_warm"); }],
+              // Climax Projection (34.20s): Film Burn cinema projection!
+              [34.20, () => { triggerDemoProjector(true, "film_burn", 1.15, false); }],
+              // Voice 6 (36.20s, dur ~4.5s -> finishes at 40.7s)
+              [36.20, () => { playLine("ending_cta"); }],
+              [41.80, () => stopDemo()],
+            ],
+          },
+        };
+
+        function startDemo(scriptKey = "last_christmas") {
           if (!models.bubu || !models.yier)
             return say("一二布布正在加载，请稍等片刻");
+          const cfg = DEMO_SCRIPTS[scriptKey] || DEMO_SCRIPTS.last_christmas;
+          $("demo-menu").hidden = true;
           stopDemo();
+          soundEnabled = true;
+          dialogue.setEnabled(true);
+          $("sound").setAttribute("aria-pressed", "true");
+          icon($("sound"), "volume-2");
+
           dialogue.stop();
           message.classList.remove("show");
+          $("temperature").open = false;
+          projPanel.hidden = true;
           setWriting(false);
           setView("");
           hold(false);
           setWeather(false, false);
           setFire(false, false);
+          projector.setEnabled(false);
+          spinAuto = false;
+          spinAngle = spinTarget = 0;
+          $("spin-globe").setAttribute("aria-pressed", "false");
+          santaHatsUnlocked = false;
+          candyCaneUnlocked = false;
+          pawWriting.setCandyCane(false);
           heat = depth = shakeTime = 0;
+          treeSnowScale = roofSnowScale = 0;
           pawWriting.stop();
           clearDraft();
           writingTools.hidden = true;
           condensation.reset();
-          setOutsideCold(false);
+          setOutsideCold(false, false);
           updateTerrain();
           habitat.reset();
           weatherReactions.reset();
@@ -3941,15 +6076,30 @@
           globe.position.set(0, 0.14, 0);
           motion.setScalar(0);
           lastMotion.setScalar(0);
-          distance = 11;
-          orbit = 0.17;
-          elevation = 0.205;
-          Object.assign(currentOrbit, { distance, az: orbit, el: elevation });
+
+          cfg.init();
+          activeDemoSteps = cfg.steps;
           demoStart = performance.now() / 1000;
           demoEvent = 0;
+          demoBgmBaseVol = cfg.vol;
           stage.classList.add("playing");
+
+          demoBgm.src = cfg.bgm;
+          demoBgm.volume = cfg.vol;
+          demoBgm.currentTime = 0;
+          demoBgm.play().catch(() => {});
         }
-        $("replay").onclick = startDemo;
+        $("replay").onclick = () => {
+          if (demoStart >= 0) {
+            stopDemo();
+            return;
+          }
+          $("demo-menu").hidden = !$("demo-menu").hidden;
+        };
+        $("demo-menu").onclick = (ev) => {
+          const btn = ev.target.closest(".demo-menu-btn");
+          if (btn?.dataset.demo) startDemo(btn.dataset.demo);
+        };
         const renderTarget = new THREE.WebGLRenderTarget(1, 1, {
           minFilter: THREE.LinearFilter,
           magFilter: THREE.LinearFilter,
@@ -4003,7 +6153,7 @@
                 vec2 delta=vec2(cos(a),sin(a))*sqrt(float(i)/24.)*blur/uResolution;
                 color+=texture2D(tColor,vUv+delta).rgb;
               }
-              gl_FragColor=vec4(color/24.*vec3(.81,.78,.82),1.);
+              gl_FragColor=vec4(color/24.*vec3(.62,.58,.64),1.);
             }`,
         });
         backdropScene.add(
@@ -4026,10 +6176,7 @@
           const pixels = renderer.getDrawingBufferSize(new THREE.Vector2());
           renderTarget.setSize(pixels.x, pixels.y);
           condensation.resize(pixels.x, pixels.y);
-          backdropTarget.setSize(
-            Math.ceil(pixels.x * 0.65),
-            Math.ceil(pixels.y * 0.65),
-          );
+          backdropTarget.setSize(pixels.x, pixels.y);
           backdropDirty = true;
           postMaterial.uniforms.uResolution.value.copy(pixels);
           camera.aspect = width / height;
@@ -4104,7 +6251,8 @@
                 ) *
                 (1 -
                   THREE.MathUtils.smoothstep(Math.hypot(nx, nz), 1.55, 1.94));
-            if (ny <= ground + 0.002 && snowing && i < 875) {
+            const activeFlakes = Math.round(clamp(snowAmount, 0.25, 2.0) * 1250);
+            if (ny <= ground + 0.002 && snowing && i < activeFlakes) {
               const a = random() * TAU,
                 r = Math.sqrt(random()) * 2.22;
               nx = Math.sin(a) * r;
@@ -4173,7 +6321,13 @@
           }
           const rate = 1 - Math.exp(-dt * 8);
           lift += ((active ? 1 : 0) - lift) * rate;
-          globe.rotation.set(tilt.x, 0, tilt.y);
+          if (spinAuto) {
+            spinTarget += dt * 0.44;
+          }
+          spinAngle += (spinTarget - spinAngle) * (1 - Math.exp(-dt * 7.5));
+          globe.rotation.order = "XZY";
+          globe.rotation.set(tilt.x, spinAngle, tilt.y);
+          stationaryBase.rotation.y = -spinAngle;
           const angle = Math.acos(
             clamp(Math.cos(tilt.x) * Math.cos(tilt.y), -1, 1),
           );
@@ -4202,7 +6356,7 @@
             .divideScalar(Math.max(dt, 0.001))
             .clampLength(0, 13);
           acceleration.y = shaking ? Math.sin(phase * 1.8) * 5 : 0;
-          habitat.update(dt, acceleration);
+          habitat.update(dt * demoTimeScale, acceleration);
         }
         function weather(dt) {
           pressTime = Math.max(0, pressTime - dt);
@@ -4214,12 +6368,12 @@
           const before = depth;
           heat = clamp(heat + (burning ? dt * 2.3 : -dt * 2.9), 0, 1);
           depth = clamp(
-            depth + dt * speed * ((snowing ? 0.0053 : 0) - heat * 0.007),
+            depth + dt * speed * ((snowing ? 0.0053 * snowAmount : 0) - heat * 0.007),
             0,
             MAX_DEPTH,
           );
           if (before !== depth) updateTerrain();
-          condensation.update(dt, depth / MAX_DEPTH, snowing, heat);
+          condensation.update(dt, depth / MAX_DEPTH, snowing, heat, snowAmount);
           updateThermometer();
           const innerMist = condensation.surface(true).amount >= minWritingMist;
           const stable =
@@ -4237,13 +6391,14 @@
             temperature: condensation.temperatures.inside,
             writing: pawWriting.active,
           });
+          const bearDt = dt * demoTimeScale;
           for (const bear of habitat.bears) {
             const d = Math.hypot(
               bear.body.position.x - FIRE_X,
               bear.body.position.z - FIRE_Z,
             );
             bear.motion.update(
-              dt,
+              bearDt,
               bear,
               heat,
               d,
@@ -4260,7 +6415,7 @@
             bear.scarf.scale
               .copy(bear.scarfBindScale)
               .multiplyScalar(bear.h * scarfScale);
-            const warming = heat * (0.09 + 0.2 / (0.45 + d));
+            const warming = heat * (0.042 + 0.095 / (0.45 + d)) * demoMeltBoost;
             bear.coat.value = clamp(
               bear.coat.value + dt * speed * ((snowing ? 0.041 : 0) - warming),
               0,
@@ -4270,7 +6425,7 @@
               demoStart >= 0 ? performance.now() / 1000 - demoStart : elapsed;
             bear.blink.value = snowBlink(blinkTime, bear.coat.value, bear.kind);
           }
-          pawWriting.update(dt);
+          pawWriting.update(dt * demoTimeScale);
           syncWritingTools();
           coal.emissiveIntensity =
             heat * (0.55 + 0.14 * Math.sin(elapsed * 11));
@@ -4315,22 +6470,63 @@
             const bear = models[view].userData.bear;
             bear.rig.eye(eye, camera.quaternion);
             camera.position.copy(eye);
+            // Prevent clipping into the other bear's head/hat when standing close together!
+            const otherKey = view === "bubu" ? "yier" : "bubu";
+            const otherBear = models[otherKey]?.userData?.bear;
+            if (otherBear?.pivot) {
+              const otherHead = new THREE.Vector3(0, otherBear.h * 0.62, 0);
+              otherBear.pivot.localToWorld(otherHead);
+              const away = camera.position.clone().sub(otherHead);
+              const dist = away.length();
+              if (dist < 0.56 && dist > 0.001) {
+                camera.position.addScaledVector(away.normalize(), 0.56 - dist);
+              }
+            }
+            beatZoomPunch *= Math.exp(-dt * 8.0);
+            beatFovPunch *= Math.exp(-dt * 8.0);
+            beatRoll *= Math.exp(-dt * 7.5);
+            beatShake *= Math.exp(-dt * 9.0);
             camera.rotateY(Math.PI + lookYaw);
             camera.rotateX(lookPitch);
-            camera.fov = (camera.aspect < 1 ? 88 : 74) + viewZoom;
+            if (demoBearAimWall && projector?.wallScreenGroup) {
+              const aimTarget = new THREE.Vector3();
+              projector.wallScreenGroup.getWorldPosition(aimTarget);
+              aimTarget.y -= 0.18;
+              const qBase = camera.quaternion.clone();
+              camera.lookAt(aimTarget);
+              const qAim = camera.quaternion.clone();
+              // Smoothly lock dead-center onto the wall projection as the 180° spin finishes!
+              let aimBlend = 1.0;
+              if (demoSpinAnim) {
+                const sp = clamp((performance.now() / 1000 - demoSpinAnim.startT) / demoSpinAnim.dur, 0, 1);
+                aimBlend = THREE.MathUtils.smoothstep(sp, 0.32, 0.96);
+              }
+              camera.quaternion.copy(qBase).slerp(qAim, aimBlend);
+            }
+            camera.rotateY(Math.sin(elapsed * 58) * beatShake * 0.08);
+            camera.rotateX(Math.cos(elapsed * 49) * beatShake * 0.06);
+            if (Math.abs(beatRoll) > 0.0005) camera.rotateZ(beatRoll * 0.65);
+            camera.fov = (camera.aspect < 1 ? 88 : 74) + viewZoom + beatFovPunch * 0.85;
           } else {
             const tight = clamp((11 - currentOrbit.distance) / 4.5, 0, 1);
-            const d = currentOrbit.distance + 0.88 * (1 - tight) + lift * 1.42;
+            beatZoomPunch *= Math.exp(-dt * 8.0);
+            beatFovPunch *= Math.exp(-dt * 8.0);
+            beatRoll *= Math.exp(-dt * 7.5);
+            beatShake *= Math.exp(-dt * 9.0);
+            const sx = Math.sin(elapsed * 64) * beatShake;
+            const sy = Math.cos(elapsed * 53) * beatShake * 0.72;
+            const d = currentOrbit.distance + beatZoomPunch + 0.88 * (1 - tight) + lift * 1.42;
             const aim =
               2.41 + lift * 0.9 - tight * 0.71 - currentOrbit.writingOffset;
             camera.position.set(
-              Math.sin(az) * Math.cos(el) * d,
-              aim + Math.sin(el) * d,
+              Math.sin(az) * Math.cos(el) * d + sx,
+              aim + Math.sin(el) * d + sy,
               Math.cos(az) * Math.cos(el) * d,
             );
-            camera.lookAt(0, aim, 0);
+            camera.lookAt(sx * 0.35, aim + sy * 0.35, 0);
+            if (Math.abs(beatRoll) > 0.0005) camera.rotateZ(beatRoll);
             const baseFov =
-              canvas.clientHeight < 510 && camera.aspect > 1 ? 38 : 34;
+              (canvas.clientHeight < 510 && camera.aspect > 1 ? 38 : 34) + beatFovPunch;
             camera.fov = THREE.MathUtils.radToDeg(
               2 *
                 Math.atan(
@@ -4346,9 +6542,66 @@
           const dt = Math.min(clock.getDelta(), 0.12);
           elapsed += dt;
           if (demoStart >= 0) {
-            const t = performance.now() / 1000 - demoStart;
-            while (demoEvent < demoSteps.length && t >= demoSteps[demoEvent][0])
-              demoSteps[demoEvent++][1]();
+            // Lock timeline directly to BGM audio clock + 45ms render-pipeline lead so beat hits feel frame-exact!
+            const t = !demoBgm.paused && demoBgm.currentTime > 0
+              ? demoBgm.currentTime + 0.045
+              : performance.now() / 1000 - demoStart;
+            // Smart BGM auto-ducking + smooth 3.2s ending audio fade-out!
+            const demoEndT = activeDemoSteps.length ? activeDemoSteps[activeDemoSteps.length - 1][0] : 999;
+            const endRem = Math.max(0, demoEndT - t);
+            const fadeOutMult = endRem < 3.2 ? Math.pow(endRem / 3.2, 1.6) : 1.0;
+            const targetBgmVol = (dialogue.isPlaying ? demoBgmBaseVol * 0.16 : demoBgmBaseVol) * fadeOutMult;
+            demoBgm.volume += (targetBgmVol - demoBgm.volume) * (1 - Math.exp(-dt * 12));
+            while (demoEvent < activeDemoSteps.length && t >= activeDemoSteps[demoEvent][0])
+              activeDemoSteps[demoEvent++][1]();
+            // Rhythmic 2-beat micro-pulse during climax projection (144 BPM -> 0.833s per 2 beats!)
+            if (demoBeatPulse) {
+              const beatIdx = Math.floor((t - 30.80) / 0.835);
+              if (beatIdx > lastBeatPulseIdx && beatIdx >= 0) {
+                lastBeatPulseIdx = beatIdx;
+                beatRollSign = -beatRollSign;
+                beatZoomPunch = Math.min(beatZoomPunch, -0.95);
+                beatFovPunch = Math.max(beatFovPunch, 5.2);
+                beatShake = Math.max(beatShake, 0.19);
+                if (Math.abs(beatRoll) < 0.03) beatRoll = 0.045 * beatRollSign;
+              }
+            }
+            // Smooth outer-glass big heart & outer fog dissolve right before Bubu begins drawing the inner small heart!
+            if (demoOuterFade) {
+              const fp = clamp((performance.now() / 1000 - demoOuterFade.startT) / demoOuterFade.dur, 0, 1);
+              const outerS = condensation.surface(false);
+              outerS.writing.strength.value = 1 - fp * fp;
+              outerS.amount = Math.max(0, outerS.amount * (1 - fp * 0.25));
+              if (fp >= 1) {
+                outerS.writing.clear();
+                outerS.amount = 0;
+                demoOuterFade = null;
+              }
+            }
+            // Smooth ease-in-out spin by exact target deltaAngle (full 2π or 180° half-turn to face projection!)
+            if (demoSpinAnim) {
+              const sp = clamp((performance.now() / 1000 - demoSpinAnim.startT) / demoSpinAnim.dur, 0, 1);
+              const ease = sp < 0.5 ? 2 * sp * sp : 1 - Math.pow(-2 * sp + 2, 2) / 2;
+              const delta = demoSpinAnim.deltaAngle ?? TAU;
+              spinAngle = spinTarget = demoSpinAnim.startAngle + ease * delta;
+              if (sp >= 1) {
+                spinAngle = spinTarget = demoSpinAnim.startAngle + delta;
+                demoSpinAnim = null;
+              }
+            }
+            if (demoAutoHeart) {
+              const p = clamp((performance.now() / 1000 - demoAutoHeart.startT) / demoAutoHeart.dur, 0, 1);
+              const targetIdx = Math.floor(p * (demoAutoHeart.pts.length - 1));
+              while (demoAutoHeart.idx <= targetIdx) {
+                demoAutoHeart.surf.writing.wipe(demoAutoHeart.pts[demoAutoHeart.idx], 7, "clear", 0.024);
+                demoAutoHeart.idx++;
+              }
+              if (p >= 1) {
+                demoAutoHeart.surf.writing.end();
+                demoAutoHeart.surf.writing.setEditing(false);
+                demoAutoHeart = null;
+              }
+            }
           }
           moveGlobe(dt);
           weather(dt);
@@ -4361,6 +6614,8 @@
           snowMaterial.uniforms.uTime.value = elapsed;
           gold.rotation.y += dt * 0.08;
           goldMaterial.opacity = 0.29 + Math.min(1, snowEnergy) * 0.52;
+          if (themeRig) themeRig.update(dt, snowing, snowEnergy);
+          stepInteractiveDelights(dt);
           frameCamera(dt);
           glassMaterial.uniforms.uCamera.value.copy(camera.position);
           glassInnerMaterial.uniforms.uCamera.value.copy(camera.position);
@@ -4389,6 +6644,15 @@
           tableShadow.position.x = targetCenter.x;
           tableShadow.position.z = targetCenter.z;
           camera.updateMatrixWorld();
+          // Sync vintage filmstrip projector (3D rolling tape, Tyndall light beam & North Wall PPT screen!)
+          const projState = projector.update(dt, elapsed);
+          if (projState.dirtyWall) backdropDirty = true;
+          // Sync cabin fireplace flames & warm/cool lighting to outside room temperature (2°C ↔ 20°C) + cinema dim
+          if (roomCtrl?.updateFire(!outsideCold, dt, elapsed, projState.power))
+            backdropDirty = true;
+          // Auto-fade any room furniture (sofa, cabinets, desk, low table) if camera clips into or behind it!
+          if (!view && roomCtrl?.updateOcclusion?.(camera.position, dt))
+            backdropDirty = true;
           // The room has no moving lights. Reuse its colour buffer while the camera is still.
           if (backdropDirty || view || !roomCamera.equals(camera.matrixWorld)) {
             roomCamera.copy(camera.matrixWorld);
@@ -4396,7 +6660,7 @@
             for (const decor of frontDecor)
               decor.visible = !!view || camera.position.z < 3;
             backdropMaterial.uniforms.blur.value =
-              (view ? 2.4 : 9.5) * renderer.getPixelRatio();
+              (view ? 0.6 : 1.1) * renderer.getPixelRatio();
             globe.visible = false;
             tableShadow.visible = false;
             table.visible = true;
