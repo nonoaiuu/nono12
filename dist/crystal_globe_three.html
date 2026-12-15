@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>一二布布 · 圣诞水晶球</title>
     <link rel="icon" href="./assets/nono_avatar.jpg" />
+    <link rel="preload" as="image" href="./assets/loader_yier_sleigh.png" />
+    <link rel="preload" as="image" href="./assets/loader_bubu_chase.png" />
     <style>
       * {
         box-sizing: border-box;
@@ -2042,87 +2044,210 @@
       #demo-menu[hidden] {
         display: none !important;
       }
-      @keyframes spinSnow {
-        to { transform: rotate(360deg); }
-      }
-      @keyframes pulseGlow {
-        0%, 100% { box-shadow: 0 12px 38px rgba(10, 4, 8, 0.56), 0 0 22px rgba(255, 208, 128, 0.16); }
-        50% { box-shadow: 0 12px 42px rgba(10, 4, 8, 0.68), 0 0 34px rgba(255, 208, 128, 0.34); }
-      }
-      #loading {
-        left: 50%;
-        top: 50%;
-        bottom: auto !important;
-        transform: translate(-50%, -50%);
-        z-index: 9;
-        min-width: 240px;
-        max-width: min(300px, calc(100vw - 36px));
-        padding: 18px 22px 16px;
-        border-radius: 22px;
-        background: linear-gradient(155deg, rgba(46, 16, 22, 0.9), rgba(24, 10, 14, 0.94));
-        border: 1px solid rgba(255, 219, 151, 0.45);
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
+      /* Animated Storybook Picture-Book Loading Screen (same style as Christmas Cabin!) */
+      #loading-mask {
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(circle at 50% 36%, #fffaf2 0%, #fae7d0 52%, #ecc6a8 100%);
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 10px;
-        text-align: center;
-        color: #ffefd0;
-        pointer-events: none;
-        transition: opacity 0.45s ease, transform 0.45s ease;
-        animation: pulseGlow 2.4s ease-in-out infinite;
+        justify-content: center;
+        gap: 16px;
+        padding: 20px;
+        z-index: 60;
+        transition: opacity 0.65s ease;
+        font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
       }
-      #loading.done {
-        opacity: 0;
-        transform: translate(-50%, -52%) scale(0.95);
-      }
-      .loading-orb {
-        width: 44px;
-        height: 44px;
-        border-radius: 50%;
-        display: grid;
-        place-items: center;
-        font-size: 22px;
-        background: radial-gradient(circle at 32% 28%, rgba(255, 232, 180, 0.32), rgba(180, 42, 62, 0.25) 68%, transparent);
-        border: 1.5px solid rgba(255, 219, 151, 0.55);
+      #loading-mask.hidden { opacity: 0; pointer-events: none; }
+      .loader-stage-card {
         position: relative;
-      }
-      .loading-orb::after {
-        content: "";
-        position: absolute;
-        inset: -4px;
-        border-radius: 50%;
-        border: 2px solid transparent;
-        border-top-color: #ffd98a;
-        border-right-color: rgba(255, 217, 138, 0.4);
-        animation: spinSnow 1.15s linear infinite;
-      }
-      .loading-title {
-        font-size: 13px;
-        font-weight: 600;
-        letter-spacing: 0.04em;
-        color: #fff3dc;
-      }
-      .loading-bar {
-        width: 100%;
-        height: 6px;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.12);
+        width: min(92vw, 520px);
+        height: 220px;
+        border-radius: 26px;
+        background: linear-gradient(180deg, #fff5e6 0%, #fde2cf 54%, #f8cfc2 74%, #ffffff 74%, #fef7ee 100%);
+        border: 2px solid #d9a452;
+        box-shadow:
+          0 20px 50px rgba(132, 64, 42, 0.22),
+          0 0 0 5px rgba(255, 250, 240, 0.72),
+          0 0 0 6.5px rgba(217, 164, 82, 0.42),
+          inset 0 2px 12px rgba(255, 255, 255, 0.8);
         overflow: hidden;
       }
-      .loading-fill {
+      .loader-snow-hill {
+        position: absolute;
+        left: -8%;
+        right: -8%;
+        bottom: -24px;
+        height: 82px;
+        border-radius: 50% 50% 0 0 / 34px 34px 0 0;
+        background: linear-gradient(180deg, #ffffff 0%, #fffaf2 60%, #f6e7d6 100%);
+        box-shadow: 0 -6px 20px rgba(255, 255, 255, 0.85);
+        z-index: 2;
+        pointer-events: none;
+      }
+      #loader-chase-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
         height: 100%;
-        width: 12%;
-        border-radius: inherit;
-        background: linear-gradient(90deg, #e84a5f, #ffcf72, #fff1c2);
-        box-shadow: 0 0 10px rgba(255, 207, 114, 0.65);
-        transition: width 0.28s ease-out;
+        display: block;
+        z-index: 3;
+        pointer-events: none;
       }
-      .loading-sub {
+      .loader-actor {
+        position: absolute;
+        bottom: 22px;
+        z-index: 4;
+        pointer-events: none;
+        will-change: transform, left, bottom;
+      }
+      .loader-actor-shadow {
+        position: absolute;
+        left: 50%;
+        bottom: -4px;
+        transform: translateX(-50%);
+        height: 10px;
+        border-radius: 50%;
+        background: radial-gradient(ellipse at center, rgba(168, 118, 92, 0.34) 0%, rgba(168, 118, 92, 0) 72%);
+        pointer-events: none;
+      }
+      #loader-yier-wrap {
+        left: 57%;
+        width: 156px;
+        bottom: 24px;
+        animation: yierGlideBob 1.35s ease-in-out infinite;
+      }
+      #loader-yier-wrap img {
+        width: 100%;
+        height: auto;
+        display: block;
+        filter: drop-shadow(0 5px 10px rgba(124, 58, 36, 0.16));
+      }
+      #loader-bubu-wrap {
+        left: 21%;
+        width: 74px;
+        bottom: 28px;
+        transition: left 0.58s cubic-bezier(0.22, 1, 0.36, 1), bottom 0.58s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.58s ease;
+        animation: bubuChaseRun 0.38s ease-in-out infinite alternate;
+      }
+      #loader-bubu-wrap img {
+        width: 100%;
+        height: auto;
+        display: block;
+        filter: drop-shadow(0 5px 10px rgba(124, 58, 36, 0.2));
+      }
+      #loader-bubu-wrap.caught-up {
+        animation: none;
+        left: 48%;
+        bottom: 52px;
+        transform: scale(0.86) rotate(4deg);
+      }
+      @keyframes yierGlideBob {
+        0%, 100% { transform: translateY(0) rotate(-1deg); }
+        50% { transform: translateY(-5px) rotate(1.5deg); }
+      }
+      @keyframes bubuChaseRun {
+        0% { transform: translateY(0) rotate(5deg) scale(1, 0.96); }
+        100% { transform: translateY(-10px) rotate(11deg) scale(0.97, 1.04); }
+      }
+      .loader-bubble {
+        position: absolute;
+        top: -28px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 4px 11px;
+        border-radius: 999px;
+        background: rgba(255, 253, 248, 0.96);
+        border: 1.4px solid #dfa958;
+        color: #72251c;
         font-size: 11px;
-        color: rgba(255, 230, 190, 0.78);
+        font-weight: 800;
+        white-space: nowrap;
+        box-shadow: 0 4px 12px rgba(132, 64, 42, 0.16);
       }
+      .loader-bubble::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: -5px;
+        transform: translateX(-50%) rotate(45deg);
+        width: 8px;
+        height: 8px;
+        background: #fffdf8;
+        border-right: 1.4px solid #dfa958;
+        border-bottom: 1.4px solid #dfa958;
+      }
+      #loader-hearts-burst {
+        position: absolute;
+        left: 79%;
+        top: 18px;
+        font-size: 19px;
+        opacity: 0;
+        transform: scale(0.5) translateY(8px);
+        transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        z-index: 6;
+        pointer-events: none;
+      }
+      #loader-hearts-burst.show {
+        opacity: 1;
+        transform: scale(1.1) translateY(-4px);
+      }
+      .loader-progress-wrap {
+        width: min(84vw, 390px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 7px;
+      }
+      .loader-progress-track {
+        width: 100%;
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(132, 64, 42, 0.14);
+        border: 1px solid rgba(217, 164, 82, 0.65);
+        overflow: hidden;
+        box-shadow: inset 0 1px 3px rgba(108, 42, 24, 0.18);
+      }
+      #loader-progress-fill {
+        width: 14%;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #e11d48 0%, #f59e0b 65%, #fde047 100%);
+        box-shadow: 0 0 10px rgba(245, 158, 11, 0.55);
+        transition: width 0.25s ease;
+      }
+      #loader-title {
+        font-size: 16px;
+        font-weight: 800;
+        color: #6b221a;
+        text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+        letter-spacing: 0.5px;
+        text-align: center;
+      }
+      #loader-subtitle {
+        font-size: 12px;
+        color: #8f4734;
+        font-weight: 700;
+        text-align: center;
+      }
+      #loading-mask.failed .loader-progress-track { display: none; }
+      #loader-retry {
+        padding: 8px 18px;
+        border: 1px solid #8f4734;
+        border-radius: 999px;
+        background: #fffaf2;
+        color: #6b221a;
+        font: inherit;
+        cursor: pointer;
+      }
+      @media (max-width: 640px) {
+        .loader-stage-card { height: 186px; }
+        #loader-yier-wrap { width: 112px; left: 55%; bottom: 18px; }
+        #loader-bubu-wrap { width: 66px; left: 16%; bottom: 22px; }
+        .loader-bubble { font-size: 10px; padding: 3px 8px; top: -24px; }
+      }
+      #loading { display: none !important; }
       @media (max-width: 720px) {
         .brand {
           top: max(10px, env(safe-area-inset-top));
@@ -2577,12 +2702,32 @@
         </div>
       </section>
       <div id="message" role="status"></div>
-      <div id="loading" role="status" aria-live="polite">
-        <div class="loading-orb" aria-hidden="true">🔮</div>
-        <div class="loading-title">正在唤醒一二布布的圣诞水晶球…</div>
-        <div class="loading-bar"><div class="loading-fill" id="loading-fill"></div></div>
-        <div class="loading-sub" id="loading-sub">准备雪花与暖炉中 12%</div>
+      <div id="loading-mask" role="status" aria-live="polite">
+        <div class="loader-stage-card">
+          <div class="loader-snow-hill"></div>
+          <canvas id="loader-chase-canvas"></canvas>
+          <div id="loader-bubu-wrap" class="loader-actor">
+            <div id="loader-bubu-bubble" class="loader-bubble">一二等等我呀!! 💦</div>
+            <img src="./assets/loader_bubu_chase.png" alt="布布追赶雪橇" />
+            <div class="loader-actor-shadow" style="width: 54px;"></div>
+          </div>
+          <div id="loader-yier-wrap" class="loader-actor">
+            <div id="loader-yier-bubble" class="loader-bubble">圣诞出发咯~ 🎄</div>
+            <img src="./assets/loader_yier_sleigh.png" alt="一二开圣诞雪橇" />
+            <div class="loader-actor-shadow" style="width: 126px;"></div>
+          </div>
+          <div id="loader-hearts-burst">💕 ✨</div>
+        </div>
+        <div id="loader-title">欢迎来到一二与布布的圣诞水晶球…</div>
+        <div class="loader-progress-wrap">
+          <div class="loader-progress-track">
+            <div id="loader-progress-fill"></div>
+          </div>
+          <div id="loader-subtitle">正在点亮水晶球、布置圣诞树与暖炉 (14%)</div>
+        </div>
+        <button id="loader-retry" type="button" hidden>重新加载</button>
       </div>
+      <div id="loading" hidden></div>
       <div id="error"></div>
     </main>
     <script src="./libs/three.min.js"></script>
@@ -4174,31 +4319,197 @@
           }
         }
 
+        // Storybook Sleigh-Chase Loading Theater (same warm style as Christmas Cabin!)
+        const LoaderTheater = (() => {
+          const cv = document.getElementById("loader-chase-canvas");
+          const fillEl = document.getElementById("loader-progress-fill");
+          const subEl = document.getElementById("loader-subtitle");
+          const titleEl = document.getElementById("loader-title");
+          const bubuWrap = document.getElementById("loader-bubu-wrap");
+          const bubuBubble = document.getElementById("loader-bubu-bubble");
+          const yierBubble = document.getElementById("loader-yier-bubble");
+          const heartsBurst = document.getElementById("loader-hearts-burst");
+          const mask = document.getElementById("loading-mask");
+          const retryButton = document.getElementById("loader-retry");
+          retryButton?.addEventListener("click", () => window.location.reload());
+          const ctx = cv?.getContext("2d");
+
+          let running = true;
+          let rafId = 0;
+          let targetPct = 16;
+          let displayPct = 12;
+          let statusText = "正在点亮水晶球、布置圣诞树与暖炉";
+          let catchingUp = false;
+          let startTs = performance.now();
+          let lastTs = startTs;
+
+          const bokehs = Array.from({ length: 14 }, (_, i) => ({
+            x: Math.random(),
+            y: 0.08 + Math.random() * 0.56,
+            r: 10 + (i % 4) * 8,
+            vx: -(0.015 + (i % 3) * 0.008),
+            a: 0.14 + (i % 3) * 0.07,
+            p: i * 1.3,
+          }));
+          const flakes = Array.from({ length: 34 }, (_, i) => ({
+            x: Math.random(),
+            y: Math.random(),
+            r: 1.5 + (i % 4) * 1.1,
+            vy: 0.22 + (i % 4) * 0.08,
+            sway: 1.2 + (i % 3) * 0.5,
+            p: Math.random() * Math.PI * 2,
+            a: 0.55 + (i % 3) * 0.15,
+          }));
+          const puffs = [];
+
+          function draw(now) {
+            if (!running) return;
+            const dt = Math.min((now - lastTs) / 1000, 0.05);
+            lastTs = now;
+            const t = (now - startTs) / 1000;
+            displayPct += (targetPct - displayPct) * Math.min(1, dt * 7);
+            if (fillEl) fillEl.style.width = `${Math.min(100, displayPct).toFixed(1)}%`;
+            if (subEl) subEl.textContent = `${statusText} (${Math.round(Math.min(100, displayPct))}%)`;
+            if (!ctx || !cv) {
+              rafId = requestAnimationFrame(draw);
+              return;
+            }
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const W = Math.max(260, cv.clientWidth || 480);
+            const H = Math.max(160, cv.clientHeight || 220);
+            if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) {
+              cv.width = Math.round(W * dpr);
+              cv.height = Math.round(H * dpr);
+            }
+            ctx.save();
+            ctx.scale(dpr, dpr);
+            ctx.clearRect(0, 0, W, H);
+            for (let i = 0; i < bokehs.length; i++) {
+              const b = bokehs[i];
+              b.x += b.vx * dt;
+              if (b.x < -0.1) b.x = 1.1;
+              const pulse = 0.75 + 0.25 * Math.sin(t * 2.0 + b.p);
+              const gx = b.x * W;
+              const gy = b.y * H;
+              const grad = ctx.createRadialGradient(gx, gy, 0, gx, gy, b.r);
+              grad.addColorStop(0, `rgba(255, 250, 230, ${(b.a * pulse * 1.4).toFixed(3)})`);
+              grad.addColorStop(0.55, `rgba(253, 214, 138, ${(b.a * pulse).toFixed(3)})`);
+              grad.addColorStop(1, "rgba(253, 214, 138, 0)");
+              ctx.fillStyle = grad;
+              ctx.beginPath();
+              ctx.arc(gx, gy, b.r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            if (puffs.length < 36 && Math.random() < 0.55) {
+              puffs.push({
+                x: W * 0.56,
+                y: H - 30 - Math.random() * 8,
+                vx: -(65 + Math.random() * 45),
+                vy: -(14 + Math.random() * 20),
+                r: 2.5 + Math.random() * 3.5,
+                gold: Math.random() < 0.52,
+                life: 0.65,
+                age: 0,
+              });
+              if (!catchingUp && Math.random() < 0.65) {
+                puffs.push({
+                  x: W * 0.22,
+                  y: H - 28,
+                  vx: -(45 + Math.random() * 35),
+                  vy: -(10 + Math.random() * 16),
+                  r: 3.0 + Math.random() * 3.0,
+                  gold: false,
+                  life: 0.52,
+                  age: 0,
+                });
+              }
+            }
+            for (let i = puffs.length - 1; i >= 0; i--) {
+              const p = puffs[i];
+              p.age += dt;
+              if (p.age >= p.life) { puffs.splice(i, 1); continue; }
+              p.x += p.vx * dt;
+              p.y += p.vy * dt;
+              p.vy += 32 * dt;
+              const a = 1 - p.age / p.life;
+              ctx.fillStyle = p.gold
+                ? `rgba(245, 178, 48, ${(a * 0.85).toFixed(2)})`
+                : `rgba(255, 255, 255, ${(a * 0.92).toFixed(2)})`;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r * (0.4 + 0.6 * a), 0, Math.PI * 2);
+              ctx.fill();
+            }
+            for (let i = 0; i < flakes.length; i++) {
+              const f = flakes[i];
+              f.y += f.vy * dt;
+              f.x += (Math.sin(t * f.sway + f.p) * 0.035 - 0.06) * dt;
+              if (f.y > 1.05) { f.y = -0.05; f.x = Math.random(); }
+              if (f.x < -0.05) f.x += 1.1;
+              ctx.fillStyle = `rgba(255, 255, 255, ${f.a.toFixed(2)})`;
+              ctx.beginPath();
+              ctx.arc(f.x * W, f.y * H, f.r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+            rafId = requestAnimationFrame(draw);
+          }
+          rafId = requestAnimationFrame(draw);
+
+          return {
+            setProgress(pct, text) {
+              if (!running || catchingUp || pct < targetPct) return;
+              targetPct = pct;
+              if (text) statusText = text;
+            },
+            fail(msg) {
+              running = false;
+              cancelAnimationFrame(rafId);
+              mask?.classList.remove("hidden");
+              mask?.classList.add("failed");
+              if (titleEl) titleEl.textContent = "暂时无法进入圣诞水晶球";
+              if (subEl) subEl.textContent = msg;
+              if (retryButton) retryButton.hidden = false;
+            },
+            async finishAndFade() {
+              if (catchingUp) return;
+              catchingUp = true;
+              targetPct = 100;
+              displayPct = 100;
+              statusText = "布布追上跳上雪橇啦，准备进入圣诞水晶球";
+              if (titleEl) titleEl.textContent = "追上啦！一二和布布带你进水晶球 ✨";
+              bubuWrap?.classList.add("caught-up");
+              if (bubuBubble) bubuBubble.style.opacity = "0";
+              if (yierBubble) yierBubble.textContent = "追上啦~ 一起过圣诞! 💕";
+              heartsBurst?.classList.add("show");
+              await new Promise((r) => setTimeout(r, 760));
+              mask?.classList.add("hidden");
+              setTimeout(() => {
+                running = false;
+                cancelAnimationFrame(rafId);
+              }, 700);
+            },
+          };
+        })();
+
         const loader = new THREE.GLTFLoader();
         let resolveBearsReady = null;
         window.__bearsReadyPromise = new Promise((res) => {
           resolveBearsReady = res;
         });
-        const loadingFill = $("loading-fill");
-        const loadingSub = $("loading-sub");
         const bearProgress = { bubu: 0, yier: 0 };
         function updateLoadingProgress() {
           const pct = Math.min(
-            99,
-            Math.round(14 + (bearProgress.bubu + bearProgress.yier) * 43),
+            98,
+            Math.round(16 + (bearProgress.bubu + bearProgress.yier) * 41),
           );
-          if (loadingFill) loadingFill.style.width = pct + "%";
-          if (loadingSub) {
-            if (modelState.bubu && modelState.yier) {
-              loadingSub.textContent = "一二布布已就位 ✨ 100%";
-              if (loadingFill) loadingFill.style.width = "100%";
-            } else if (modelState.bubu) {
-              loadingSub.textContent = "布布已到，正在迎接一二… " + pct + "%";
-            } else if (modelState.yier) {
-              loadingSub.textContent = "一二已到，正在迎接布布… " + pct + "%";
-            } else {
-              loadingSub.textContent = "正在加载一二布布… " + pct + "%";
-            }
+          if (modelState.bubu && modelState.yier) {
+            LoaderTheater.finishAndFade();
+          } else if (modelState.bubu) {
+            LoaderTheater.setProgress(pct, "布布已到，正在迎接一二进水晶球…");
+          } else if (modelState.yier) {
+            LoaderTheater.setProgress(pct, "一二已到，正在迎接布布进水晶球…");
+          } else {
+            LoaderTheater.setProgress(pct, "正在迎接一二和布布进入圣诞水晶球…");
           }
         }
 
@@ -4285,9 +4596,6 @@
               if (modelState.bubu && modelState.yier) {
                 resolveBearsReady?.();
                 loadSantaHatDeferred();
-                setTimeout(() => {
-                  status.classList.add("done");
-                }, 420);
               }
             },
             (ev) => {
@@ -4303,8 +4611,8 @@
                   () => loadBear(kind, x, z, height, yaw, attempt + 1),
                   900 * (attempt + 1),
                 );
-              } else if (loadingSub) {
-                loadingSub.textContent = "网络较慢，请刷新重试";
+              } else {
+                LoaderTheater.fail("网络较慢，请点击下方按钮重新加载");
               }
             },
           );
