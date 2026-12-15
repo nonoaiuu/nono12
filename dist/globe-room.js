@@ -1817,9 +1817,15 @@ export function winterRoom({
     cabinRoot.add(eastFrame);
   })();
 
-  // Load all 6 brand-new standalone GLBs + accent sheets in parallel!
+  // Defer heavy room furniture GLBs until Bubu & Yier are loaded so mobile opens fast!
   (async () => {
     if (typeof THREE.GLTFLoader !== "function") return;
+    if (window.__bearsReadyPromise) {
+      await Promise.race([
+        window.__bearsReadyPromise,
+        new Promise((r) => setTimeout(r, 3500)),
+      ]);
+    }
     const loader = new THREE.GLTFLoader();
     const loadGlb = (url) =>
       new Promise((resolve) => loader.load(url, (gltf) => resolve(gltf.scene), undefined, () => resolve(null)));
@@ -1832,16 +1838,12 @@ export function winterRoom({
         }, undefined, () => resolve(null));
       });
 
-    const [
-      bookshelfGlb,
-      cabinetGlb,
-      cloudSofaGlb,
-      studyDeskGlb,
-      s1,
-      s2,
-    ] = await Promise.all([
+    // Batch 1: visible front-wall bookshelves first; Batch 2: side/rear sofa, desk & sheets
+    const [bookshelfGlb, cabinetGlb] = await Promise.all([
       loadGlb("./models/new_bookshelf.glb"),
       loadGlb("./models/wood_cabinet.glb"),
+    ]);
+    const [cloudSofaGlb, studyDeskGlb, s1, s2] = await Promise.all([
       loadGlb("./models/new_sofa.glb"),
       loadGlb("./models/study_desk.glb"),
       loadSheet("./models/sheet1.glb"),

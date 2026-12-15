@@ -2038,9 +2038,147 @@
       }
       #stage[data-theme="cake"] .writing-width { background: transparent; border: 0; }
       #stage[data-theme="cake"] #brush-width { accent-color: #e63e66; }
+      nav button[hidden],
+      #demo-menu[hidden] {
+        display: none !important;
+      }
+      @keyframes spinSnow {
+        to { transform: rotate(360deg); }
+      }
+      @keyframes pulseGlow {
+        0%, 100% { box-shadow: 0 12px 38px rgba(10, 4, 8, 0.56), 0 0 22px rgba(255, 208, 128, 0.16); }
+        50% { box-shadow: 0 12px 42px rgba(10, 4, 8, 0.68), 0 0 34px rgba(255, 208, 128, 0.34); }
+      }
+      #loading {
+        left: 50%;
+        top: 50%;
+        bottom: auto !important;
+        transform: translate(-50%, -50%);
+        z-index: 9;
+        min-width: 240px;
+        max-width: min(300px, calc(100vw - 36px));
+        padding: 18px 22px 16px;
+        border-radius: 22px;
+        background: linear-gradient(155deg, rgba(46, 16, 22, 0.9), rgba(24, 10, 14, 0.94));
+        border: 1px solid rgba(255, 219, 151, 0.45);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        text-align: center;
+        color: #ffefd0;
+        pointer-events: none;
+        transition: opacity 0.45s ease, transform 0.45s ease;
+        animation: pulseGlow 2.4s ease-in-out infinite;
+      }
+      #loading.done {
+        opacity: 0;
+        transform: translate(-50%, -52%) scale(0.95);
+      }
+      .loading-orb {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 22px;
+        background: radial-gradient(circle at 32% 28%, rgba(255, 232, 180, 0.32), rgba(180, 42, 62, 0.25) 68%, transparent);
+        border: 1.5px solid rgba(255, 219, 151, 0.55);
+        position: relative;
+      }
+      .loading-orb::after {
+        content: "";
+        position: absolute;
+        inset: -4px;
+        border-radius: 50%;
+        border: 2px solid transparent;
+        border-top-color: #ffd98a;
+        border-right-color: rgba(255, 217, 138, 0.4);
+        animation: spinSnow 1.15s linear infinite;
+      }
+      .loading-title {
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: #fff3dc;
+      }
+      .loading-bar {
+        width: 100%;
+        height: 6px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+        overflow: hidden;
+      }
+      .loading-fill {
+        height: 100%;
+        width: 12%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #e84a5f, #ffcf72, #fff1c2);
+        box-shadow: 0 0 10px rgba(255, 207, 114, 0.65);
+        transition: width 0.28s ease-out;
+      }
+      .loading-sub {
+        font-size: 11px;
+        color: rgba(255, 230, 190, 0.78);
+      }
       @media (max-width: 720px) {
-        #theme-dock { top: 58px; padding: 3px 4px; gap: 2px; }
-        .theme-btn { padding: 4px 8px; font-size: 11px; }
+        .brand {
+          top: max(10px, env(safe-area-inset-top));
+          left: 12px;
+        }
+        .brand-top {
+          gap: 6px;
+        }
+        .brand small {
+          font-size: 18px;
+          gap: 0;
+        }
+        .brand small:after {
+          display: none;
+        }
+        .brand-douyin {
+          font-size: 10px;
+          padding: 2px 7px 2px 3px;
+          gap: 4px;
+        }
+        .brand-douyin img {
+          width: 15px;
+          height: 15px;
+        }
+        .brand strong {
+          font-size: 11.5px;
+          margin-top: 2px;
+          opacity: 0.9;
+        }
+        nav {
+          top: max(10px, env(safe-area-inset-top));
+          right: 10px;
+          gap: 5px;
+        }
+        nav button {
+          min-width: 32px;
+          height: 32px;
+        }
+        #theme-dock {
+          top: calc(max(10px, env(safe-area-inset-top)) + 52px);
+          left: 50%;
+          right: auto;
+          transform: translateX(-50%);
+          padding: 3px 5px;
+          gap: 3px;
+          max-width: calc(100vw - 18px);
+          white-space: nowrap;
+        }
+        .theme-btn {
+          padding: 5px 9px;
+          font-size: 11.5px;
+        }
+        #controls {
+          bottom: max(16px, calc(env(safe-area-inset-bottom) + 8px));
+          box-shadow: 0 10px 30px rgba(8, 3, 6, 0.52), inset 0 1px 0 rgba(255, 226, 175, 0.22);
+        }
       }
     </style>
   </head>
@@ -2439,7 +2577,12 @@
         </div>
       </section>
       <div id="message" role="status"></div>
-      <div id="loading">正在准备一二布布…</div>
+      <div id="loading" role="status" aria-live="polite">
+        <div class="loading-orb" aria-hidden="true">🔮</div>
+        <div class="loading-title">正在唤醒一二布布的圣诞水晶球…</div>
+        <div class="loading-bar"><div class="loading-fill" id="loading-fill"></div></div>
+        <div class="loading-sub" id="loading-sub">准备雪花与暖炉中 12%</div>
+      </div>
       <div id="error"></div>
     </main>
     <script src="./libs/three.min.js"></script>
@@ -2493,11 +2636,14 @@
         scene.background = new THREE.Color(0x1f140d);
         scene.fog = new THREE.FogExp2(0x241913, 0.0055);
         const camera = new THREE.PerspectiveCamera(34, 16 / 9, 0.1, 180);
+        const isMobile =
+          /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+          Math.min(window.innerWidth, window.innerHeight) < 680;
         const renderer = new THREE.WebGLRenderer({
-          antialias: true,
+          antialias: !isMobile || window.devicePixelRatio < 2.5,
           powerPreference: "high-performance",
         });
-        renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
+        renderer.setPixelRatio(Math.min(devicePixelRatio || 1, isMobile ? 1.35 : 1.6));
         renderer.outputEncoding = THREE.sRGBEncoding;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1.0;
@@ -4029,44 +4175,76 @@
         }
 
         const loader = new THREE.GLTFLoader();
-        loader.load("./assets/santa_hat.glb", (gltf) => {
-          const raw = gltf.scene;
-          raw.updateMatrixWorld(true);
-          const box = new THREE.Box3().setFromObject(raw);
-          const size = box.getSize(new THREE.Vector3());
-          const center = box.getCenter(new THREE.Vector3());
-          const horiz = Math.max(size.x, size.z, 0.001);
-          const norm = 1 / horiz;
-          const wrap = new THREE.Group();
-          raw.scale.setScalar(norm);
-          raw.position.set(
-            -center.x * norm,
-            -box.min.y * norm,
-            -center.z * norm,
+        let resolveBearsReady = null;
+        window.__bearsReadyPromise = new Promise((res) => {
+          resolveBearsReady = res;
+        });
+        const loadingFill = $("loading-fill");
+        const loadingSub = $("loading-sub");
+        const bearProgress = { bubu: 0, yier: 0 };
+        function updateLoadingProgress() {
+          const pct = Math.min(
+            99,
+            Math.round(14 + (bearProgress.bubu + bearProgress.yier) * 43),
           );
-          raw.traverse((obj) => {
-            if (!obj.isMesh) return;
-            obj.castShadow = true;
-            obj.receiveShadow = false;
-            const mats = Array.isArray(obj.material)
-              ? obj.material
-              : [obj.material];
-            for (const m of mats) {
-              if (!m) continue;
-              m.envMapIntensity = 0.72;
-              if (m.roughness !== undefined) m.roughness = Math.max(m.roughness, 0.55);
+          if (loadingFill) loadingFill.style.width = pct + "%";
+          if (loadingSub) {
+            if (modelState.bubu && modelState.yier) {
+              loadingSub.textContent = "一二布布已就位 ✨ 100%";
+              if (loadingFill) loadingFill.style.width = "100%";
+            } else if (modelState.bubu) {
+              loadingSub.textContent = "布布已到，正在迎接一二… " + pct + "%";
+            } else if (modelState.yier) {
+              loadingSub.textContent = "一二已到，正在迎接布布… " + pct + "%";
+            } else {
+              loadingSub.textContent = "正在加载一二布布… " + pct + "%";
+            }
+          }
+        }
+
+        function loadSantaHatDeferred() {
+          loader.load("./assets/santa_hat.glb", (gltf) => {
+            const raw = gltf.scene;
+            raw.updateMatrixWorld(true);
+            const box = new THREE.Box3().setFromObject(raw);
+            const size = box.getSize(new THREE.Vector3());
+            const center = box.getCenter(new THREE.Vector3());
+            const horiz = Math.max(size.x, size.z, 0.001);
+            const norm = 1 / horiz;
+            const wrap = new THREE.Group();
+            raw.scale.setScalar(norm);
+            raw.position.set(
+              -center.x * norm,
+              -box.min.y * norm,
+              -center.z * norm,
+            );
+            raw.traverse((obj) => {
+              if (!obj.isMesh) return;
+              obj.castShadow = true;
+              obj.receiveShadow = false;
+              const mats = Array.isArray(obj.material)
+                ? obj.material
+                : [obj.material];
+              for (const m of mats) {
+                if (!m) continue;
+                m.envMapIntensity = 0.72;
+                if (m.roughness !== undefined) m.roughness = Math.max(m.roughness, 0.55);
+              }
+            });
+            wrap.add(raw);
+            santaHatTemplate = wrap;
+            while (pendingSantaHats.length) {
+              const { hat, bear } = pendingSantaHats.shift();
+              mountSantaHatModel(hat, bear);
             }
           });
-          wrap.add(raw);
-          santaHatTemplate = wrap;
-          while (pendingSantaHats.length) {
-            const { hat, bear } = pendingSantaHats.shift();
-            mountSantaHatModel(hat, bear);
-          }
-        });
-        function loadBear(kind, x, z, height, yaw) {
+        }
+
+        function loadBear(kind, x, z, height, yaw, attempt = 0) {
+          const url =
+            kind === "yier" ? "./models/yier_panda.glb" : "./models/bubu.glb";
           loader.load(
-            kind === "yier" ? "./models/yier_panda.glb" : "./models/bubu.glb",
+            url,
             (gltf) => {
               const model = fitBear(gltf.scene, height, true);
               const rig = createBearMotion(model, height, kind, true);
@@ -4102,17 +4280,32 @@
               mark(pivot, kind);
               models[kind] = pivot;
               modelState[kind] = true;
-              status.textContent =
-                modelState.bubu && modelState.yier ? "场景已就绪" : "";
-              setTimeout(() => {
-                if (modelState.bubu && modelState.yier)
-                  status.style.opacity = 0;
-              }, 1000);
+              bearProgress[kind] = 1;
+              updateLoadingProgress();
+              if (modelState.bubu && modelState.yier) {
+                resolveBearsReady?.();
+                loadSantaHatDeferred();
+                setTimeout(() => {
+                  status.classList.add("done");
+                }, 420);
+              }
             },
-            undefined,
+            (ev) => {
+              if (ev.total > 0) {
+                bearProgress[kind] = Math.min(0.95, ev.loaded / ev.total);
+                updateLoadingProgress();
+              }
+            },
             (error) => {
-              status.textContent = kind + " 模型加载失败，请通过本地服务器打开";
               console.error(error);
+              if (attempt < 2) {
+                setTimeout(
+                  () => loadBear(kind, x, z, height, yaw, attempt + 1),
+                  900 * (attempt + 1),
+                );
+              } else if (loadingSub) {
+                loadingSub.textContent = "网络较慢，请刷新重试";
+              }
             },
           );
         }
@@ -4122,8 +4315,8 @@
         const thetaMax = Math.acos((FLOOR - 0.01 - CENTER.y) / RADIUS);
         const glassGeometry = new THREE.SphereGeometry(
           RADIUS,
-          112,
-          80,
+          isMobile ? 64 : 112,
+          isMobile ? 48 : 80,
           0,
           TAU,
           0,
@@ -4867,7 +5060,7 @@
         const key = new THREE.DirectionalLight(0xffe0bd, 1.65);
         key.position.set(-3, 7, 6);
         key.castShadow = true;
-        key.shadow.mapSize.set(2048, 2048);
+        key.shadow.mapSize.set(isMobile ? 1024 : 2048, isMobile ? 1024 : 2048);
         key.shadow.camera.left = -4;
         key.shadow.camera.right = 4;
         key.shadow.camera.top = 6;
@@ -5656,8 +5849,8 @@
           /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ||
           location.protocol === "file:";
         if (!isLocalStudio) {
-          $("replay").hidden = true;
-          $("demo-menu").hidden = true;
+          $("replay")?.remove();
+          $("demo-menu")?.remove();
         }
 
         // =========================================================================
@@ -6089,17 +6282,21 @@
           demoBgm.currentTime = 0;
           demoBgm.play().catch(() => {});
         }
-        $("replay").onclick = () => {
-          if (demoStart >= 0) {
-            stopDemo();
-            return;
-          }
-          $("demo-menu").hidden = !$("demo-menu").hidden;
-        };
-        $("demo-menu").onclick = (ev) => {
-          const btn = ev.target.closest(".demo-menu-btn");
-          if (btn?.dataset.demo) startDemo(btn.dataset.demo);
-        };
+        if ($("replay")) {
+          $("replay").onclick = () => {
+            if (demoStart >= 0) {
+              stopDemo();
+              return;
+            }
+            if ($("demo-menu")) $("demo-menu").hidden = !$("demo-menu").hidden;
+          };
+        }
+        if ($("demo-menu")) {
+          $("demo-menu").onclick = (ev) => {
+            const btn = ev.target.closest(".demo-menu-btn");
+            if (btn?.dataset.demo) startDemo(btn.dataset.demo);
+          };
+        }
         const renderTarget = new THREE.WebGLRenderTarget(1, 1, {
           minFilter: THREE.LinearFilter,
           magFilter: THREE.LinearFilter,

@@ -66,14 +66,21 @@ export function createDialoguePlayer() {
     stop,
     play(id) {
       if (!enabled) return;
-      player.pause();
-      player.src = new URL(
-        "./assets/voices/" + id + ".mp3",
-        import.meta.url,
-      ).href;
-      player.play().catch(() => {
-        // Captions remain available if the browser blocks sound or a file is missing.
-      });
+      try {
+        player.pause();
+        player.src = new URL(
+          "./assets/voices/" + id + ".mp3",
+          import.meta.url,
+        ).href;
+        const p = player.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => {
+            // Captions remain available if the browser blocks sound or a file is missing.
+          });
+        }
+      } catch {
+        // Ignore browser autoplay / media errors on mobile WebViews.
+      }
     },
   };
 }
