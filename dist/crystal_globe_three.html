@@ -793,10 +793,20 @@
         pointer-events: none;
       }
       #stage.clean
-        :is(.brand, nav, #controls, #writing-tools, #temperature, #loading),
+        :is(.brand, #controls, #writing-tools, #temperature, #loading),
+      #stage.clean nav button:not(#clean),
       #stage.playing
         :is(nav, #controls, #writing-tools, #temperature, #loading) {
         display: none;
+      }
+      #stage.clean #clean {
+        opacity: 0.78;
+        background: rgba(28, 12, 16, 0.56);
+        border-color: rgba(255, 220, 152, 0.52);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      }
+      #stage.clean #clean:hover {
+        opacity: 1;
       }
       #stage.playing canvas {
         cursor: none;
@@ -2336,6 +2346,12 @@
         />
         <circle cx="12" cy="12" r="3" />
       </symbol>
+      <symbol id="eye-off" viewBox="0 0 24 24">
+        <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" />
+        <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" />
+        <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" />
+        <path d="m2 2 20 20" />
+      </symbol>
       <symbol id="rotate-ccw" viewBox="0 0 24 24">
         <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
         <path d="M3 3v5h5" />
@@ -2444,9 +2460,9 @@
         ></button>
         <button
           id="clean"
-          title="纯净画面 (H)，双击恢复"
-          aria-label="纯净画面"
-          data-icon="scan"
+          title="清屏赏景 (H)"
+          aria-label="清屏赏景"
+          data-icon="eye-off"
         ></button>
       </nav>
       <div id="theme-dock" role="group" aria-label="切换水晶球主题风格">
@@ -5848,7 +5864,7 @@
           return true;
         }
         canvas.oncontextmenu = (e) => e.preventDefault();
-        canvas.ondblclick = () => stage.classList.remove("clean");
+        canvas.ondblclick = () => setClean(false);
         canvas.onpointerdown = (e) => {
           if (drag.active || pen !== null || tapeDragId !== null || outerPen !== null) return;
           if (projector.enabled && e.button === 0 && !e.shiftKey && !writing && !view) {
@@ -6112,7 +6128,17 @@
             : stage.requestFullscreen?.();
         document.onfullscreenchange = () =>
           icon($("full"), document.fullscreenElement ? "minimize" : "maximize");
-        $("clean").onclick = () => stage.classList.toggle("clean");
+        function setClean(next) {
+          const on = typeof next === "boolean" ? next : !stage.classList.contains("clean");
+          stage.classList.toggle("clean", on);
+          const btn = $("clean");
+          if (btn) {
+            icon(btn, on ? "eye" : "eye-off");
+            btn.title = on ? "恢复界面 (H)" : "清屏赏景 (H)";
+            btn.setAttribute("aria-label", on ? "恢复界面" : "清屏赏景");
+          }
+        }
+        $("clean").onclick = () => setClean();
         addEventListener("keydown", (e) => {
           if (e.repeat) return;
           if (
@@ -6125,7 +6151,7 @@
             undoWriting();
             return;
           }
-          if (e.key.toLowerCase() === "h") stage.classList.toggle("clean");
+          if (e.key.toLowerCase() === "h") setClean();
           if (e.key === "Escape") {
             if (writing) {
               setWriting(false);
@@ -6140,7 +6166,7 @@
             message.classList.remove("show");
             setView("");
             hold(false);
-            stage.classList.remove("clean");
+            setClean(false);
           }
           if (e.code === "Space" && !e.target.matches?.("button, input")) {
             e.preventDefault();
@@ -7243,7 +7269,7 @@
           box.style.display = "block";
           box.textContent = "场景错误 · " + event.message;
         });
-        if (params.get("clean") === "1") stage.classList.add("clean");
+        if (params.get("clean") === "1") setClean(true);
         if (params.get("demo") === "1") {
           stage.classList.add("recording", "playing");
           resize();
