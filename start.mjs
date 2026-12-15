@@ -18,6 +18,7 @@ const MIME = {
   '.jpeg': 'image/jpeg',
   '.svg': 'image/svg+xml',
   '.wav': 'audio/wav',
+  '.mp3': 'audio/mpeg',
   '.glb': 'model/gltf-binary',
   '.wasm': 'application/wasm',
   '.tflite': 'application/octet-stream',

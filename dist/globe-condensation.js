@@ -254,7 +254,7 @@ export function createGlassCondensation(geometry) {
         float wet = smoothstep(0.36, 0.83, cold + uWater * 0.35 - warmAir * 0.3) * uWater;
         // Longer optical path at an oblique angle, with enough transmission
         // to keep the miniature readable through the wet glass.
-        float fogDensity = min(1.0, wet * mix(1.18, 0.72, face));
+        float fogDensity = min(1.0, wet * mix(1.34, 0.94, face));
         float density = fogDensity * (1.0 - wipe);
 
         vec3 cells = p * 122.0 + 4.7;
@@ -269,7 +269,7 @@ export function createGlassCondensation(geometry) {
           smoothstep(0.52, 0.76, hash(id)) * smoothstep(0.34, 0.71, density);
         float micro = 0.86 + 0.22 * grain(p * 178.0);
         vec2 uv = gl_FragCoord.xy / uSize;
-        vec2 blur = vec2(mix(1.0, 7.0, density) * smoothstep(0.02, 0.42, face)) / uSize;
+        vec2 blur = vec2(mix(1.0, 8.5, density) * smoothstep(0.02, 0.42, face)) / uSize;
         vec3 clearView = texture2D(uScene, uv).rgb;
         vec3 softened = clearView * 0.28;
         softened += 0.12 * (texture2D(uScene, uv + blur * vec2(1.,0.)).rgb +
@@ -280,10 +280,10 @@ export function createGlassCondensation(geometry) {
                            texture2D(uScene, uv - blur * vec2(.71,.71)).rgb +
                            texture2D(uScene, uv + blur * vec2(.71,-.71)).rgb +
                            texture2D(uScene, uv - blur * vec2(.71,-.71)).rgb);
-        vec3 mist = mix(softened, vec3(0.83,0.88,0.91), density * 0.45 * micro);
+        vec3 mist = mix(softened, vec3(0.86,0.91,0.96), density * 0.66 * micro);
         float sparkle = (1.0 - smoothstep(-0.08, 0.07, bead.y)) * droplets;
-        mist += droplets * 0.042 + sparkle * 0.14;
-        float fogAlpha = clamp(density * 0.87 + droplets * 0.18, 0.0, 0.92);
+        mist += droplets * 0.052 + sparkle * 0.16;
+        float fogAlpha = clamp(density * 0.94 + droplets * 0.22, 0.0, 0.96);
 
         // Displaced droplets collect along the edge of the clear stroke.
         // Dark refraction reads over snow; a bright reflection reads over pine.
@@ -294,10 +294,10 @@ export function createGlassCondensation(geometry) {
                       (1.0 - smoothstep(0.78, 0.97, strokeMask));
         float waterline = uWritingStrength * smoothstep(0.045, 0.34, uWater);
         float lightBg = smoothstep(0.29, 0.72, luma);
-        vec3 edgeColor = mix(vec3(0.86, 0.93, 1.0), vec3(0.15, 0.24, 0.31), lightBg);
+        vec3 edgeColor = mix(vec3(0.90, 0.96, 1.0), vec3(0.12, 0.20, 0.28), lightBg);
         edgeColor = mix(edgeColor, mix(vec3(1., 0.79, 0.38), vec3(0.54, 0.27, 0.075), lightBg), goldBrush);
-        float rimAlpha = rim * waterline * mix(0.49, 0.53, lightBg);
-        float sheenAlpha = sheen * waterline * (0.10 + 0.12 * lightBg);
+        float rimAlpha = rim * waterline * mix(0.68, 0.78, lightBg);
+        float sheenAlpha = sheen * waterline * (0.16 + 0.18 * lightBg);
 
         // Frost clouds the center of the stroke; amber coats a cleared line.
         float core = smoothstep(0.24, 0.91, strokeMask) * waterline;
@@ -352,6 +352,19 @@ export function createGlassCondensation(geometry) {
     setCold(value) {
       cold = value;
     },
+    forceInnerFog(amount = 0.94) {
+      cold = true;
+      outsideTemperature = coldOutside;
+      insideTemperature = normalInside;
+      surfaceTemperature = lerp(coldOutside, normalInside, 0.45);
+      outside.amount = 0;
+      outside.drying = false;
+      outside.writing.clear();
+      inside.amount = amount;
+      inside.drying = false;
+      this.temperatures.inside = insideTemperature;
+      this.temperatures.outside = outsideTemperature;
+    },
     reset() {
       for (const surface of [inside, outside]) {
         surface.amount = 0;
@@ -365,24 +378,29 @@ export function createGlassCondensation(geometry) {
       surfaceTemperature = lerp(normalOutside, normalInside, 0.55);
       cold = false;
     },
-    update(dt, snowPack, snowing, heat) {
+    update(dt, snowPack, snowing, heat, snowAmount = 1.0) {
       const outsideTarget = cold ? coldOutside : normalOutside;
       outsideTemperature = lerp(
         outsideTemperature,
         outsideTarget,
         1 - Math.exp(-dt / 1.65),
       );
-      const snowCooling =
-        smoothstep(snowPack, 0.05, 0.77) * 26 + (snowing ? 1.0 : 0.0);
+      const amt = Math.max(0.2, Math.min(2.0, Number(snowAmount) || 1.0));
+      // Heavier snow lowers the minimum reachable temperature AND cools the globe air faster!
+      const snowPackCooling =
+        smoothstep(snowPack, 0.04, 0.8) * (15 + amt * 11);
+      const activeSnowCooling = snowing ? 2.2 + amt * 9.8 : 0.0;
       const insideTarget =
         normalInside -
-        snowCooling +
-        heat * 12 +
+        snowPackCooling -
+        activeSnowCooling +
+        heat * 14 +
         (outsideTemperature - normalOutside) * 0.18;
+      const coolTau = snowing ? Math.max(1.05, 3.4 / (0.55 + amt * 0.85)) : 3.2;
       insideTemperature = lerp(
         insideTemperature,
         insideTarget,
-        1 - Math.exp(-dt / (heat > 0.1 ? 2.35 : 3.2)),
+        1 - Math.exp(-dt / (heat > 0.1 ? 2.1 : coolTau)),
       );
       const glassTarget = lerp(outsideTemperature, insideTemperature, 0.55);
       surfaceTemperature = lerp(
