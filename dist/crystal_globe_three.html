@@ -2801,10 +2801,13 @@
           /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
           Math.min(window.innerWidth, window.innerHeight) < 680;
         const renderer = new THREE.WebGLRenderer({
-          antialias: !isMobile || window.devicePixelRatio < 2.5,
+          antialias: true,
           powerPreference: "high-performance",
         });
-        renderer.setPixelRatio(Math.min(devicePixelRatio || 1, isMobile ? 1.35 : 1.6));
+        let currentDprCap = 2.0;
+        renderer.setPixelRatio(Math.min(devicePixelRatio || 1, currentDprCap));
+        const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+        let fpsGuardTime = 0, fpsGuardFrames = 0, fpsGuardDone = !isMobile;
         renderer.outputEncoding = THREE.sRGBEncoding;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1.0;
@@ -4590,7 +4593,10 @@
                   m.metalness = 0;
                   if (kind === "bubu")
                     m.color.multiply(new THREE.Color(0.8, 0.65, 0.68));
-                  if (m.map) m.map.encoding = THREE.sRGBEncoding;
+                  if (m.map) {
+                    m.map.encoding = THREE.sRGBEncoding;
+                    m.map.anisotropy = maxAniso;
+                  }
                   frostCoat(m, bear.coat, bear.blink, kind);
                 });
               });
@@ -4639,8 +4645,8 @@
         const thetaMax = Math.acos((FLOOR - 0.01 - CENTER.y) / RADIUS);
         const glassGeometry = new THREE.SphereGeometry(
           RADIUS,
-          isMobile ? 64 : 112,
-          isMobile ? 48 : 80,
+          isMobile ? 88 : 112,
+          isMobile ? 64 : 80,
           0,
           TAU,
           0,
@@ -5384,7 +5390,7 @@
         const key = new THREE.DirectionalLight(0xffe0bd, 1.65);
         key.position.set(-3, 7, 6);
         key.castShadow = true;
-        key.shadow.mapSize.set(isMobile ? 1024 : 2048, isMobile ? 1024 : 2048);
+        key.shadow.mapSize.set(isMobile ? 1536 : 2048, isMobile ? 1536 : 2048);
         key.shadow.camera.left = -4;
         key.shadow.camera.right = 4;
         key.shadow.camera.top = 6;
@@ -7072,6 +7078,20 @@
           requestAnimationFrame(animate);
           const dt = Math.min(clock.getDelta(), 0.12);
           elapsed += dt;
+          // Auto-FPS guard on mobile: start at crisp 2.0x Retina HD, only step down on very old GPUs (<24fps sustained)
+          if (!fpsGuardDone && elapsed > 4.5 && modelState.bubu && modelState.yier) {
+            fpsGuardTime += dt;
+            fpsGuardFrames += 1;
+            if (fpsGuardTime >= 3.0) {
+              const avgFps = fpsGuardFrames / fpsGuardTime;
+              if (avgFps < 24 && currentDprCap > 1.5) {
+                currentDprCap = 1.45;
+                renderer.setPixelRatio(Math.min(devicePixelRatio || 1, currentDprCap));
+                resize();
+              }
+              fpsGuardDone = true;
+            }
+          }
           if (demoStart >= 0) {
             // Lock timeline directly to BGM audio clock + 45ms render-pipeline lead so beat hits feel frame-exact!
             const t = !demoBgm.paused && demoBgm.currentTime > 0
