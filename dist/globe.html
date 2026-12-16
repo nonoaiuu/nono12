@@ -2748,7 +2748,7 @@
           -webkit-overflow-scrolling: touch;
         }
       }
-      /* === Gift Share & Receive Modals (Test / Shared Link) === */
+      /* === Gift Share Workshop & 3D Wax-Seal Envelope / Foil Greeting Card === */
       .proj-share-btn {
         width: 100%;
         margin-top: 8px;
@@ -2770,22 +2770,62 @@
         z-index: 80;
         display: grid;
         place-items: center;
-        padding: 16px;
-        background: rgba(14, 6, 9, 0.68);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
+        padding: 18px;
+        background:
+          radial-gradient(circle at 50% 38%, rgba(168, 52, 66, 0.32), rgba(14, 5, 9, 0.86) 72%);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        transition: opacity 0.65s ease, transform 0.65s ease;
+        overflow: hidden;
       }
       .gift-modal-backdrop[hidden] { display: none !important; }
+      .gift-modal-backdrop.closing {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .gift-modal-backdrop.closing .gift-envelope-stage {
+        transform: scale(1.06) translateY(-12px);
+        opacity: 0;
+      }
+      /* Ambient falling golden sparkles inside the gift backdrop */
+      .gift-snow-layer {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .gift-sparkle {
+        position: absolute;
+        top: -12px;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #fff8dc 0%, #ffd278 65%, transparent 100%);
+        box-shadow: 0 0 8px rgba(255, 224, 144, 0.85);
+        opacity: 0.7;
+        animation: giftSnowFall linear infinite;
+      }
+      @keyframes giftSnowFall {
+        0% { transform: translateY(-10px) translateX(0) scale(0.7); opacity: 0; }
+        15% { opacity: 0.85; }
+        85% { opacity: 0.75; }
+        100% { transform: translateY(105vh) translateX(28px) scale(1.1); opacity: 0; }
+      }
+      /* Creator Workshop Modal (Warm Crimson & Parchment Gold) */
       .gift-card {
-        width: min(92vw, 410px);
-        border-radius: 24px;
-        padding: 20px 20px 18px;
+        position: relative;
+        width: min(92vw, 416px);
+        border-radius: 26px;
+        padding: 22px 22px 20px;
         background:
-          radial-gradient(ellipse at 20% 0%, rgba(236, 78, 102, 0.28), transparent 60%),
-          linear-gradient(165deg, rgba(58, 22, 26, 0.97), rgba(28, 11, 14, 0.98));
-        border: 1.5px solid rgba(255, 218, 148, 0.45);
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 244, 220, 0.18);
-        color: #fff3df;
+          radial-gradient(ellipse at 18% 0%, rgba(255, 212, 138, 0.22), transparent 54%),
+          linear-gradient(165deg, #fffaf0 0%, #f8ebd8 100%);
+        border: 2px solid #d9a452;
+        box-shadow:
+          0 28px 64px rgba(12, 4, 8, 0.58),
+          0 0 0 5px rgba(255, 246, 228, 0.16),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+        color: #4b1f1e;
         font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
       }
       .gift-card-head {
@@ -2795,60 +2835,380 @@
         gap: 10px;
         margin-bottom: 12px;
       }
-      .gift-card-title { font-size: 16px; font-weight: 800; color: #ffe7b8; margin: 0; }
+      .gift-crest-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .gift-bear-duo {
+        display: inline-flex;
+        align-items: center;
+      }
+      .gift-bear-duo .bear-face {
+        width: 28px !important;
+        height: 28px !important;
+        border: 2px solid #fffaf0;
+        box-shadow: 0 3px 8px rgba(120, 50, 32, 0.24);
+      }
+      .gift-bear-duo .bear-face + .bear-face { margin-left: -8px; }
+      .gift-card-title { font-size: 16.5px; font-weight: 800; color: #7a2126; margin: 0; letter-spacing: 0.02em; }
       .gift-close-x {
         width: 30px; height: 30px; border-radius: 999px;
-        border: 1px solid rgba(255, 224, 176, 0.28);
-        background: rgba(255, 255, 255, 0.08); color: #ffebd0;
-        cursor: pointer; font-size: 14px;
+        border: 1px solid rgba(160, 82, 68, 0.28);
+        background: rgba(160, 82, 68, 0.08); color: #7a2c2b;
+        cursor: pointer; font-size: 14px; font-weight: 700;
       }
       .gift-badges {
-        display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;
+        display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 13px;
       }
       .gift-badge {
-        font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
-        background: rgba(255, 218, 152, 0.14);
-        border: 1px solid rgba(255, 218, 152, 0.32);
-        color: #ffe8bd;
+        font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+        background: rgba(196, 62, 76, 0.09);
+        border: 1px solid rgba(196, 62, 76, 0.24);
+        color: #8c2830;
       }
-      .gift-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
-      .gift-field label { font-size: 11.5px; color: rgba(255, 232, 198, 0.84); font-weight: 600; }
+      .gift-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 11px; }
+      .gift-field label { font-size: 11.5px; color: #7d453d; font-weight: 700; }
       .gift-field input, .gift-field textarea {
-        width: 100%; box-sizing: border-box; border-radius: 12px;
-        border: 1px solid rgba(255, 220, 165, 0.28);
-        background: rgba(16, 6, 8, 0.52);
-        color: #fff6e6; padding: 9px 11px; font-size: 13px;
+        width: 100%; box-sizing: border-box; border-radius: 13px;
+        border: 1.5px solid rgba(206, 152, 86, 0.42);
+        background: rgba(255, 255, 255, 0.82);
+        color: #461d1c; padding: 9px 12px; font-size: 13px;
         font-family: inherit; outline: none;
+        transition: border-color 0.18s ease, box-shadow 0.18s ease;
       }
       .gift-field input:focus, .gift-field textarea:focus {
-        border-color: rgba(255, 216, 134, 0.78);
+        border-color: #c93b4b;
+        box-shadow: 0 0 0 3px rgba(201, 59, 75, 0.14);
       }
       .gift-primary-btn {
-        width: 100%; height: 42px; border-radius: 14px; border: 0;
-        background: linear-gradient(135deg, #ffd98a, #e29636);
-        color: #361206; font-size: 14px; font-weight: 800; cursor: pointer;
-        box-shadow: 0 8px 22px rgba(226, 150, 54, 0.35);
+        position: relative;
+        overflow: hidden;
+        width: 100%; height: 44px; border-radius: 14px; border: 0;
+        background: linear-gradient(135deg, #cf3c4c 0%, #9f2030 55%, #b8293a 100%);
+        color: #fff6e4; font-size: 14px; font-weight: 800; cursor: pointer;
+        letter-spacing: 0.04em;
+        box-shadow: 0 10px 24px rgba(158, 30, 46, 0.34), inset 0 1px 0 rgba(255, 232, 184, 0.45);
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
       }
-      .gift-primary-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+      .gift-primary-btn:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(158, 30, 46, 0.44); }
+      .gift-primary-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+      .gift-primary-btn::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(110deg, transparent 30%, rgba(255, 238, 196, 0.34) 50%, transparent 70%);
+        transform: translateX(-120%);
+        animation: giftBtnShine 3.2s ease-in-out infinite;
+      }
+      @keyframes giftBtnShine {
+        0%, 60% { transform: translateX(-120%); }
+        100% { transform: translateX(130%); }
+      }
       .gift-result-box {
-        margin-top: 12px; padding: 11px; border-radius: 14px;
-        background: rgba(255, 236, 198, 0.08);
-        border: 1px dashed rgba(255, 218, 148, 0.45);
+        margin-top: 12px; padding: 12px; border-radius: 15px;
+        background: linear-gradient(145deg, rgba(255, 245, 224, 0.9), rgba(248, 232, 206, 0.92));
+        border: 1.5px dashed #d49642;
       }
       .gift-result-box[hidden] { display: none !important; }
       .gift-link-input {
         width: 100%; box-sizing: border-box; border-radius: 10px;
-        border: 1px solid rgba(255, 220, 165, 0.3);
-        background: rgba(0, 0, 0, 0.35); color: #ffe7b8;
+        border: 1px solid rgba(196, 138, 66, 0.45);
+        background: #ffffff; color: #7a2126; font-weight: 600;
         padding: 8px 10px; font-size: 12px; margin: 6px 0 8px;
       }
-      .gift-status { font-size: 11.5px; color: #ffd48a; margin: 6px 0 0; min-height: 16px; }
-      .gift-open-msg {
-        margin: 10px 0 14px; padding: 12px 14px; border-radius: 14px;
-        background: rgba(255, 240, 210, 0.09);
-        border: 1px solid rgba(255, 220, 165, 0.24);
-        font-size: 14px; line-height: 1.55; color: #fff4df;
-        white-space: pre-wrap; word-break: break-word;
+      .gift-status { font-size: 11.5px; color: #9c3438; font-weight: 600; margin: 7px 0 0; min-height: 16px; }
+
+      /* === Recipient 3D Wax-Seal Envelope & Foil-Stamped Greeting Card === */
+      .gift-envelope-stage {
+        position: relative;
+        width: min(92vw, 396px);
+        min-height: 360px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        perspective: 1200px;
+        transition: opacity 0.6s ease, transform 0.6s ease;
+        font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      }
+      .gift-env-shell {
+        position: relative;
+        width: min(88vw, 356px);
+        height: 236px;
+        border-radius: 18px;
+        background:
+          radial-gradient(ellipse at 50% 0%, rgba(255, 205, 136, 0.22), transparent 62%),
+          linear-gradient(155deg, #9f2030 0%, #6d1220 62%, #4e0c16 100%);
+        border: 1.5px solid rgba(244, 198, 118, 0.65);
+        box-shadow:
+          0 30px 70px rgba(0, 0, 0, 0.62),
+          0 0 42px rgba(214, 72, 86, 0.26),
+          inset 0 1px 0 rgba(255, 232, 184, 0.35);
+        cursor: pointer;
+        transform-style: preserve-3d;
+        animation: envFloat 3.4s ease-in-out infinite;
+        transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+      }
+      @keyframes envFloat {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-7px); }
+      }
+      .gift-env-shell::before {
+        content: "";
+        position: absolute;
+        inset: 8px;
+        border-radius: 12px;
+        border: 1px solid rgba(246, 206, 132, 0.34);
+        pointer-events: none;
+      }
+      /* Bottom envelope V-fold pocket */
+      .gift-env-pocket {
+        position: absolute;
+        inset: 0;
+        border-radius: 18px;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .gift-env-pocket::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(132, 24, 38, 0.3) 0%, rgba(92, 14, 26, 0.92) 100%);
+        clip-path: polygon(0 18%, 50% 60%, 100% 18%, 100% 100%, 0 100%);
+      }
+      .gift-env-pocket::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-top: 1px solid rgba(255, 218, 148, 0.28);
+        clip-path: polygon(0 100%, 50% 54%, 100% 100%);
+        background: linear-gradient(180deg, rgba(168, 34, 52, 0.45), rgba(74, 10, 20, 0.94));
+      }
+      /* Top 3D flip flap */
+      .gift-env-flap {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 146px;
+        background:
+          radial-gradient(ellipse at 50% 20%, rgba(255, 214, 150, 0.16), transparent 65%),
+          linear-gradient(180deg, #b8283a 0%, #861828 100%);
+        clip-path: polygon(0 0, 100% 0, 50% 94%);
+        transform-origin: top center;
+        transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+        filter: drop-shadow(0 6px 10px rgba(24, 4, 8, 0.42));
+        z-index: 4;
+      }
+      /* Vintage North Pole stamp & bears on envelope */
+      .gift-env-stamp {
+        position: absolute;
+        top: 16px;
+        left: 18px;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 8px 4px 5px;
+        border-radius: 999px;
+        background: rgba(255, 245, 224, 0.12);
+        border: 1px solid rgba(255, 220, 152, 0.35);
+      }
+      .gift-env-stamp .bear-face { width: 22px !important; height: 22px !important; }
+      .gift-env-stamp span {
+        font-size: 9.5px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        color: #ffe2a8;
+      }
+      .gift-env-postmark {
+        position: absolute;
+        bottom: 16px;
+        left: 20px;
+        right: 20px;
+        z-index: 5;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        pointer-events: none;
+      }
+      .gift-env-to {
+        font-size: 11px;
+        color: rgba(255, 232, 192, 0.85);
+        letter-spacing: 0.04em;
+      }
+      .gift-env-from {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #ffe5ad;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+      }
+      /* 3D Gold Wax Seal Button */
+      .gift-wax-seal {
+        position: absolute;
+        left: 50%;
+        top: 52%;
+        transform: translate(-50%, -50%);
+        z-index: 6;
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        border: 0;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(circle at 32% 28%, #fff1be 0%, #e7b14a 38%, #b9751d 78%, #854d0c 100%);
+        box-shadow:
+          0 10px 24px rgba(24, 4, 8, 0.58),
+          0 0 0 4px rgba(255, 222, 146, 0.28),
+          inset 0 2px 4px rgba(255, 250, 228, 0.72),
+          inset 0 -4px 8px rgba(102, 54, 6, 0.55);
+        color: #6b2f06;
+        transition: transform 0.25s ease, opacity 0.35s ease;
+        animation: waxPulse 2.4s ease-in-out infinite;
+      }
+      .gift-wax-seal::before {
+        content: "";
+        position: absolute;
+        inset: 7px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(118, 58, 10, 0.45);
+        box-shadow: inset 0 1px 2px rgba(255, 245, 210, 0.6);
+      }
+      @keyframes waxPulse {
+        0%, 100% { box-shadow: 0 10px 24px rgba(24,4,8,0.58), 0 0 0 4px rgba(255,222,146,0.24), inset 0 2px 4px rgba(255,250,228,0.72); }
+        50% { box-shadow: 0 10px 28px rgba(24,4,8,0.62), 0 0 0 11px rgba(255,222,146,0.06), 0 0 26px rgba(255,212,118,0.55), inset 0 2px 4px rgba(255,250,228,0.72); }
+      }
+      .gift-wax-seal:hover { transform: translate(-50%, -50%) scale(1.07); }
+      .gift-env-hint {
+        margin-top: 22px;
+        padding: 7px 16px;
+        border-radius: 999px;
+        background: rgba(255, 242, 216, 0.12);
+        border: 1px solid rgba(255, 220, 152, 0.35);
+        color: #ffe8bc;
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        animation: envHintPulse 2.2s ease-in-out infinite;
+        transition: opacity 0.35s ease, transform 0.35s ease;
+      }
+      @keyframes envHintPulse {
+        0%, 100% { opacity: 0.78; transform: translateY(0); }
+        50% { opacity: 1; transform: translateY(-2px); }
+      }
+      /* Stardust burst particles */
+      .wax-burst-dot {
+        position: fixed;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 95;
+        background: radial-gradient(circle, #fffbe6 0%, #ffd06b 65%, transparent 100%);
+        box-shadow: 0 0 10px #ffd269;
+        animation: waxBurstFly 0.85s cubic-bezier(0.16, 0.84, 0.44, 1) forwards;
+      }
+      @keyframes waxBurstFly {
+        0% { transform: translate(0, 0) scale(1.1); opacity: 1; }
+        100% { transform: translate(var(--bx), var(--by)) scale(0.15); opacity: 0; }
+      }
+
+      /* Pulled-out Cream Parchment Gold-Foil Greeting Card */
+      .gift-letter-card {
+        position: absolute;
+        width: min(92vw, 392px);
+        border-radius: 24px;
+        padding: 24px 22px 20px;
+        background:
+          radial-gradient(circle at 50% 0%, rgba(255, 224, 160, 0.36), transparent 56%),
+          linear-gradient(175deg, #fffcf6 0%, #faf0df 60%, #f4e4cb 100%);
+        border: 2px solid #d7a14e;
+        box-shadow:
+          0 30px 72px rgba(12, 4, 8, 0.62),
+          0 0 0 6px rgba(255, 248, 232, 0.14),
+          inset 0 0 0 5px #fffaf0,
+          inset 0 0 0 6.5px rgba(215, 161, 78, 0.55);
+        color: #4c211f;
+        text-align: center;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(48px) scale(0.84);
+        transition: opacity 0.65s ease 0.28s, transform 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.22s;
+        z-index: 10;
+      }
+      .gift-envelope-stage.opened .gift-env-flap {
+        transform: rotateX(-180deg);
+      }
+      .gift-envelope-stage.opened .gift-wax-seal {
+        transform: translate(-50%, -50%) scale(1.45);
+        opacity: 0;
+        pointer-events: none;
+      }
+      .gift-envelope-stage.opened .gift-env-shell {
+        animation: none;
+        transform: translateY(72px) scale(0.92);
+        opacity: 0.18;
+        pointer-events: none;
+      }
+      .gift-envelope-stage.opened .gift-env-hint {
+        opacity: 0;
+        transform: translateY(10px);
+        pointer-events: none;
+      }
+      .gift-envelope-stage.opened .gift-letter-card {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0) scale(1);
+      }
+      .gift-letter-kicker {
+        font-size: 10.5px;
+        font-weight: 800;
+        letter-spacing: 0.22em;
+        color: #b77b2d;
+        margin: 8px 0 4px;
+      }
+      .gift-letter-title {
+        font-size: 19px;
+        font-weight: 800;
+        color: #7d1e25;
+        margin: 0 0 12px;
+        letter-spacing: 0.02em;
+      }
+      .gift-letter-paper {
+        position: relative;
+        margin: 8px 0 14px;
+        padding: 16px 18px 14px;
+        border-radius: 16px;
+        background:
+          repeating-linear-gradient(
+            180deg,
+            transparent 0px,
+            transparent 27px,
+            rgba(202, 156, 98, 0.16) 28px
+          ),
+          rgba(255, 255, 255, 0.65);
+        border: 1px solid rgba(210, 162, 92, 0.38);
+        text-align: left;
+      }
+      .gift-letter-paper[hidden] { display: none !important; }
+      .gift-letter-quote {
+        font-size: 15px;
+        line-height: 28px;
+        color: #4f2220;
+        font-weight: 600;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .gift-letter-sign {
+        margin-top: 6px;
+        text-align: right;
+        font-size: 12.5px;
+        font-style: italic;
+        font-weight: 700;
+        color: #9e4b3c;
       }
       #gift-make-mine {
         position: fixed;
@@ -3202,34 +3562,73 @@
       <div id="gift-share-modal" class="gift-modal-backdrop" hidden>
         <div class="gift-card" role="dialog" aria-modal="true" aria-labelledby="gift-share-title">
           <div class="gift-card-head">
-            <h3 id="gift-share-title" class="gift-card-title">🎁 打包我的圣诞水晶球</h3>
+            <div class="gift-crest-row">
+              <span class="gift-bear-duo">
+                <i class="bear-face bear-face-bubu" aria-hidden="true"></i>
+                <i class="bear-face bear-face-yier" aria-hidden="true"></i>
+              </span>
+              <h3 id="gift-share-title" class="gift-card-title">打包专属圣诞来信</h3>
+            </div>
             <button type="button" id="gift-share-close" class="gift-close-x" aria-label="关闭">✕</button>
           </div>
           <div id="gift-pack-badges" class="gift-badges"></div>
           <div class="gift-field">
-            <label for="gift-from-input">你的署名（选填）</label>
+            <label for="gift-from-input">署名落款（选填）</label>
             <input id="gift-from-input" type="text" maxlength="20" placeholder="例如：布布 / 你的昵称" />
           </div>
           <div class="gift-field">
-            <label for="gift-msg-input">送给朋友的圣诞寄语（选填）</label>
-            <textarea id="gift-msg-input" rows="2" maxlength="60" placeholder="例如：圣诞快乐，点开看一二布布给你的专属惊喜 ✨"></textarea>
+            <label for="gift-msg-input">写在圣诞贺卡里的话（选填）</label>
+            <textarea id="gift-msg-input" rows="2" maxlength="60" placeholder="例如：圣诞快乐，愿每个冬天都有你陪我看雪 ✨"></textarea>
           </div>
-          <button type="button" id="gift-create-btn" class="gift-primary-btn">✨ 生成专属短链接（7天有效）</button>
+          <button type="button" id="gift-create-btn" class="gift-primary-btn">✨ 盖上火漆 · 生成专属链接</button>
           <p id="gift-share-status" class="gift-status"></p>
           <div id="gift-result-box" class="gift-result-box" hidden>
-            <div style="font-size:12px;font-weight:700;color:#ffe6b2;">🎉 专属分享链接已生成（可直接发微信）：</div>
+            <div style="font-size:12px;font-weight:800;color:#8c2830;">✉️ 圣诞火漆信已封好（7天有效 · 直接发微信）：</div>
             <input id="gift-link-input" class="gift-link-input" type="text" readonly />
-            <button type="button" id="gift-copy-btn" class="gift-primary-btn" style="height:36px;font-size:13px;">📋 一键复制链接</button>
+            <button type="button" id="gift-copy-btn" class="gift-primary-btn" style="height:38px;font-size:13px;">📋 一键复制送给朋友</button>
           </div>
         </div>
       </div>
       <div id="gift-open-modal" class="gift-modal-backdrop" hidden>
-        <div class="gift-card" role="dialog" aria-modal="true" aria-labelledby="gift-open-title" style="text-align:center;">
-          <div style="font-size:38px;line-height:1;margin-bottom:6px;">🎄🎁✨</div>
-          <h3 id="gift-open-title" class="gift-card-title" style="font-size:18px;margin-bottom:6px;">收到一份专属圣诞水晶球</h3>
-          <div id="gift-open-badges" class="gift-badges" style="justify-content:center;"></div>
-          <div id="gift-open-msg" class="gift-open-msg" hidden></div>
-          <button type="button" id="gift-open-btn" class="gift-primary-btn">🎁 拆开圣诞礼物</button>
+        <div id="gift-snow-layer" class="gift-snow-layer" aria-hidden="true"></div>
+        <div id="gift-envelope-stage" class="gift-envelope-stage" role="dialog" aria-modal="true" aria-labelledby="gift-open-title">
+          <div id="gift-env-shell" class="gift-env-shell" title="轻触火漆印章启封">
+            <div class="gift-env-stamp">
+              <i class="bear-face bear-face-bubu" aria-hidden="true"></i>
+              <i class="bear-face bear-face-yier" aria-hidden="true"></i>
+              <span>DEC 25 · GIFT</span>
+            </div>
+            <div class="gift-env-pocket"></div>
+            <div class="gift-env-flap"></div>
+            <button type="button" id="gift-wax-seal" class="gift-wax-seal" aria-label="轻触火漆印章启封">
+              <svg viewBox="0 0 36 36" width="32" height="32" fill="none" aria-hidden="true">
+                <path d="M18 29.5s-10.2-6.3-10.2-13.2a5.7 5.7 0 0 1 10.2-3.5 5.7 5.7 0 0 1 10.2 3.5c0 6.9-10.2 13.2-10.2 13.2Z" fill="#7c330a" opacity="0.88"/>
+                <path d="M18 9.2v2.4M18 24.4v2.4M12.2 18h2.4M21.4 18h2.4" stroke="#ffecc2" stroke-width="1.5" stroke-linecap="round" opacity="0.72"/>
+              </svg>
+            </button>
+            <div class="gift-env-postmark">
+              <span class="gift-env-to">To: 特别的你</span>
+              <span id="gift-env-from" class="gift-env-from">From: 一二布布</span>
+            </div>
+          </div>
+          <div class="gift-env-hint">✨ 轻触鎏金火漆印章 · 启封圣诞来信</div>
+
+          <div id="gift-letter-card" class="gift-letter-card">
+            <div style="display:flex;justify-content:center;">
+              <span class="gift-bear-duo">
+                <i class="bear-face bear-face-bubu" style="width:38px!important;height:38px!important;" aria-hidden="true"></i>
+                <i class="bear-face bear-face-yier" style="width:38px!important;height:38px!important;" aria-hidden="true"></i>
+              </span>
+            </div>
+            <div class="gift-letter-kicker">MERRY CHRISTMAS · 圣诞来信</div>
+            <h3 id="gift-open-title" class="gift-letter-title">送给你的一颗圣诞水晶球</h3>
+            <div id="gift-letter-paper" class="gift-letter-paper" hidden>
+              <div id="gift-open-msg" class="gift-letter-quote"></div>
+              <div id="gift-letter-sign" class="gift-letter-sign"></div>
+            </div>
+            <div id="gift-open-badges" class="gift-badges" style="justify-content:center;margin-bottom:16px;"></div>
+            <button type="button" id="gift-open-btn" class="gift-primary-btn">✨ 进入水晶球 · 点亮惊喜</button>
+          </div>
         </div>
       </div>
       <button type="button" id="gift-make-mine" hidden>✨ 我也想做一个</button>
@@ -8307,7 +8706,38 @@
           }
         });
 
-        // Recipient flow: detect ?s=<shortId> and unbox gift!
+        // Recipient flow: 3D Wax-Seal Envelope -> Foil Greeting Card -> Cinematic 3D Sweep!
+        function spawnWaxBurst(cx, cy) {
+          for (let i = 0; i < 24; i++) {
+            const dot = document.createElement("span");
+            dot.className = "wax-burst-dot";
+            const ang = (i / 24) * TAU + (Math.random() - 0.5) * 0.25;
+            const dist = 54 + Math.random() * 92;
+            dot.style.left = `${cx}px`;
+            dot.style.top = `${cy}px`;
+            dot.style.setProperty("--bx", `${Math.cos(ang) * dist}px`);
+            dot.style.setProperty("--by", `${Math.sin(ang) * dist - 14}px`);
+            dot.style.width = dot.style.height = `${4 + Math.random() * 5}px`;
+            document.body.appendChild(dot);
+            setTimeout(() => dot.remove(), 920);
+          }
+        }
+
+        function seedGiftSnow() {
+          const layer = $("gift-snow-layer");
+          if (!layer || layer.childElementCount) return;
+          for (let i = 0; i < 22; i++) {
+            const sp = document.createElement("span");
+            sp.className = "gift-sparkle";
+            sp.style.left = `${Math.random() * 100}%`;
+            sp.style.animationDuration = `${5 + Math.random() * 6}s`;
+            sp.style.animationDelay = `${-Math.random() * 8}s`;
+            const sz = 3 + Math.random() * 4;
+            sp.style.width = sp.style.height = `${sz}px`;
+            layer.appendChild(sp);
+          }
+        }
+
         const incomingShareId = (params.get("s") || "").trim();
         if (incomingShareId) {
           fetch("/api/share/" + encodeURIComponent(incomingShareId))
@@ -8317,34 +8747,83 @@
               const waitReady = setInterval(() => {
                 if (modelState.bubu && modelState.yier) {
                   clearInterval(waitReady);
-                  const title = gift.from
-                    ? `来自「${gift.from}」的圣诞水晶球`
-                    : "收到一份专属圣诞水晶球";
-                  $("gift-open-title").textContent = title;
+                  seedGiftSnow();
+                  // Pre-apply base theme & wide cinematic establishing angle behind the veil!
+                  if (gift.theme && THEME_META[gift.theme]) {
+                    applyTheme(gift.theme, false);
+                  }
+                  const hasPhotos = Array.isArray(gift.photos) && gift.photos.length > 0;
+                  const hasStrokes = Array.isArray(gift.strokes) && gift.strokes.length > 0;
+                  if (hasPhotos && projector?.loadSharedPhotos) {
+                    projector.loadSharedPhotos(gift.photos);
+                  }
+
+                  const senderName = gift.from || "一二布布的好朋友";
+                  $("gift-env-from").textContent = `From: ${senderName}`;
+                  $("gift-open-title").textContent = gift.from
+                    ? `${gift.from} 送你的圣诞水晶球`
+                    : "送给你的一颗圣诞水晶球";
+
                   const badges = [];
-                  if (gift.photos?.length) badges.push(`📸 ${gift.photos.length} 张专属回忆照片`);
-                  if (gift.strokes?.length) badges.push(`✍️ ${gift.writer === "yier" ? "一二" : "布布"}亲手写下祝福`);
+                  if (hasPhotos) badges.push(`📸 ${gift.photos.length} 张专属回忆`);
+                  if (hasStrokes) badges.push(`✍️ ${gift.writer === "yier" ? "一二" : "布布"}亲手写祝福`);
                   if (gift.theme && THEME_META[gift.theme]) badges.push(`🎀 ${THEME_META[gift.theme].desc}`);
                   $("gift-open-badges").innerHTML = badges.map((b) => `<span class="gift-badge">${b}</span>`).join("");
+
                   if (gift.message) {
-                    $("gift-open-msg").textContent = "“" + gift.message + "”";
-                    $("gift-open-msg").hidden = false;
+                    $("gift-open-msg").textContent = gift.message;
+                    $("gift-letter-sign").textContent = `—— ${senderName}`;
+                    $("gift-letter-paper").hidden = false;
+                  } else {
+                    $("gift-letter-paper").hidden = true;
                   }
+
+                  const envStage = $("gift-envelope-stage");
+                  envStage.classList.remove("opened");
+                  giftOpenModal.classList.remove("closing");
                   giftOpenModal.hidden = false;
+
+                  // Stage 1: Tap Wax Seal or Envelope -> Music-box arpeggio + Stardust burst + 3D Flap Open!
+                  let envelopeOpened = false;
+                  const openEnvelope = () => {
+                    if (envelopeOpened) return;
+                    envelopeOpened = true;
+                    const sealRect = $("gift-wax-seal").getBoundingClientRect();
+                    spawnWaxBurst(sealRect.left + sealRect.width / 2, sealRect.top + sealRect.height / 2);
+                    // Ethereal 4-note Christmas music-box chord
+                    [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+                      setTimeout(() => playChime(freq), idx * 95);
+                    });
+                    envStage.classList.add("opened");
+                  };
+                  $("gift-wax-seal").onclick = (e) => { e.stopPropagation(); openEnvelope(); };
+                  $("gift-env-shell").onclick = openEnvelope;
+
+                  // Stage 2: Enter the Snowglobe -> Cinematic 3D Sweep + Projector + Bear Live Handwriting!
                   $("gift-open-btn").onclick = () => {
-                    giftOpenModal.hidden = true;
+                    // Start from an atmospheric wide establishing orbit & sweep in smoothly!
+                    currentOrbit.orbit = -0.52;
+                    currentOrbit.elevation = 0.34;
+                    currentOrbit.distance = 14.8;
+                    orbit = hasPhotos ? 0.02 : 0.14;
+                    elevation = hasPhotos ? -0.095 : 0.16;
+                    distance = hasPhotos ? 12.2 : 9.4;
+
+                    giftOpenModal.classList.add("closing");
+                    setTimeout(() => {
+                      giftOpenModal.hidden = true;
+                      giftOpenModal.classList.remove("closing");
+                    }, 620);
                     if (giftMakeMineBtn) giftMakeMineBtn.hidden = false;
-                    // 1. Apply chosen base theme
-                    if (gift.theme && THEME_META[gift.theme]) {
-                      applyTheme(gift.theme, false);
-                    }
-                    // 2. Load custom photos & turn on projector if included
-                    if (Array.isArray(gift.photos) && gift.photos.length && projector?.loadSharedPhotos) {
-                      projector.loadSharedPhotos(gift.photos);
+
+                    [659.25, 783.99, 987.77, 1318.5].forEach((freq, idx) => {
+                      setTimeout(() => playChime(freq), idx * 80);
+                    });
+
+                    if (hasPhotos && projector) {
                       toggleProjector(true);
                     }
-                    // 3. Replay handwritten mist strokes by Bubu/Yier if included!
-                    if (Array.isArray(gift.strokes) && gift.strokes.length) {
+                    if (hasStrokes) {
                       const restored = gift.strokes
                         .map((s) => ({
                           width: s.width || 4,
@@ -8363,11 +8842,13 @@
                         pawWriting.setCandyCane(true);
                         setTimeout(() => {
                           pawWriting.start(models[targetWriter]?.userData.bear, restored);
-                        }, 450);
+                        }, 680);
                       }
+                    } else {
+                      // If no mist strokes, start gentle festive snow for magical entrance!
+                      setWeather(true, false);
                     }
-                    playChime(1040);
-                    if (gift.message) say("🎁 " + gift.message, 4500);
+                    if (gift.message) say(`💌 ${senderName}：${gift.message}`, 5200);
                   };
                 }
               }, 160);
