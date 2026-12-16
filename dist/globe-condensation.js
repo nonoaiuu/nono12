@@ -124,6 +124,11 @@ function createWritingMask(thetaLength, undoLimit = 32) {
     setEditing(value) {
       if (editing === value) return;
       editing = value;
+      if (value && this.hasMarks && strength.value < 0.88) {
+        // Once previous marks have started fading, starting a fresh message clears them cleanly
+        // so faded strokes never resurrect AND never turn muddy dark grey!
+        clear();
+      }
       displayTime = 0;
       strength.value = 1;
     },
@@ -386,7 +391,7 @@ export function createGlassCondensation(geometry) {
                       (1.0 - smoothstep(0.78, 0.97, strokeMask));
         float waterline = uWritingStrength * smoothstep(0.045, 0.34, uWater);
         float lightBg = smoothstep(0.29, 0.72, luma);
-        vec3 edgeColor = mix(vec3(0.90, 0.96, 1.0), vec3(0.12, 0.20, 0.28), lightBg);
+        vec3 edgeColor = mix(vec3(0.92, 0.97, 1.0), vec3(0.38, 0.50, 0.62), lightBg);
         edgeColor = mix(edgeColor, magicColor * 0.85, coloredWeight);
         float rimAlpha = rim * waterline * mix(0.68, 0.82, lightBg);
         float sheenAlpha = sheen * waterline * (0.16 + 0.18 * lightBg);
