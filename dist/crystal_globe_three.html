@@ -2040,14 +2040,128 @@
         background: rgba(244, 143, 177, 0.16);
         border-color: rgba(244, 143, 177, 0.45);
       }
+      /* === Upgraded Luxury Frost-Writing Studio Panel (6 Creative Magical Brushes!) === */
+      @keyframes auroraShift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+      #writing-tools {
+        display: flex !important;
+        flex-direction: column;
+        gap: 10px;
+        width: min(560px, calc(100vw - 20px)) !important;
+        padding: 14px 16px 13px !important;
+        border-radius: 22px !important;
+        background:
+          radial-gradient(ellipse at 16% 0%, rgba(226, 62, 86, 0.24), transparent 56%),
+          radial-gradient(ellipse at 86% 100%, rgba(255, 204, 112, 0.16), transparent 54%),
+          linear-gradient(160deg, rgba(56, 15, 22, 0.92), rgba(24, 8, 13, 0.96)) !important;
+        border: 1.4px solid rgba(252, 214, 136, 0.56) !important;
+        box-shadow:
+          0 20px 52px rgba(8, 2, 5, 0.68),
+          0 0 28px rgba(190, 36, 56, 0.2),
+          inset 0 1px 0 rgba(255, 240, 206, 0.34) !important;
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+      #writing-tools[hidden] {
+        display: none !important;
+      }
+      /* Auto-fade panel cleanly while actively drawing on glass so view is 100% unobstructed! */
+      #writing-tools.drawing-fade {
+        opacity: 0.06 !important;
+        pointer-events: none !important;
+        transform: translate(-50%, 14px) !important;
+      }
+      /* Compact 1-row collapsed dock mode */
+      #writing-tools.collapsed {
+        padding: 8px 12px !important;
+        gap: 6px;
+        width: min(490px, calc(100vw - 20px)) !important;
+      }
+      #writing-tools.collapsed .writing-surface-bar,
+      #writing-tools.collapsed .writing-width,
+      #writing-tools.collapsed .writing-cast,
+      #writing-tools.collapsed #writing-hint,
+      #writing-tools.collapsed .writing-seal {
+        display: none !important;
+      }
+      #writing-tools.collapsed .writing-header {
+        margin-bottom: -2px;
+      }
+      .writing-head-right {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .writing-collapse-btn {
+        height: 30px;
+        padding: 0 9px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 224, 172, 0.28);
+        background: rgba(255, 245, 226, 0.08);
+        color: #ffefd2;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 0.18s ease;
+      }
+      .writing-collapse-btn:hover {
+        background: rgba(255, 245, 226, 0.18);
+        border-color: rgba(255, 224, 172, 0.55);
+      }
+      #stage[data-theme="cake"] .writing-collapse-btn {
+        background: rgba(255, 255, 255, 0.85);
+        border-color: rgba(236, 128, 162, 0.42);
+        color: #7c2b3b;
+      }
+      #writing-tools .writing-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        width: 100%;
+      }
+      #writing-tools .writing-heading {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+      #writing-tools .writing-seal {
+        width: 34px;
+        height: 34px;
+        border-radius: 12px;
+        background: linear-gradient(140deg, #ffe2a4, #df9c3c);
+        color: #361308;
+        box-shadow: 0 4px 14px rgba(242, 182, 84, 0.38);
+        flex-shrink: 0;
+      }
+      #writing-title {
+        font-size: 14px !important;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        color: #fff4de;
+        margin: 0;
+      }
+      #writing-hint {
+        font-size: 11px !important;
+        color: rgba(255, 232, 198, 0.82);
+        margin: 2px 0 0;
+        line-height: 1.3;
+      }
       .writing-surface-bar {
-        grid-column: 1 / -1;
         display: grid;
         grid-template-columns: 1fr 1fr auto;
-        gap: 6px;
-        margin-top: 2px;
-        padding-top: 8px;
-        border-top: 1px solid rgba(255, 224, 172, 0.16);
+        gap: 7px;
+        width: 100%;
+        padding: 4px;
+        border-radius: 14px;
+        background: rgba(14, 4, 8, 0.36);
+        border: 1px solid rgba(255, 224, 172, 0.16);
       }
       .writing-surface-btn {
         display: flex;
@@ -2055,15 +2169,18 @@
         align-items: flex-start;
         justify-content: center;
         gap: 2px;
-        padding: 6px 10px;
-        border-radius: 12px;
-        border: 1px solid rgba(255, 224, 172, 0.24);
-        background: rgba(255, 245, 226, 0.06);
-        color: #ffefd2;
+        padding: 7px 11px;
+        border-radius: 11px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: #f7e4c4;
         cursor: pointer;
         text-align: left;
         transition: all 0.2s ease;
         font-family: inherit;
+      }
+      .writing-surface-btn:hover {
+        background: rgba(255, 240, 210, 0.08);
       }
       .writing-surface-btn b {
         font-size: 12px;
@@ -2072,45 +2189,206 @@
       }
       .writing-surface-btn small {
         font-size: 10px;
-        opacity: 0.74;
+        opacity: 0.72;
         line-height: 1.2;
       }
       .writing-surface-btn[aria-pressed="true"] {
-        background: linear-gradient(135deg, rgba(255, 214, 134, 0.92), rgba(235, 168, 74, 0.92));
-        border-color: #fff2cf;
-        color: #3a170c;
-        box-shadow: 0 4px 14px rgba(242, 180, 82, 0.34);
+        background: linear-gradient(135deg, rgba(255, 222, 148, 0.96), rgba(232, 166, 72, 0.96));
+        border-color: #fff5d9;
+        color: #3a1509;
+        box-shadow: 0 4px 14px rgba(242, 180, 82, 0.36);
       }
       .writing-surface-btn[aria-pressed="true"] small {
         opacity: 0.88;
-        color: #4f2110;
+        color: #53210f;
       }
       .writing-surface-clear {
-        padding: 0 10px;
-        border-radius: 12px;
+        padding: 0 11px;
+        border-radius: 10px;
         border: 1px solid rgba(255, 224, 172, 0.22);
-        background: rgba(255, 245, 226, 0.06);
+        background: rgba(255, 245, 226, 0.08);
         color: #ffe7bf;
         font-size: 11px;
+        font-weight: 600;
         cursor: pointer;
         white-space: nowrap;
+        transition: all 0.18s ease;
       }
+      .writing-surface-clear:hover {
+        background: rgba(255, 245, 226, 0.16);
+        border-color: rgba(255, 224, 172, 0.5);
+      }
+      #writing-tools .writing-brushes {
+        display: grid !important;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 6px;
+        width: 100%;
+      }
+      #writing-tools .writing-brushes label {
+        display: block;
+        margin: 0;
+      }
+      #writing-tools .writing-brush-option {
+        width: 100%;
+        min-height: 34px;
+        padding: 0 6px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        font-size: 11.5px;
+        font-weight: 700;
+        color: #f6e7ce;
+        background: rgba(255, 248, 236, 0.07);
+        border: 1px solid rgba(255, 224, 172, 0.22);
+        transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      #writing-tools .writing-brush-option::before {
+        content: "";
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        transform: none;
+        flex-shrink: 0;
+        border: 1.5px solid rgba(255, 255, 255, 0.65);
+      }
+      input[value="clear"] + .writing-brush-option::before {
+        background: radial-gradient(circle at 35% 30%, #ffffff, #bfe8ff 58%, #63a4c9);
+        box-shadow: 0 0 6px rgba(191, 232, 255, 0.65);
+      }
+      input[value="frost"] + .writing-brush-option::before {
+        background: radial-gradient(circle at 35% 30%, #ffffff, #7ce0ff 55%, #1d86e5);
+        box-shadow: 0 0 8px rgba(84, 210, 255, 0.8);
+      }
+      input[value="gold"] + .writing-brush-option::before {
+        background: radial-gradient(circle at 35% 30%, #fffdf0, #ffe084 55%, #f09e24);
+        box-shadow: 0 0 8px rgba(255, 216, 108, 0.85);
+      }
+      input[value="sakura"] + .writing-brush-option::before {
+        background: radial-gradient(circle at 35% 30%, #fff2f7, #ff85b3 55%, #e83274);
+        box-shadow: 0 0 8px rgba(255, 118, 170, 0.85);
+      }
+      input[value="aurora"] + .writing-brush-option::before {
+        background: linear-gradient(125deg, #2ef7c8, #3faeff, #de6dff, #2ef7c8);
+        background-size: 240% 240%;
+        animation: auroraShift 3.2s ease infinite;
+        box-shadow: 0 0 9px rgba(114, 210, 255, 0.85);
+      }
+      input[value="candy"] + .writing-brush-option::before {
+        background: repeating-linear-gradient(-45deg, #f02444 0 3.5px, #fff8ec 3.5px 7px);
+        border-color: #ffd87a;
+        box-shadow: 0 0 8px rgba(248, 72, 96, 0.75);
+      }
+      #writing-tools .writing-brushes input:checked + .writing-brush-option {
+        color: #fff;
+        background: rgba(255, 236, 198, 0.18);
+        border-color: #ffe29f;
+        box-shadow: 0 0 0 1px rgba(255, 226, 159, 0.45), 0 4px 14px rgba(255, 200, 104, 0.28);
+        transform: translateY(-1px);
+      }
+      .writing-footer-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        width: 100%;
+        padding-top: 2px;
+      }
+      #writing-tools .writing-width {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex: 1;
+        min-width: 110px;
+        padding: 0 4px;
+        font-size: 11.5px;
+        color: #f3dfc0;
+      }
+      #writing-tools #brush-width {
+        flex: 1;
+        accent-color: #f5bf5b;
+      }
+      #writing-tools #writing-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      #writing-tools #writing-actions button {
+        min-height: 34px;
+        padding: 0 12px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      #writing-tools #finish-writing:not(:disabled) {
+        background: linear-gradient(135deg, #ffdf98, #e69d3c) !important;
+        border-color: #fff4d2 !important;
+        color: #3a1608 !important;
+        box-shadow: 0 4px 16px rgba(242, 174, 72, 0.44);
+      }
+      #stage[data-theme="wood"] #writing-tools {
+        background: linear-gradient(160deg, rgba(48, 30, 18, 0.94), rgba(26, 16, 10, 0.97)) !important;
+        border-color: rgba(226, 182, 118, 0.56) !important;
+      }
+      #stage[data-theme="cake"] #writing-tools {
+        background: linear-gradient(160deg, rgba(255, 250, 252, 0.96), rgba(255, 232, 240, 0.96)) !important;
+        border-color: rgba(240, 134, 168, 0.62) !important;
+        box-shadow: 0 18px 46px rgba(176, 66, 98, 0.22), inset 0 1px 0 #fff !important;
+      }
+      #stage[data-theme="cake"] #writing-title { color: #7a2338; }
+      #stage[data-theme="cake"] #writing-hint { color: #9c4a5e; }
       #stage[data-theme="cake"] .writing-surface-bar {
-        border-top-color: rgba(236, 128, 162, 0.24);
+        background: rgba(244, 143, 177, 0.14);
+        border-color: rgba(236, 128, 162, 0.32);
       }
       #stage[data-theme="cake"] .writing-surface-btn,
       #stage[data-theme="cake"] .writing-surface-clear {
-        background: rgba(255, 255, 255, 0.88);
-        border-color: rgba(236, 128, 162, 0.42);
+        background: rgba(255, 255, 255, 0.78);
+        border-color: rgba(236, 128, 162, 0.36);
         color: #7c2b3b;
       }
       #stage[data-theme="cake"] .writing-surface-btn[aria-pressed="true"] {
         background: linear-gradient(135deg, #f47296, #e04872);
         border-color: #fff;
         color: #fff;
+        box-shadow: 0 4px 12px rgba(224, 72, 114, 0.32);
       }
       #stage[data-theme="cake"] .writing-surface-btn[aria-pressed="true"] small {
-        color: rgba(255, 245, 248, 0.92);
+        color: rgba(255, 245, 248, 0.94);
+      }
+      #stage[data-theme="cake"] #writing-tools .writing-brush-option {
+        background: rgba(255, 255, 255, 0.88);
+        border-color: rgba(240, 138, 172, 0.38);
+        color: #7a263a;
+      }
+      #stage[data-theme="cake"] #writing-tools .writing-brushes input:checked + .writing-brush-option {
+        background: linear-gradient(135deg, #ff7aa0, #e6426e);
+        border-color: #fff;
+        color: #fff;
+        box-shadow: 0 4px 12px rgba(230, 66, 110, 0.34);
+      }
+      #stage[data-theme="cake"] #writing-tools #finish-writing:not(:disabled) {
+        background: linear-gradient(135deg, #ff799e, #e23e6b) !important;
+        border-color: #fff !important;
+        color: #fff !important;
+      }
+      @media (max-width: 600px) {
+        #writing-tools {
+          padding: 11px 12px 10px !important;
+          gap: 8px;
+        }
+        #writing-tools .writing-brushes {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .writing-footer-row {
+          flex-wrap: wrap;
+        }
+        #writing-tools #writing-actions {
+          width: 100%;
+          justify-content: flex-end;
+        }
       }
       #stage[data-theme="cake"] .writing-cast span,
       #stage[data-theme="cake"] .writing-brush-option,
@@ -2739,21 +3017,24 @@
               <p id="writing-hint" role="status"></p>
             </div>
           </div>
-          <fieldset class="writing-cast">
-            <legend>执笔</legend>
-            <label
-              ><input type="radio" name="writer" value="bubu" checked /><span
-                ><i class="bear-face bear-face-bubu" aria-hidden="true"></i
-                >布布</span
-              ></label
-            >
-            <label
-              ><input type="radio" name="writer" value="yier" /><span
-                ><i class="bear-face bear-face-yier" aria-hidden="true"></i
-                >一二</span
-              ></label
-            >
-          </fieldset>
+          <div class="writing-head-right">
+            <fieldset class="writing-cast">
+              <legend>执笔</legend>
+              <label
+                ><input type="radio" name="writer" value="bubu" checked /><span
+                  ><i class="bear-face bear-face-bubu" aria-hidden="true"></i
+                  >布布</span
+                ></label
+              >
+              <label
+                ><input type="radio" name="writer" value="yier" /><span
+                  ><i class="bear-face bear-face-yier" aria-hidden="true"></i
+                  >一二</span
+                ></label
+              >
+            </fieldset>
+            <button type="button" class="writing-collapse-btn" id="writing-collapse" title="收起/展开画板">▾ 收起</button>
+          </div>
         </div>
         <div class="writing-surface-bar" role="group" aria-label="选择写雾表面">
           <button type="button" class="writing-surface-btn" id="mode-outer-fog" aria-pressed="false">
@@ -2766,49 +3047,67 @@
           </button>
           <button type="button" class="writing-surface-clear" id="clear-outer-fog" title="擦掉玻璃外壁上的字">擦外壁</button>
         </div>
-        <div class="writing-brushes" role="radiogroup" aria-label="笔触样式">
+        <div class="writing-brushes" role="radiogroup" aria-label="魔法笔触样式">
           <label
-            ><input
-              type="radio"
-              name="brush-style"
-              value="clear"
-              checked
-            /><span class="writing-brush-option">清透</span></label
+            ><input type="radio" name="brush-style" value="clear" checked /><span
+              class="writing-brush-option"
+              >清透</span
+            ></label
           >
           <label
             ><input type="radio" name="brush-style" value="frost" /><span
               class="writing-brush-option"
-              >冰霜</span
+              >冰晶</span
             ></label
           >
           <label
             ><input type="radio" name="brush-style" value="gold" /><span
               class="writing-brush-option"
-              >金辉</span
+              >星光</span
+            ></label
+          >
+          <label
+            ><input type="radio" name="brush-style" value="sakura" /><span
+              class="writing-brush-option"
+              >樱粉</span
+            ></label
+          >
+          <label
+            ><input type="radio" name="brush-style" value="aurora" /><span
+              class="writing-brush-option"
+              >极光</span
+            ></label
+          >
+          <label
+            ><input type="radio" name="brush-style" value="candy" /><span
+              class="writing-brush-option"
+              >圣诞</span
             ></label
           >
         </div>
-        <div class="writing-width">
-          <label for="brush-width">笔宽</label>
-          <input id="brush-width" type="range" min="1" max="12" value="5" />
-          <output id="brush-width-value" for="brush-width" aria-hidden="true"
-            >5</output
-          >
-        </div>
-        <div id="writing-actions">
-          <button
-            type="button"
-            id="undo-writing"
-            title="撤销上一笔 (Ctrl / ⌘ + Z)"
-            disabled
-          >
-            撤销
-          </button>
-          <button type="button" id="clear-writing" title="清空草稿" disabled>
-            清空
-          </button>
-          <button type="button" id="finish-writing" disabled>让布布复写</button>
-          <button type="button" id="trace-edit">编辑草稿</button>
+        <div class="writing-footer-row">
+          <div class="writing-width">
+            <label for="brush-width">笔宽</label>
+            <input id="brush-width" type="range" min="1" max="12" value="5" />
+            <output id="brush-width-value" for="brush-width" aria-hidden="true"
+              >5</output
+            >
+          </div>
+          <div id="writing-actions">
+            <button
+              type="button"
+              id="undo-writing"
+              title="撤销上一笔 (Ctrl / ⌘ + Z)"
+              disabled
+            >
+              撤销
+            </button>
+            <button type="button" id="clear-writing" title="清空草稿" disabled>
+              清空
+            </button>
+            <button type="button" id="finish-writing" disabled>让布布复写</button>
+            <button type="button" id="trace-edit">编辑草稿</button>
+          </div>
         </div>
       </section>
       <div id="message" role="status"></div>
@@ -5796,6 +6095,8 @@
         }
         const drag = { active: false, id: -1 };
         let writing = false;
+        let writingSurface = "inner"; // Remembers "outer" vs "inner" so reopening never resets!
+        let writingPanelOpen = false;
         let pen = null;
         let draftStroke = null;
         const draftStrokes = [];
@@ -5811,9 +6112,10 @@
         let writer = "bubu";
         const writerNames = { bubu: "布布", yier: "一二" };
         function syncWritingTools() {
-          if (!writing && pawWriting.state === "idle") return;
+          if (!writingPanelOpen && !writing && pawWriting.state === "idle") return;
           const state = pawWriting.state;
           const mist = condensation.surface(true).amount >= minWritingMist;
+          const outerMist = condensation.surface(false).amount >= 0.025;
           const name = writerNames[pawWriting.actor?.kind || writer];
           const hints = {
             walking: name + "正在走向落笔处",
@@ -5825,18 +6127,22 @@
             done: name + "写好了",
             stopped: "复写已停止 · 草稿已保留",
           };
-          const hint = writing
-            ? mist
-              ? "当前：内壁水雾（球内暖·球外2°）· 框内写完点「让" + name + "复写」"
-              : "点击上方「内壁代写」可一键起内雾（或去温控将球外降到 2°）"
-            : hints[state] || "";
+          const hint =
+            writingSurface === "outer" && !pawWriting.active
+              ? outerMist
+                ? "当前：外壁手写 · 直接在玻璃表面划写（落笔时画板自动隐身）"
+                : "正在下雪凝结外壁水雾，马上就能直接划写…"
+              : writing
+                ? mist
+                  ? "当前：内壁代写 · 框内画完点「让" + name + "复写」（落笔自动隐身）"
+                  : "点击「内壁代写」一键起内雾（或去温控将球外降到 2°）"
+                : hints[state] || "";
           if (writingHint.textContent !== hint) writingHint.textContent = hint;
           const outerBtn = $("mode-outer-fog");
           const innerBtn = $("mode-inner-fog");
           if (outerBtn && innerBtn) {
-            const outerReady = !writing && condensation.surface(false).amount >= 0.025;
-            outerBtn.setAttribute("aria-pressed", String(outerReady));
-            innerBtn.setAttribute("aria-pressed", String(writing || mist));
+            outerBtn.setAttribute("aria-pressed", String(writingSurface === "outer"));
+            innerBtn.setAttribute("aria-pressed", String(writingSurface === "inner"));
           }
           if (
             writing &&
@@ -5848,9 +6154,10 @@
             if (!climate.contains(document.activeElement)) climate.open = false;
           }
           writingTools.toggleAttribute("data-ready", writing && mist);
-          writingTools.toggleAttribute("data-tracing", !writing);
-          $("undo-writing").disabled = !draftStrokes.length;
-          $("clear-writing").disabled = !draftStrokes.length && !draftStroke;
+          writingTools.toggleAttribute("data-tracing", !writing && pawWriting.state !== "idle");
+          $("undo-writing").disabled = writingSurface === "outer" ? !condensation.surface(false).writing.canUndo : !draftStrokes.length;
+          $("clear-writing").disabled = writingSurface === "outer" ? !condensation.surface(false).writing.hasMarks : (!draftStrokes.length && !draftStroke);
+          $("finish-writing").hidden = writingSurface === "outer";
           $("finish-writing").disabled =
             !writing || !mist || !draftStrokes.length || !models[writer];
           const finishLabel = "让" + writerNames[writer] + "复写";
@@ -5863,6 +6170,7 @@
         function endWriting() {
           const id = pen;
           pen = null;
+          writingTools.classList.remove("drawing-fade");
           if (draftStroke?.points.length) draftStrokes.push(draftStroke);
           draftStroke = null;
           condensation.draft.end();
@@ -5870,11 +6178,39 @@
             canvas.releasePointerCapture(id);
           syncWritingTools();
         }
+        function setWritingPanel(open) {
+          writingPanelOpen = open;
+          if (!open) {
+            if (writing) setWriting(false);
+            writingTools.hidden = pawWriting.state === "idle";
+            $("write-fog").setAttribute("aria-pressed", "false");
+            return;
+          }
+          $("temperature").open = false;
+          writingTools.hidden = false;
+          $("write-fog").setAttribute("aria-pressed", "true");
+          if (writingSurface === "inner") {
+            setWriting(true);
+          } else {
+            if (writing) setWriting(false);
+            const outerS = condensation.surface(false);
+            if (outerS.amount < 0.08) {
+              setOutsideCold(false, false);
+              setFire(false, false);
+              if (!snowing) setWeather(true, false);
+              outerS.amount = Math.max(outerS.amount, 0.62);
+              outerS.drying = false;
+            }
+            syncWritingTools();
+          }
+        }
         function setWriting(next) {
           if (writing === next) return;
           endWriting();
           writing = next;
           if (next) {
+            writingSurface = "inner";
+            writingPanelOpen = true;
             $("temperature").open = false;
             stopDemo();
             pawWriting.stop();
@@ -5891,8 +6227,8 @@
           condensation.setDrafting(next);
           pawWriting.showGuide(next);
           stage.classList.toggle("writing", next);
-          $("write-fog").setAttribute("aria-pressed", next);
-          writingTools.hidden = !next && pawWriting.state === "idle";
+          $("write-fog").setAttribute("aria-pressed", String(next || writingPanelOpen));
+          writingTools.hidden = !next && !writingPanelOpen && pawWriting.state === "idle";
           syncWritingTools();
           if (next) playLine("writing_start");
         }
@@ -5967,7 +6303,7 @@
             return false;
           }
           const radius = 0.011 + (brushWidth - 1) * 0.0036;
-          outer.writing.wipe(hit.uv, brushWidth, "clear", radius);
+          outer.writing.wipe(hit.uv, brushWidth, brushStyle, radius);
           return true;
         }
         canvas.oncontextmenu = (e) => e.preventDefault();
@@ -6036,6 +6372,7 @@
             }
             pen = e.pointerId;
             canvas.setPointerCapture(pen);
+            writingTools.classList.add("drawing-fade");
             wipeAt(e);
             return;
           }
@@ -6114,6 +6451,7 @@
               const dist = Math.hypot(e.clientX - outerPen.startX, e.clientY - outerPen.startY);
               if (dist < 4) return;
               outerPen.moved = true;
+              writingTools.classList.add("drawing-fade");
               condensation.surface(false).writing.setEditing(true);
             }
             for (const sample of e.getCoalescedEvents?.() || []) wipeOuterAt(sample);
@@ -6176,11 +6514,13 @@
           if (outerPen && outerPen.id === e.pointerId) {
             const wasMoved = outerPen.moved;
             outerPen = null;
+            writingTools.classList.remove("drawing-fade");
             if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
             if (wasMoved) {
               if (e.type === "pointerup") wipeOuterAt(e);
               condensation.surface(false).writing.end();
               condensation.surface(false).writing.setEditing(false);
+              syncWritingTools();
               const now = performance.now();
               if (now - lastOuterWriteSpeech > 12000) {
                 lastOuterWriteSpeech = now;
@@ -6254,30 +6594,42 @@
         };
         $("outside-warm").onclick = () => setOutsideCold(false, true);
         $("outside-cold").onclick = () => setOutsideCold(true, true);
-        $("write-fog").onclick = () => setWriting(!writing);
+        $("write-fog").onclick = () => setWritingPanel(!writingPanelOpen);
+        $("writing-collapse").onclick = () => {
+          const collapsed = writingTools.classList.toggle("collapsed");
+          $("writing-collapse").textContent = collapsed ? "▴ 展开" : "▾ 收起";
+        };
         $("mode-outer-fog").onclick = () => {
           stopDemo();
-          setWriting(false);
+          writingSurface = "outer";
+          writingPanelOpen = true;
+          if (writing) setWriting(false);
+          writingTools.hidden = false;
+          $("write-fog").setAttribute("aria-pressed", "true");
           setOutsideCold(false, false);
           setFire(false, false);
           if (!snowing) setWeather(true, false);
           const outerS = condensation.surface(false);
           outerS.amount = Math.max(outerS.amount, 0.62);
           outerS.drying = false;
-          say("🫧 已切换「外壁手写」（球内下雪冷·球外20°）：直接用手指/鼠标在玻璃表面划写画爱心！", 4200);
+          syncWritingTools();
+          say("🫧 已切换「外壁手写」：直接划玻璃写字（落笔时画板会自动隐身不遮挡）！", 3600);
         };
         $("mode-inner-fog").onclick = () => {
           stopDemo();
+          writingSurface = "inner";
+          writingPanelOpen = true;
           setWeather(false, false);
           setFire(true, false);
           setOutsideCold(true, false);
           condensation.forceInnerFog(0.92);
           if (!writing) setWriting(true);
           syncWritingTools();
-          say("🐾 已切换「内壁代写」（球内暖·球外2°）：在框内画好后点「让" + writerNames[writer] + "复写」~", 4200);
+          say("🐾 已切换「内壁代写」：框内画好后点「让" + writerNames[writer] + "复写」~", 3600);
         };
         $("clear-outer-fog").onclick = () => {
           condensation.surface(false).writing.clear();
+          syncWritingTools();
           say("✨ 已擦净玻璃外壁上的字迹", 1800);
         };
         widthControl.oninput = () => {
@@ -6294,6 +6646,11 @@
           }
         };
         function undoWriting() {
+          if (writingSurface === "outer") {
+            condensation.surface(false).writing.undo();
+            syncWritingTools();
+            return;
+          }
           endWriting();
           draftStrokes.pop();
           condensation.draft.undo();
@@ -6304,6 +6661,7 @@
           endWriting();
           if (!pawWriting.start(models[writer]?.userData.bear, draftStrokes))
             return;
+          writingPanelOpen = false;
           setWriting(false);
           playLine(writer === "yier" ? "writing_yier" : "writing_bubu");
         };
@@ -6313,6 +6671,11 @@
           syncWritingTools();
         };
         $("clear-writing").onclick = () => {
+          if (writingSurface === "outer") {
+            condensation.surface(false).writing.clear();
+            syncWritingTools();
+            return;
+          }
           clearDraft();
           syncWritingTools();
         };

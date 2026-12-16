@@ -4,11 +4,14 @@ const coldOutside = 2;
 const normalInside = 19;
 const visibleMist = 0.012;
 
-// Brush type is stored in RGB so all marks share one UV mask.
+// 6 creative brush styles encoded via orthogonal RGB combinations in one UV mask:
 const brushProfiles = {
-  clear: { rgb: "255,0,0", core: 0.6 },
-  frost: { rgb: "0,0,255", core: 0.74 },
-  gold: { rgb: "0,255,0", core: 0.66 },
+  clear:  { rgb: "255,0,0",   core: 0.62 }, // 💧 清透水痕
+  frost:  { rgb: "0,0,255",   core: 0.68 }, // ❄️ 冰晶雪霜
+  gold:   { rgb: "0,255,0",   core: 0.66 }, // ✨ 香槟星光
+  sakura: { rgb: "255,0,255", core: 0.66 }, // 🌸 樱粉霓虹
+  aurora: { rgb: "0,255,255", core: 0.68 }, // 🌌 极光流彩
+  candy:  { rgb: "255,255,0", core: 0.68 }, // 🍬 圣诞红金
 };
 
 // Saturation temperature in Celsius for the simulated air on each side.
@@ -202,6 +205,7 @@ export function createGlassCondensation(geometry) {
       uWarmth: { value: 0 },
       uInterior: { value: 0 },
       uDraft: { value: 0 },
+      uTime: { value: 0 },
     },
     vertexShader: `
       varying vec2 vGlassUv;
@@ -220,7 +224,7 @@ export function createGlassCondensation(geometry) {
       uniform sampler2D uScene, uWriting;
       varying vec2 vGlassUv;
       uniform vec2 uSize;
-      uniform float uWater, uWarmth, uWritingStrength, uInterior, uDraft;
+      uniform float uWater, uWarmth, uWritingStrength, uInterior, uDraft, uTime;
       varying vec3 vShell, vNormal, vView;
 
       float hash(vec3 p) {
@@ -239,12 +243,22 @@ export function createGlassCondensation(geometry) {
       }
       void main() {
         vec4 paint = texture2D(uWriting, vGlassUv);
-        float draftAlpha = paint.a * uDraft * 0.64;
+        float draftAlpha = paint.a * uDraft * 0.82;
         float strokeMask = paint.a * (1.0 - uDraft);
-        float frostBrush = paint.b;
-        float goldBrush = paint.g;
+
+        // Decode 6 creative brushes from orthogonal RGB channels
+        float maxC = max(paint.r, max(paint.g, paint.b));
+        vec3 code = maxC > 0.001 ? paint.rgb / maxC : vec3(1.0, 0.0, 0.0);
+        float wClear  = code.r * (1.0 - code.g) * (1.0 - code.b);
+        float wFrost  = (1.0 - code.r) * (1.0 - code.g) * code.b;
+        float wGold   = (1.0 - code.r) * code.g * (1.0 - code.b);
+        float wSakura = code.r * (1.0 - code.g) * code.b;
+        float wAurora = (1.0 - code.r) * code.g * code.b;
+        float wCandy  = code.r * code.g * (1.0 - code.b);
+        float coloredWeight = clamp(wFrost + wGold + wSakura + wAurora + wCandy, 0.0, 1.0);
+
         float wipe = smoothstep(0.08, 0.81, strokeMask) *
-          uWritingStrength * (1.0 - frostBrush * 0.78);
+          uWritingStrength * mix(1.0, 0.72, wFrost);
         vec3 p = normalize(vShell);
         float face = abs(dot(normalize(vNormal), normalize(vView)));
         float low = 1.0 - smoothstep(-0.58, 0.64, p.y);
@@ -252,8 +266,6 @@ export function createGlassCondensation(geometry) {
         float cold = 0.34 + mix(low, 0.58, uInterior) * 0.22 + mottle * 0.44;
         float warmAir = uWarmth * exp(-pow(length((p - normalize(vec3(0.02,-0.55,0.84))) * 1.6), 2.0));
         float wet = smoothstep(0.36, 0.83, cold + uWater * 0.35 - warmAir * 0.3) * uWater;
-        // Longer optical path at an oblique angle, with enough transmission
-        // to keep the miniature readable through the wet glass.
         float fogDensity = min(1.0, wet * mix(1.34, 0.94, face));
         float density = fogDensity * (1.0 - wipe);
 
@@ -285,8 +297,88 @@ export function createGlassCondensation(geometry) {
         mist += droplets * 0.052 + sparkle * 0.16;
         float fogAlpha = clamp(density * 0.94 + droplets * 0.22, 0.0, 0.96);
 
-        // Displaced droplets collect along the edge of the clear stroke.
-        // Dark refraction reads over snow; a bright reflection reads over pine.
+        // Procedural Voronoi crystal helper for 3D Ice Crystal Frost & Starfield
+        vec3 vorP = p * 46.0;
+        vec3 vorI = floor(vorP);
+        vec3 vorF = fract(vorP);
+        float minD1 = 8.0, minD2 = 8.0;
+        float cellRand = 0.0;
+        for (int xi = -1; xi <= 1; xi++) {
+          for (int yi = -1; yi <= 1; yi++) {
+            for (int zi = -1; zi <= 1; zi++) {
+              vec3 nb = vec3(float(xi), float(yi), float(zi));
+              vec3 pt = vec3(
+                hash(vorI + nb + 1.1),
+                hash(vorI + nb + 2.3),
+                hash(vorI + nb + 3.7)
+              );
+              float d = length(nb + pt - vorF);
+              if (d < minD1) {
+                minD2 = minD1;
+                minD1 = d;
+                cellRand = hash(vorI + nb + 9.4);
+              } else if (d < minD2) {
+                minD2 = d;
+              }
+            }
+          }
+        }
+        float crystalEdge = 1.0 - smoothstep(0.02, 0.14, minD2 - minD1);
+
+        // Multi-frequency twinkling stardust field
+        float starA = smoothstep(0.84, 0.98, grain(p * 135.0 + vec3(uTime * 0.4, -uTime * 0.3, 0.0)));
+        float starB = smoothstep(0.80, 0.96, grain(p * 78.0 - vec3(0.0, uTime * 0.55, uTime * 0.35)));
+        float twinkle = (0.55 + 0.45 * sin(uTime * 5.2 + cellRand * 18.0));
+
+        float centerGlow = smoothstep(0.38, 0.92, paint.a);
+        float edgeRing = smoothstep(0.14, 0.36, paint.a) * (1.0 - smoothstep(0.50, 0.78, paint.a));
+
+        // 1. ❄️ 冰晶 (Ice Crystal): 3D Voronoi ice facets + crisp frost fracture veins + diamond glint
+        float facetShade = 0.45 + 0.55 * cellRand;
+        vec3 frostFacet = mix(vec3(0.16, 0.54, 0.88), vec3(0.76, 0.95, 1.0), facetShade);
+        vec3 frostCol = mix(frostFacet, vec3(0.98, 1.0, 1.0), crystalEdge * 0.88);
+        frostCol += vec3(0.7, 0.92, 1.0) * (starA * 1.1 + edgeRing * 0.45);
+
+        // 2. ✨ 星光 (Starlight Galaxy): deep warm velvet-gold base + breathing starry sparks + sweeping golden shimmer wave
+        float sweep = pow(0.5 + 0.5 * sin(p.x * 16.0 - p.y * 10.0 - uTime * 2.4), 5.0);
+        vec3 goldBase = mix(vec3(0.76, 0.46, 0.14), vec3(1.0, 0.82, 0.36), centerGlow * 0.75 + sweep * 0.45);
+        vec3 goldCol = goldBase + vec3(1.0, 0.97, 0.82) * (starA * 1.35 * twinkle + starB * 0.85 + edgeRing * 0.55);
+
+        // 3. 🌸 樱粉 (Sakura Petals): layered 5-petal sakura silhouettes + pearl sheen + jelly berry rim
+        vec2 sakGrid = fract(vec2(p.x * 22.0 + p.y * 5.0, p.y * 22.0 - p.x * 5.0)) - 0.5;
+        float sakAng = atan(sakGrid.y, sakGrid.x) + uTime * 0.35;
+        float sakRad = length(sakGrid);
+        float petalShape = 0.24 + 0.11 * cos(sakAng * 5.0);
+        float petalMask = 1.0 - smoothstep(petalShape - 0.05, petalShape + 0.04, sakRad);
+        float stamen = 1.0 - smoothstep(0.04, 0.09, sakRad);
+        vec3 sakuraBase = mix(vec3(0.95, 0.30, 0.54), vec3(1.0, 0.72, 0.84), centerGlow * 0.8);
+        vec3 sakuraCol = mix(sakuraBase, vec3(1.0, 0.94, 0.97), petalMask * 0.78);
+        sakuraCol = mix(sakuraCol, vec3(1.0, 0.84, 0.38), stamen * 0.85);
+        sakuraCol += vec3(1.0, 0.85, 0.92) * (edgeRing * 0.55 + starB * 0.45);
+
+        // 4. 🌌 极光 (Aurora Ribbon): domain-warped flowing silk curtain waves + iridescent prism shimmer
+        float warp = sin(p.y * 12.0 + uTime * 1.2) * 0.45 + cos(p.x * 10.0 - uTime * 0.9) * 0.45;
+        float curtain1 = 0.5 + 0.5 * sin(p.x * 9.0 + p.y * 6.0 + warp * 3.2 - uTime * 1.5);
+        float curtain2 = 0.5 + 0.5 * cos(p.x * 13.0 - p.y * 8.0 - warp * 2.6 + uTime * 1.1);
+        vec3 auRibbon = mix(vec3(0.06, 0.92, 0.72), vec3(0.20, 0.58, 1.0), curtain1);
+        auRibbon = mix(auRibbon, vec3(0.84, 0.30, 1.0), curtain2 * 0.72);
+        float silkWave = pow(0.5 + 0.5 * sin((p.x * 24.0 + warp * 5.0) - uTime * 2.2), 4.0);
+        vec3 auroraCol = auRibbon + vec3(0.75, 0.98, 1.0) * (silkWave * 0.55 + starA * 0.95);
+
+        // 5. 🍬 圣诞 (Christmas Candy): glossy 3D red-white-gold candy cane stripes + sugar sparkle
+        float stripeWave = sin((p.x * 38.0 + p.y * 38.0) - uTime * 1.4);
+        float stripe = smoothstep(-0.16, 0.16, stripeWave);
+        vec3 candyBase = mix(vec3(0.94, 0.12, 0.25), vec3(1.0, 0.98, 0.93), stripe);
+        float candyCyl = smoothstep(0.35, 0.85, paint.a) * 0.22;
+        vec3 candyCol = mix(vec3(1.0, 0.82, 0.34), candyBase + candyCyl, smoothstep(0.18, 0.48, paint.a)) + vec3(0.6, 0.5, 0.25) * starA;
+
+        vec3 magicColor =
+          frostCol * wFrost +
+          goldCol * wGold +
+          sakuraCol * wSakura +
+          auroraCol * wAurora +
+          candyCol * wCandy;
+
         float luma = dot(clearView, vec3(0.2126, 0.7152, 0.0722));
         float rim = smoothstep(0.10, 0.32, strokeMask) *
                     (1.0 - smoothstep(0.57, 0.87, strokeMask));
@@ -295,22 +387,21 @@ export function createGlassCondensation(geometry) {
         float waterline = uWritingStrength * smoothstep(0.045, 0.34, uWater);
         float lightBg = smoothstep(0.29, 0.72, luma);
         vec3 edgeColor = mix(vec3(0.90, 0.96, 1.0), vec3(0.12, 0.20, 0.28), lightBg);
-        edgeColor = mix(edgeColor, mix(vec3(1., 0.79, 0.38), vec3(0.54, 0.27, 0.075), lightBg), goldBrush);
-        float rimAlpha = rim * waterline * mix(0.68, 0.78, lightBg);
+        edgeColor = mix(edgeColor, magicColor * 0.85, coloredWeight);
+        float rimAlpha = rim * waterline * mix(0.68, 0.82, lightBg);
         float sheenAlpha = sheen * waterline * (0.16 + 0.18 * lightBg);
 
-        // Frost clouds the center of the stroke; amber coats a cleared line.
-        float core = smoothstep(0.24, 0.91, strokeMask) * waterline;
-        vec3 frostColor = mix(vec3(0.91, 0.98, 1.0), vec3(0.30, 0.56, 0.72), lightBg);
-        float frostAlpha = core * frostBrush * (0.36 + micro * 0.34);
-        vec3 amber = mix(vec3(1.0, 0.76, 0.32), vec3(0.74, 0.43, 0.12), lightBg);
-        float amberAlpha = core * goldBrush * (0.40 + micro * 0.18);
+        float core = smoothstep(0.16, 0.84, strokeMask) * waterline;
+        float magicAlpha = core * coloredWeight * mix(0.84, 0.92, centerGlow);
+
         vec4 layer = vec4(mist * fogAlpha, fogAlpha);
         layer = mix(layer, vec4(edgeColor, 1.0), rimAlpha);
-        layer = mix(layer, vec4(0.92, 0.96, 1.0, 1.0), sheenAlpha);
-        layer = mix(layer, vec4(frostColor, 1.0), frostAlpha);
-        layer = mix(layer, vec4(amber, 1.0), amberAlpha);
-        layer = mix(layer, vec4(0.72, 0.91, 1.0, 1.0), draftAlpha);
+        layer = mix(layer, vec4(0.92, 0.96, 1.0, 1.0), sheenAlpha * wClear);
+        layer = mix(layer, vec4(magicColor, 1.0), magicAlpha);
+
+        // Live preview draft uses the exact selected brush color!
+        vec3 draftCol = mix(vec3(0.84, 0.95, 1.0), magicColor, coloredWeight);
+        layer = mix(layer, vec4(draftCol, 1.0), draftAlpha);
         gl_FragColor = vec4(layer.rgb / max(layer.a, 0.0001), layer.a);
       }`,
   });
@@ -413,6 +504,7 @@ export function createGlassCondensation(geometry) {
       heatAtGlass = heat;
       updateSurface(outside, dt, outsideTemperature, 0.56);
       updateSurface(inside, dt, insideTemperature, 0.84);
+      material.uniforms.uTime.value += dt;
     },
     resize(width, height) {
       if (source && sourceSize.x === width && sourceSize.y === height) return;
