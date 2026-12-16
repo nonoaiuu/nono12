@@ -1227,6 +1227,20 @@ export function createGlobeProjector({
       scrollPos = 0;
       if (!enabled) enabled = true;
     },
+    loadSharedPhotos(dataUrls) {
+      if (!Array.isArray(dataUrls) || !dataUrls.length) return;
+      // Disable default slides so recipient sees the sender's custom album exclusively
+      for (const s of allSlides) s.enabled = false;
+      dataUrls.forEach((url, i) => {
+        if (typeof url === "string" && url.startsWith("data:image/")) {
+          loadImageUrl(url, { prepend: false, name: `专属照片 ${i + 1}`, custom: true });
+        }
+      });
+      scrollPos = 0;
+      drawFilmstripTape();
+      drawWallScreen(0);
+      notifySlidesChange();
+    },
     beginTapeDrag() {
       isDraggingTape = true;
       nearEntryHighlight = false;

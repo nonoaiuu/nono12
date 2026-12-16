@@ -2748,6 +2748,126 @@
           -webkit-overflow-scrolling: touch;
         }
       }
+      /* === Gift Share & Receive Modals (Test / Shared Link) === */
+      .proj-share-btn {
+        width: 100%;
+        margin-top: 8px;
+        height: 36px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 224, 148, 0.72);
+        background: linear-gradient(135deg, rgba(224, 72, 92, 0.94), rgba(162, 32, 54, 0.96));
+        color: #fff8ea;
+        font-size: 12.5px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 6px 18px rgba(152, 24, 48, 0.36);
+        transition: transform 0.16s ease, filter 0.16s ease;
+      }
+      .proj-share-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+      .gift-modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        display: grid;
+        place-items: center;
+        padding: 16px;
+        background: rgba(14, 6, 9, 0.68);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+      .gift-modal-backdrop[hidden] { display: none !important; }
+      .gift-card {
+        width: min(92vw, 410px);
+        border-radius: 24px;
+        padding: 20px 20px 18px;
+        background:
+          radial-gradient(ellipse at 20% 0%, rgba(236, 78, 102, 0.28), transparent 60%),
+          linear-gradient(165deg, rgba(58, 22, 26, 0.97), rgba(28, 11, 14, 0.98));
+        border: 1.5px solid rgba(255, 218, 148, 0.45);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 244, 220, 0.18);
+        color: #fff3df;
+        font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      }
+      .gift-card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .gift-card-title { font-size: 16px; font-weight: 800; color: #ffe7b8; margin: 0; }
+      .gift-close-x {
+        width: 30px; height: 30px; border-radius: 999px;
+        border: 1px solid rgba(255, 224, 176, 0.28);
+        background: rgba(255, 255, 255, 0.08); color: #ffebd0;
+        cursor: pointer; font-size: 14px;
+      }
+      .gift-badges {
+        display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;
+      }
+      .gift-badge {
+        font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+        background: rgba(255, 218, 152, 0.14);
+        border: 1px solid rgba(255, 218, 152, 0.32);
+        color: #ffe8bd;
+      }
+      .gift-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+      .gift-field label { font-size: 11.5px; color: rgba(255, 232, 198, 0.84); font-weight: 600; }
+      .gift-field input, .gift-field textarea {
+        width: 100%; box-sizing: border-box; border-radius: 12px;
+        border: 1px solid rgba(255, 220, 165, 0.28);
+        background: rgba(16, 6, 8, 0.52);
+        color: #fff6e6; padding: 9px 11px; font-size: 13px;
+        font-family: inherit; outline: none;
+      }
+      .gift-field input:focus, .gift-field textarea:focus {
+        border-color: rgba(255, 216, 134, 0.78);
+      }
+      .gift-primary-btn {
+        width: 100%; height: 42px; border-radius: 14px; border: 0;
+        background: linear-gradient(135deg, #ffd98a, #e29636);
+        color: #361206; font-size: 14px; font-weight: 800; cursor: pointer;
+        box-shadow: 0 8px 22px rgba(226, 150, 54, 0.35);
+      }
+      .gift-primary-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+      .gift-result-box {
+        margin-top: 12px; padding: 11px; border-radius: 14px;
+        background: rgba(255, 236, 198, 0.08);
+        border: 1px dashed rgba(255, 218, 148, 0.45);
+      }
+      .gift-result-box[hidden] { display: none !important; }
+      .gift-link-input {
+        width: 100%; box-sizing: border-box; border-radius: 10px;
+        border: 1px solid rgba(255, 220, 165, 0.3);
+        background: rgba(0, 0, 0, 0.35); color: #ffe7b8;
+        padding: 8px 10px; font-size: 12px; margin: 6px 0 8px;
+      }
+      .gift-status { font-size: 11.5px; color: #ffd48a; margin: 6px 0 0; min-height: 16px; }
+      .gift-open-msg {
+        margin: 10px 0 14px; padding: 12px 14px; border-radius: 14px;
+        background: rgba(255, 240, 210, 0.09);
+        border: 1px solid rgba(255, 220, 165, 0.24);
+        font-size: 14px; line-height: 1.55; color: #fff4df;
+        white-space: pre-wrap; word-break: break-word;
+      }
+      #gift-make-mine {
+        position: fixed;
+        right: 16px;
+        top: 62px;
+        z-index: 35;
+        height: 32px;
+        padding: 0 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 222, 150, 0.65);
+        background: rgba(44, 16, 20, 0.86);
+        color: #ffebc2;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        backdrop-filter: blur(8px);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+      }
+      #gift-make-mine[hidden] { display: none !important; }
     </style>
   </head>
   <body>
@@ -3077,7 +3197,42 @@
           </div>
           <div class="proj-thumbs" id="proj-thumbs"></div>
         </div>
+        <button type="button" id="proj-share-btn" class="proj-share-btn" hidden>🎁 生成专属分享链接（暗测）</button>
       </section>
+      <div id="gift-share-modal" class="gift-modal-backdrop" hidden>
+        <div class="gift-card" role="dialog" aria-modal="true" aria-labelledby="gift-share-title">
+          <div class="gift-card-head">
+            <h3 id="gift-share-title" class="gift-card-title">🎁 打包我的圣诞水晶球</h3>
+            <button type="button" id="gift-share-close" class="gift-close-x" aria-label="关闭">✕</button>
+          </div>
+          <div id="gift-pack-badges" class="gift-badges"></div>
+          <div class="gift-field">
+            <label for="gift-from-input">你的署名（选填）</label>
+            <input id="gift-from-input" type="text" maxlength="20" placeholder="例如：布布 / 你的昵称" />
+          </div>
+          <div class="gift-field">
+            <label for="gift-msg-input">送给朋友的圣诞寄语（选填）</label>
+            <textarea id="gift-msg-input" rows="2" maxlength="60" placeholder="例如：圣诞快乐，点开看一二布布给你的专属惊喜 ✨"></textarea>
+          </div>
+          <button type="button" id="gift-create-btn" class="gift-primary-btn">✨ 生成专属短链接（7天有效）</button>
+          <p id="gift-share-status" class="gift-status"></p>
+          <div id="gift-result-box" class="gift-result-box" hidden>
+            <div style="font-size:12px;font-weight:700;color:#ffe6b2;">🎉 专属分享链接已生成（可直接发微信）：</div>
+            <input id="gift-link-input" class="gift-link-input" type="text" readonly />
+            <button type="button" id="gift-copy-btn" class="gift-primary-btn" style="height:36px;font-size:13px;">📋 一键复制链接</button>
+          </div>
+        </div>
+      </div>
+      <div id="gift-open-modal" class="gift-modal-backdrop" hidden>
+        <div class="gift-card" role="dialog" aria-modal="true" aria-labelledby="gift-open-title" style="text-align:center;">
+          <div style="font-size:38px;line-height:1;margin-bottom:6px;">🎄🎁✨</div>
+          <h3 id="gift-open-title" class="gift-card-title" style="font-size:18px;margin-bottom:6px;">收到一份专属圣诞水晶球</h3>
+          <div id="gift-open-badges" class="gift-badges" style="justify-content:center;"></div>
+          <div id="gift-open-msg" class="gift-open-msg" hidden></div>
+          <button type="button" id="gift-open-btn" class="gift-primary-btn">🎁 拆开圣诞礼物</button>
+        </div>
+      </div>
+      <button type="button" id="gift-make-mine" hidden>✨ 我也想做一个</button>
       <section id="writing-tools" aria-labelledby="writing-title" hidden>
         <div class="writing-header">
           <div class="writing-title-row">
@@ -6747,8 +6902,17 @@
           syncWritingTools();
         }
         $("undo-writing").onclick = undoWriting;
+        let lastSharedStrokes = [];
         $("finish-writing").onclick = () => {
           endWriting();
+          if (draftStrokes.length) {
+            lastSharedStrokes = draftStrokes.map((s) => ({
+              width: s.width,
+              style: s.style,
+              radius: s.radius,
+              points: (s.points || []).map((pt) => (pt ? pt.clone() : null)),
+            }));
+          }
           if (!pawWriting.start(models[writer]?.userData.bear, draftStrokes))
             return;
           writingPanelOpen = false;
@@ -7960,6 +8124,246 @@
           box.textContent = "场景错误 · " + event.message;
         });
         if (params.get("clean") === "1") setClean(true);
+
+        // =====================================================================
+        // Hidden Test Share (D1) & Recipient Gift Unbox Flow (?test=1 / ?s=id)
+        // =====================================================================
+        const isShareTestMode = params.get("test") === "1" || isLocalStudio;
+        const projShareBtn = $("proj-share-btn");
+        const giftShareModal = $("gift-share-modal");
+        const giftOpenModal = $("gift-open-modal");
+        const giftMakeMineBtn = $("gift-make-mine");
+        if (isShareTestMode && projShareBtn) {
+          projShareBtn.hidden = false;
+        }
+
+        function compressImgToDataUrl(img, maxSide = 800) {
+          const w0 = img.naturalWidth || img.width || 640;
+          const h0 = img.naturalHeight || img.height || 480;
+          const scale = Math.min(1, maxSide / Math.max(w0, h0));
+          const w = Math.max(1, Math.round(w0 * scale));
+          const h = Math.max(1, Math.round(h0 * scale));
+          const c = document.createElement("canvas");
+          c.width = w;
+          c.height = h;
+          const ctx = c.getContext("2d");
+          ctx.fillStyle = "#140b0e";
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          let out = c.toDataURL("image/jpeg", 0.78);
+          if (out.length > 145 * 1024) out = c.toDataURL("image/jpeg", 0.62);
+          if (out.length > 165 * 1024) out = c.toDataURL("image/jpeg", 0.48);
+          return out;
+        }
+
+        function getShareableStrokes() {
+          const src = draftStrokes.length ? draftStrokes : lastSharedStrokes;
+          const packed = [];
+          for (const s of src || []) {
+            let seg = [];
+            for (const pt of s.points || []) {
+              if (!pt) {
+                if (seg.length >= 2) packed.push({ width: s.width, style: s.style, radius: s.radius, points: seg });
+                seg = [];
+              } else {
+                seg.push(pt);
+              }
+            }
+            if (seg.length >= 2) packed.push({ width: s.width, style: s.style, radius: s.radius, points: seg });
+          }
+          // Downsample gracefully if strokes have many points so payload stays tiny
+          return packed.slice(0, 48).map((s) => {
+            const step = s.points.length > 50 ? Math.ceil(s.points.length / 50) : 1;
+            const pts = [];
+            for (let i = 0; i < s.points.length; i += step) {
+              pts.push([Number(s.points[i].x.toFixed(4)), Number(s.points[i].y.toFixed(4))]);
+            }
+            const last = s.points[s.points.length - 1];
+            const lastPair = [Number(last.x.toFixed(4)), Number(last.y.toFixed(4))];
+            if (!pts.length || pts[pts.length - 1][0] !== lastPair[0] || pts[pts.length - 1][1] !== lastPair[1]) {
+              pts.push(lastPair);
+            }
+            return {
+              width: Number((s.width || 4).toFixed(1)),
+              style: s.style || "clear",
+              radius: Number((s.radius || 0.016).toFixed(4)),
+              points: pts,
+            };
+          });
+        }
+
+        function refreshShareBadges() {
+          const customSlides = (projector?.getSlides?.() || []).filter((s) => s.custom && s.loaded && s.enabled).slice(0, 6);
+          const themeKey = stage.dataset.theme || "christmas";
+          const themeLabel = THEME_META[themeKey]?.desc || "圣诞红金底座";
+          const strokes = getShareableStrokes();
+          const badges = [];
+          badges.push(customSlides.length ? `📸 定制相册 ${customSlides.length} 张` : "📸 未传自定义照片（用默认）");
+          badges.push(`🎀 ${themeLabel}`);
+          if (strokes.length) {
+            badges.push(`✍️ ${writer === "yier" ? "一二" : "布布"}雾面手写（${strokes.length} 笔）`);
+          }
+          $("gift-pack-badges").innerHTML = badges.map((b) => `<span class="gift-badge">${b}</span>`).join("");
+        }
+
+        if (projShareBtn) {
+          projShareBtn.addEventListener("click", () => {
+            refreshShareBadges();
+            $("gift-share-status").textContent = "";
+            $("gift-result-box").hidden = true;
+            giftShareModal.hidden = false;
+          });
+        }
+        $("gift-share-close")?.addEventListener("click", () => {
+          giftShareModal.hidden = true;
+        });
+        giftShareModal?.addEventListener("click", (e) => {
+          if (e.target === giftShareModal) giftShareModal.hidden = true;
+        });
+
+        $("gift-create-btn")?.addEventListener("click", async () => {
+          const btn = $("gift-create-btn");
+          const status = $("gift-share-status");
+          const resultBox = $("gift-result-box");
+          btn.disabled = true;
+          resultBox.hidden = true;
+          status.textContent = "正在压缩照片并打包圣诞水晶球…";
+          try {
+            const customSlides = (projector?.getSlides?.() || [])
+              .filter((s) => s.custom && s.loaded && s.enabled)
+              .slice(0, 6);
+            const photos = customSlides.map((s) => compressImgToDataUrl(s.img, 800));
+            const strokes = getShareableStrokes();
+            const from = ($("gift-from-input")?.value || "").trim();
+            const message = ($("gift-msg-input")?.value || "").trim();
+            const payload = {
+              theme: stage.dataset.theme || "christmas",
+              writer,
+              from,
+              message,
+              photos,
+              strokes,
+            };
+            const resp = await fetch("/api/share", {
+              method: "POST",
+              headers: { "content-type": "application/json" },
+              body: JSON.stringify(payload),
+            });
+            const data = await resp.json().catch(() => ({}));
+            if (!resp.ok || !data.url) {
+              throw new Error(data.error || "生成失败，请稍后重试");
+            }
+            $("gift-link-input").value = data.url;
+            resultBox.hidden = false;
+            status.textContent = `打包成功（含 ${photos.length} 张定制照片 · ${strokes.length} 笔手写轨迹）`;
+            playChime(1080);
+          } catch (err) {
+            status.textContent = "❌ " + (err?.message || "生成失败");
+          } finally {
+            btn.disabled = false;
+          }
+        });
+
+        $("gift-copy-btn")?.addEventListener("click", async () => {
+          const input = $("gift-link-input");
+          const status = $("gift-share-status");
+          const link = input.value;
+          if (!link) return;
+          try {
+            if (navigator.clipboard?.writeText) {
+              await navigator.clipboard.writeText(link);
+              status.textContent = "✅ 已复制到剪贴板，快去微信发给朋友吧！";
+              playChime(1180);
+              return;
+            }
+          } catch {}
+          // Fallback for WeChat / iOS built-in browsers
+          input.focus();
+          input.select();
+          input.setSelectionRange(0, link.length);
+          try {
+            document.execCommand("copy");
+            status.textContent = "✅ 已复制！如未生效请长按上方链接框手动复制~";
+          } catch {
+            status.textContent = "请长按上方链接框全选复制发给朋友~";
+          }
+        });
+
+        // Recipient flow: detect ?s=<shortId> and unbox gift!
+        const incomingShareId = (params.get("s") || "").trim();
+        if (incomingShareId) {
+          fetch("/api/share/" + encodeURIComponent(incomingShareId))
+            .then((r) => (r.ok ? r.json() : Promise.reject(new Error("not_found"))))
+            .then((gift) => {
+              if (!gift || typeof gift !== "object") return;
+              const waitReady = setInterval(() => {
+                if (modelState.bubu && modelState.yier) {
+                  clearInterval(waitReady);
+                  const title = gift.from
+                    ? `来自「${gift.from}」的圣诞水晶球`
+                    : "收到一份专属圣诞水晶球";
+                  $("gift-open-title").textContent = title;
+                  const badges = [];
+                  if (gift.photos?.length) badges.push(`📸 ${gift.photos.length} 张专属回忆照片`);
+                  if (gift.strokes?.length) badges.push(`✍️ ${gift.writer === "yier" ? "一二" : "布布"}亲手写下祝福`);
+                  if (gift.theme && THEME_META[gift.theme]) badges.push(`🎀 ${THEME_META[gift.theme].desc}`);
+                  $("gift-open-badges").innerHTML = badges.map((b) => `<span class="gift-badge">${b}</span>`).join("");
+                  if (gift.message) {
+                    $("gift-open-msg").textContent = "“" + gift.message + "”";
+                    $("gift-open-msg").hidden = false;
+                  }
+                  giftOpenModal.hidden = false;
+                  $("gift-open-btn").onclick = () => {
+                    giftOpenModal.hidden = true;
+                    if (giftMakeMineBtn) giftMakeMineBtn.hidden = false;
+                    // 1. Apply chosen base theme
+                    if (gift.theme && THEME_META[gift.theme]) {
+                      applyTheme(gift.theme, false);
+                    }
+                    // 2. Load custom photos & turn on projector if included
+                    if (Array.isArray(gift.photos) && gift.photos.length && projector?.loadSharedPhotos) {
+                      projector.loadSharedPhotos(gift.photos);
+                      toggleProjector(true);
+                    }
+                    // 3. Replay handwritten mist strokes by Bubu/Yier if included!
+                    if (Array.isArray(gift.strokes) && gift.strokes.length) {
+                      const restored = gift.strokes
+                        .map((s) => ({
+                          width: s.width || 4,
+                          style: s.style || "clear",
+                          radius: s.radius || 0.016,
+                          points: (s.points || []).map((p) => new THREE.Vector2(p[0], p[1])),
+                        }))
+                        .filter((s) => s.points.length >= 2);
+                      if (restored.length) {
+                        const targetWriter = gift.writer === "yier" ? "yier" : "bubu";
+                        setWeather(false, false);
+                        setFire(true, false);
+                        setOutsideCold(true, false);
+                        condensation.forceInnerFog(0.92);
+                        candyCaneUnlocked = true;
+                        pawWriting.setCandyCane(true);
+                        setTimeout(() => {
+                          pawWriting.start(models[targetWriter]?.userData.bear, restored);
+                        }, 450);
+                      }
+                    }
+                    playChime(1040);
+                    if (gift.message) say("🎁 " + gift.message, 4500);
+                  };
+                }
+              }, 160);
+            })
+            .catch(() => {
+              say("这份圣诞水晶球分享链接已过期或不存在哦~", 3500);
+            });
+        }
+        if (giftMakeMineBtn) {
+          giftMakeMineBtn.addEventListener("click", () => {
+            window.location.href = "/globe";
+          });
+        }
+
         if (params.get("demo") === "1") {
           stage.classList.add("recording", "playing");
           resize();

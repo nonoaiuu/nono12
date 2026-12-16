@@ -1,8 +1,17 @@
 {
   "name": "yier-bubu-christmas",
+  "main": "./worker.js",
   "compatibility_date": "2026-01-01",
   "workers_dev": true,
   "assets": {
-    "directory": "./dist"
-  }
+    "directory": "./dist",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "SHARES_DB",
+      "database_name": "yier-bubu-shares",
+      "database_id": "78bf2a46-c717-4819-af1b-64db65fd7755"
+    }
+  ]
 }
