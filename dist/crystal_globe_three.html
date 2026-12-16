@@ -2314,6 +2314,17 @@
           bottom: max(16px, calc(env(safe-area-inset-bottom) + 8px));
           box-shadow: 0 10px 30px rgba(8, 3, 6, 0.52), inset 0 1px 0 rgba(255, 226, 175, 0.22);
         }
+        #projector-panel {
+          left: 50%;
+          right: auto;
+          transform: translateX(-50%);
+          bottom: calc(max(16px, calc(env(safe-area-inset-bottom) + 8px)) + 66px);
+          width: calc(100vw - 20px);
+          max-width: 360px;
+          max-height: 52vh;
+          overflow-y: auto;
+          -webkit-overflow-scrolling: touch;
+        }
       }
     </style>
   </head>
@@ -5871,8 +5882,51 @@
         }
         canvas.oncontextmenu = (e) => e.preventDefault();
         canvas.ondblclick = () => setClean(false);
+        // Full multi-touch state for mobile pinch-to-zoom + 1-finger 360° orbit!
+        const activeTouches = new Map();
+        const pinch = { active: false, dist: 0, cx: 0, cy: 0 };
+        function cancelActiveSingleTouch() {
+          if (outerPen) {
+            if (outerPen.moved) {
+              condensation.surface(false).writing.end();
+              condensation.surface(false).writing.setEditing(false);
+            }
+            outerPen = null;
+          }
+          if (tapeDragId !== null) {
+            tapeDragId = null;
+            canvas.classList.remove("dragging");
+            projector.endTapeDrag();
+          }
+          if (pen !== null) {
+            endWriting();
+          }
+          if (drag.active) {
+            drag.active = false;
+            canvas.classList.remove("dragging");
+            if (!held) grab.set(0, 0);
+          }
+        }
+        function beginPinchIfTwo() {
+          if (activeTouches.size !== 2) return false;
+          const pts = Array.from(activeTouches.values());
+          pinch.active = true;
+          pinch.dist = Math.max(12, Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y));
+          pinch.cx = (pts[0].x + pts[1].x) * 0.5;
+          pinch.cy = (pts[0].y + pts[1].y) * 0.5;
+          cancelActiveSingleTouch();
+          stopDemo();
+          return true;
+        }
         canvas.onpointerdown = (e) => {
-          if (drag.active || pen !== null || tapeDragId !== null || outerPen !== null) return;
+          if (e.pointerType === "touch") {
+            activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+            if (activeTouches.size >= 2) {
+              beginPinchIfTwo();
+              return;
+            }
+          }
+          if (pinch.active || drag.active || pen !== null || tapeDragId !== null || outerPen !== null) return;
           if (projector.enabled && e.button === 0 && !e.shiftKey && !writing && !view) {
             pointRay(e);
             if (raycaster.intersectObjects([projector.outTapeMesh, projector.outSlotGroup], true).length) {
@@ -5929,7 +5983,8 @@
           Object.assign(drag, {
             id: e.pointerId,
             active: true,
-            orbit: e.button === 2 || e.shiftKey,
+            // On touch screens, 1-finger drag orbits 360° smoothly (since mobile has no right-click / Shift!)
+            orbit: e.button === 2 || e.shiftKey || (e.pointerType === "touch" && !held),
             x: e.clientX,
             y: e.clientY,
             total: 0,
@@ -5939,6 +5994,31 @@
           canvas.classList.add("dragging");
         };
         canvas.onpointermove = (e) => {
+          if (e.pointerType === "touch" && activeTouches.has(e.pointerId)) {
+            activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+            if (pinch.active && activeTouches.size === 2) {
+              const pts = Array.from(activeTouches.values());
+              const curDist = Math.max(12, Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y));
+              const cx = (pts[0].x + pts[1].x) * 0.5;
+              const cy = (pts[0].y + pts[1].y) * 0.5;
+              if (!writing && !pawWriting.active) {
+                if (view) {
+                  viewZoom = clamp(viewZoom + (pinch.dist - curDist) * 0.14, -26, 14);
+                } else {
+                  const ratio = pinch.dist / curDist;
+                  distance = clamp(distance * ratio, 5.4, 17);
+                  const size = Math.min(canvas.clientHeight, canvas.clientWidth) || 360;
+                  orbit -= ((cx - pinch.cx) / size) * 1.4;
+                  elevation = clamp(elevation - ((pinch.cy - cy) / size) * 1.1, -0.02, 0.92);
+                }
+              }
+              pinch.dist = curDist;
+              pinch.cx = cx;
+              pinch.cy = cy;
+              return;
+            }
+          }
+          if (pinch.active) return;
           if (outerPen && outerPen.id === e.pointerId) {
             if (!outerPen.moved) {
               const dist = Math.hypot(e.clientX - outerPen.startX, e.clientY - outerPen.startY);
@@ -5996,6 +6076,13 @@
           }
         };
         function release(e) {
+          if (e.pointerType === "touch") {
+            activeTouches.delete(e.pointerId);
+            if (pinch.active) {
+              if (activeTouches.size < 2) pinch.active = false;
+              return;
+            }
+          }
           if (outerPen && outerPen.id === e.pointerId) {
             const wasMoved = outerPen.moved;
             outerPen = null;
@@ -6032,7 +6119,7 @@
             return;
           }
           if (!drag.active || drag.id !== e.pointerId) return;
-          if (e.type === "pointerup" && drag.total < 0.014 && !drag.orbit)
+          if (e.type === "pointerup" && drag.total < 0.014 && (!drag.orbit || e.pointerType === "touch"))
             pick(e);
           drag.active = false;
           canvas.classList.remove("dragging");
@@ -6128,12 +6215,25 @@
           icon($("sound"), soundEnabled ? "volume-2" : "volume-x");
           playChime();
         };
-        $("full").onclick = () =>
-          document.fullscreenElement
-            ? document.exitFullscreen()
-            : stage.requestFullscreen?.();
-        document.onfullscreenchange = () =>
-          icon($("full"), document.fullscreenElement ? "minimize" : "maximize");
+        const canFullscreen = !!(
+          (document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+          (stage.requestFullscreen || stage.webkitRequestFullscreen)
+        );
+        if (!canFullscreen) {
+          $("full").hidden = true;
+        }
+        $("full").onclick = () => {
+          const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+          if (fsEl) {
+            (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
+          } else {
+            (stage.requestFullscreen || stage.webkitRequestFullscreen)?.call(stage);
+          }
+        };
+        const syncFsIcon = () =>
+          icon($("full"), (document.fullscreenElement || document.webkitFullscreenElement) ? "minimize" : "maximize");
+        document.onfullscreenchange = syncFsIcon;
+        document.addEventListener("webkitfullscreenchange", syncFsIcon);
         function setClean(next) {
           const on = typeof next === "boolean" ? next : !stage.classList.contains("clean");
           stage.classList.toggle("clean", on);
