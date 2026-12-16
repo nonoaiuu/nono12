@@ -17,6 +17,7 @@ function jsonResp(data, status = 200, extraHeaders = {}) {
     status,
     headers: {
       "content-type": "application/json; charset=utf-8",
+      "access-control-allow-origin": "*",
       ...extraHeaders,
     },
   });
@@ -118,6 +119,18 @@ function sanitizePayload(raw) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    if (url.pathname.startsWith("/api/") && request.method === "OPTIONS") {
+      return new Response(null, {
+        status: 204,
+        headers: {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "access-control-allow-headers": "content-type",
+          "access-control-max-age": "86400",
+        },
+      });
+    }
 
     // 1. POST /api/share -> create a new 7-day gift share in D1
     if (url.pathname === "/api/share" && request.method === "POST") {

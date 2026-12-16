@@ -8137,7 +8137,7 @@
           projShareBtn.hidden = false;
         }
 
-        function compressImgToDataUrl(img, maxSide = 800) {
+        function compressImgToDataUrl(img, maxSide = 720) {
           const w0 = img.naturalWidth || img.width || 640;
           const h0 = img.naturalHeight || img.height || 480;
           const scale = Math.min(1, maxSide / Math.max(w0, h0));
@@ -8150,9 +8150,9 @@
           ctx.fillStyle = "#140b0e";
           ctx.fillRect(0, 0, w, h);
           ctx.drawImage(img, 0, 0, w, h);
-          let out = c.toDataURL("image/jpeg", 0.78);
-          if (out.length > 145 * 1024) out = c.toDataURL("image/jpeg", 0.62);
-          if (out.length > 165 * 1024) out = c.toDataURL("image/jpeg", 0.48);
+          let out = c.toDataURL("image/jpeg", 0.74);
+          if (out.length > 115 * 1024) out = c.toDataURL("image/jpeg", 0.58);
+          if (out.length > 140 * 1024) out = c.toDataURL("image/jpeg", 0.45);
           return out;
         }
 
@@ -8232,7 +8232,7 @@
             const customSlides = (projector?.getSlides?.() || [])
               .filter((s) => s.custom && s.loaded && s.enabled)
               .slice(0, 6);
-            const photos = customSlides.map((s) => compressImgToDataUrl(s.img, 800));
+            const photos = customSlides.map((s) => compressImgToDataUrl(s.img, 720));
             const strokes = getShareableStrokes();
             const from = ($("gift-from-input")?.value || "").trim();
             const message = ($("gift-msg-input")?.value || "").trim();
@@ -8244,11 +8244,29 @@
               photos,
               strokes,
             };
-            const resp = await fetch("/api/share", {
-              method: "POST",
-              headers: { "content-type": "application/json" },
-              body: JSON.stringify(payload),
-            });
+            const bodyStr = JSON.stringify(payload);
+            let resp = null;
+            let lastErr = null;
+            for (let attempt = 0; attempt < 2; attempt++) {
+              try {
+                resp = await fetch("/api/share", {
+                  method: "POST",
+                  headers: { "content-type": "application/json" },
+                  body: bodyStr,
+                });
+                lastErr = null;
+                break;
+              } catch (e) {
+                lastErr = e;
+                if (attempt === 0) {
+                  status.textContent = "网络轻微波动，正在自动重试…";
+                  await new Promise((r) => setTimeout(r, 650));
+                }
+              }
+            }
+            if (lastErr || !resp) {
+              throw new Error("网络连接波动（请检查网络或关闭异常代理后重试）");
+            }
             const data = await resp.json().catch(() => ({}));
             if (!resp.ok || !data.url) {
               throw new Error(data.error || "生成失败，请稍后重试");
