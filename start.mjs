@@ -32,7 +32,10 @@ const MIME = {
 const server = http.createServer((req, res) => {
   const rawPath = decodeURIComponent((req.url || '/').split('?')[0]);
   const safePath = path.normalize(rawPath).replace(/^(\.\.[/\\])+/, '');
-  const filePath = path.join(DIST_DIR, safePath === '/' || safePath === '\\' ? 'index.html' : safePath);
+  let filePath = path.join(DIST_DIR, safePath === '/' || safePath === '\\' ? 'index.html' : safePath);
+  if (filePath.startsWith(DIST_DIR) && !fs.existsSync(filePath) && fs.existsSync(filePath + '.html')) {
+    filePath += '.html';
+  }
 
   if (!filePath.startsWith(DIST_DIR) || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
