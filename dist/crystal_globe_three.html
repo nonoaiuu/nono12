@@ -2040,6 +2040,78 @@
         background: rgba(244, 143, 177, 0.16);
         border-color: rgba(244, 143, 177, 0.45);
       }
+      .writing-surface-bar {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1fr 1fr auto;
+        gap: 6px;
+        margin-top: 2px;
+        padding-top: 8px;
+        border-top: 1px solid rgba(255, 224, 172, 0.16);
+      }
+      .writing-surface-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 2px;
+        padding: 6px 10px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 224, 172, 0.24);
+        background: rgba(255, 245, 226, 0.06);
+        color: #ffefd2;
+        cursor: pointer;
+        text-align: left;
+        transition: all 0.2s ease;
+        font-family: inherit;
+      }
+      .writing-surface-btn b {
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+      .writing-surface-btn small {
+        font-size: 10px;
+        opacity: 0.74;
+        line-height: 1.2;
+      }
+      .writing-surface-btn[aria-pressed="true"] {
+        background: linear-gradient(135deg, rgba(255, 214, 134, 0.92), rgba(235, 168, 74, 0.92));
+        border-color: #fff2cf;
+        color: #3a170c;
+        box-shadow: 0 4px 14px rgba(242, 180, 82, 0.34);
+      }
+      .writing-surface-btn[aria-pressed="true"] small {
+        opacity: 0.88;
+        color: #4f2110;
+      }
+      .writing-surface-clear {
+        padding: 0 10px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 224, 172, 0.22);
+        background: rgba(255, 245, 226, 0.06);
+        color: #ffe7bf;
+        font-size: 11px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      #stage[data-theme="cake"] .writing-surface-bar {
+        border-top-color: rgba(236, 128, 162, 0.24);
+      }
+      #stage[data-theme="cake"] .writing-surface-btn,
+      #stage[data-theme="cake"] .writing-surface-clear {
+        background: rgba(255, 255, 255, 0.88);
+        border-color: rgba(236, 128, 162, 0.42);
+        color: #7c2b3b;
+      }
+      #stage[data-theme="cake"] .writing-surface-btn[aria-pressed="true"] {
+        background: linear-gradient(135deg, #f47296, #e04872);
+        border-color: #fff;
+        color: #fff;
+      }
+      #stage[data-theme="cake"] .writing-surface-btn[aria-pressed="true"] small {
+        color: rgba(255, 245, 248, 0.92);
+      }
       #stage[data-theme="cake"] .writing-cast span,
       #stage[data-theme="cake"] .writing-brush-option,
       #stage[data-theme="cake"] .writing-width,
@@ -2682,6 +2754,17 @@
               ></label
             >
           </fieldset>
+        </div>
+        <div class="writing-surface-bar" role="group" aria-label="选择写雾表面">
+          <button type="button" class="writing-surface-btn" id="mode-outer-fog" aria-pressed="false">
+            <b>🫧 外壁手写（自己划）</b>
+            <small>球内下雪起外雾 · 直接划玻璃</small>
+          </button>
+          <button type="button" class="writing-surface-btn" id="mode-inner-fog" aria-pressed="true">
+            <b>🐾 内壁代写（小熊描）</b>
+            <small>球外2°起内雾 · 框内画完小熊描</small>
+          </button>
+          <button type="button" class="writing-surface-clear" id="clear-outer-fog" title="擦掉玻璃外壁上的字">擦外壁</button>
         </div>
         <div class="writing-brushes" role="radiogroup" aria-label="笔触样式">
           <label
@@ -5744,10 +5827,17 @@
           };
           const hint = writing
             ? mist
-              ? "在玻璃框内写下留言"
-              : "在温控的「球外」降到 2°，等待内壁起雾"
+              ? "当前：内壁水雾（球内暖·球外2°）· 框内写完点「让" + name + "复写」"
+              : "点击上方「内壁代写」可一键起内雾（或去温控将球外降到 2°）"
             : hints[state] || "";
           if (writingHint.textContent !== hint) writingHint.textContent = hint;
+          const outerBtn = $("mode-outer-fog");
+          const innerBtn = $("mode-inner-fog");
+          if (outerBtn && innerBtn) {
+            const outerReady = !writing && condensation.surface(false).amount >= 0.025;
+            outerBtn.setAttribute("aria-pressed", String(outerReady));
+            innerBtn.setAttribute("aria-pressed", String(writing || mist));
+          }
           if (
             writing &&
             mist &&
@@ -6165,6 +6255,31 @@
         $("outside-warm").onclick = () => setOutsideCold(false, true);
         $("outside-cold").onclick = () => setOutsideCold(true, true);
         $("write-fog").onclick = () => setWriting(!writing);
+        $("mode-outer-fog").onclick = () => {
+          stopDemo();
+          setWriting(false);
+          setOutsideCold(false, false);
+          setFire(false, false);
+          if (!snowing) setWeather(true, false);
+          const outerS = condensation.surface(false);
+          outerS.amount = Math.max(outerS.amount, 0.62);
+          outerS.drying = false;
+          say("🫧 已切换「外壁手写」（球内下雪冷·球外20°）：直接用手指/鼠标在玻璃表面划写画爱心！", 4200);
+        };
+        $("mode-inner-fog").onclick = () => {
+          stopDemo();
+          setWeather(false, false);
+          setFire(true, false);
+          setOutsideCold(true, false);
+          condensation.forceInnerFog(0.92);
+          if (!writing) setWriting(true);
+          syncWritingTools();
+          say("🐾 已切换「内壁代写」（球内暖·球外2°）：在框内画好后点「让" + writerNames[writer] + "复写」~", 4200);
+        };
+        $("clear-outer-fog").onclick = () => {
+          condensation.surface(false).writing.clear();
+          say("✨ 已擦净玻璃外壁上的字迹", 1800);
+        };
         widthControl.oninput = () => {
           brushWidth = widthControl.valueAsNumber;
           const readout = $("brush-width-value");
